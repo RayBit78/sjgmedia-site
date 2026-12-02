@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SJG Media</title>
+<meta name="description" content="SJG Media is an Australian company making apps and websites, including Haul Diary, a guide app for heavy vehicle drivers.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath fill='none' stroke='%23b8975a' stroke-width='1.75' stroke-linecap='round' d='M21.2 9.4C20 7.8 18.1 6.9 15.6 6.9 12.2 6.9 9.8 8.8 9.8 11.4c0 5 11.8 3.1 11.8 8.8 0 3.1-2.7 5.4-6.7 5.4-2.9 0-5.3-1.2-6.6-3.3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --rule: #e5e5e5;
+    --gold: #b8975a;
+    --green: #1f3a2e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  header, main, footer { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
+  header { padding-top: 5rem; padding-bottom: 3rem; }
+  .wordmark {
+    margin: 0;
+    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    font-weight: 600;
+    font-size: 3rem;
+    letter-spacing: .02em;
+    color: #111111;
+    line-height: 1.05;
+  }
+  .wordmark-rule {
+    display: block;
+    width: 3.5rem;
+    height: 1px;
+    background: var(--gold);
+    border: 0;
+    margin: 1.15rem 0 0;
+  }
+  .tag {
+    margin: 1rem 0 0;
+    color: var(--ink);
+    font-size: .95rem;
+    letter-spacing: .04em;
+    font-weight: 400;
+  }
+  section { padding: 2.75rem 0; border-top: 1px solid var(--rule); }
+  h2 {
+    margin: 0 0 1.15rem;
+    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--green);
+    letter-spacing: .16em;
+    line-height: 1.3;
+    font-variant: small-caps;
+    font-variant-caps: small-caps;
+    text-transform: lowercase;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: .55rem;
+    display: inline-block;
+  }
+  p { margin: .7rem 0; }
+  ul { margin: .85rem 0; padding-left: 1.2rem; }
+  li { margin: .4rem 0; }
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  a:hover { text-decoration-thickness: 2px; color: var(--green); }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .note {
+    margin: 1.4rem 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--rule);
+  }
+  .note strong { color: var(--ink); font-weight: 600; }
+  .shots {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0 1.2rem;
+  }
+  .shot-frame {
+    border: 1px solid var(--green);
+    min-height: 14rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.25rem;
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Palatino, serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    background: var(--paper);
+  }
+  footer {
+    padding-top: 2.5rem;
+    padding-bottom: 4.5rem;
+    border-top: 1px solid var(--green);
+    font-size: .92rem;
+  }
+  footer p { margin: .4rem 0; }
+  footer strong { color: var(--green); font-weight: 600; }
+  @media (min-width: 640px) {
+    .wordmark { font-size: 4.25rem; }
+    body { font-size: 1.125rem; }
+    header { padding-top: 6.25rem; padding-bottom: 3.75rem; }
+    .shots { grid-template-columns: 1fr 1fr; }
+    .shot-frame { min-height: 18rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 class="wordmark">SJG Media</h1>
+  <hr class="wordmark-rule">
+  <p class="tag">Apps and websites, made in Australia.</p>
+</header>
+
+<main>
+  <section id="about">
+    <h2>Who we are</h2>
+    <p>SJG Media is an Australian company that makes apps and websites. Our first app is Haul Diary, and we also make the odd free game.</p>
+  </section>
+
+  <section id="haul-diary">
+    <h2>Haul Diary</h2>
+    <p>Haul Diary is a guide app for heavy vehicle drivers. It helps a driver keep track of their Driving, Work and Rest time through the day. With the driver's permission, it uses that to fill in a day sheet for them.</p>
+    <div class="shots">
+      <div class="shot-frame">Screenshots coming soon</div>
+      <div class="shot-frame">Screenshots coming soon</div>
+    </div>
+    <ul>
+      <li>Driving and Work are kept as two separate things.</li>
+      <li>The driver can save or share their sheets from their phone as PDF, Excel or CSV.</li>
+    </ul>
+    <div class="note"><strong>Haul Diary is a guide only.</strong> It is not the log book and it is not a legal document.</div>
+    <p>Haul Diary is still being built and tested. It is not available to download yet.</p>
+  </section>
+
+  <section id="redpen">
+    <h2>RedPen Pro</h2>
+    <p>RedPen Pro: coming soon.</p>
+  </section>
+
+  <section id="game">
+    <h2>A free game</h2>
+    <p>Pauline's Canberra Run is a free satirical browser game. No sign-up and no download.</p>
+    <p><a href="https://pauline-canberra-run.pages.dev">Play Pauline's Canberra Run</a></p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:ray@sjgmedia.au">ray@sjgmedia.au</a></p>
+    <p>Sloane Kane (assistant): <a href="mailto:sloane.kane@sjgmedia.au">sloane.kane@sjgmedia.au</a></p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>SJG AI PTY LTD</strong>, ACN 703 594 138</p>
+  <p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Haul Diary and RedPen Pro are SJG Media products.</p>
+  <p>&copy; 2026 SJG AI PTY LTD</p>
+</footer>
+</body>
+</html>
