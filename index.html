@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SJG Media</title>
-<meta name="description" content="SJG Media is an Australian company making apps and websites, including Haul Diary, a guide app for heavy vehicle drivers.">
+<meta name="description" content="SJG Media is an Australian company making apps and websites, including Long Haul Notes, a simple personal record of driving, work and breaks for heavy vehicle drivers.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath fill='none' stroke='%23b8975a' stroke-width='1.75' stroke-linecap='round' d='M21.2 9.4C20 7.8 18.1 6.9 15.6 6.9 12.2 6.9 9.8 8.8 9.8 11.4c0 5 11.8 3.1 11.8 8.8 0 3.1-2.7 5.4-6.7 5.4-2.9 0-5.3-1.2-6.6-3.3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,6 +70,14 @@
     padding-bottom: .55rem;
     display: inline-block;
   }
+  h3 {
+    margin: 1.75rem 0 .6rem;
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--ink);
+    letter-spacing: .01em;
+  }
   p { margin: .7rem 0; }
   ul { margin: .85rem 0; padding-left: 1.2rem; }
   li { margin: .4rem 0; }
@@ -82,30 +90,36 @@
   }
   a:hover { text-decoration-thickness: 2px; color: var(--green); }
   a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .one-liner { margin: .2rem 0 1rem; font-size: 1.15rem; }
   .note {
     margin: 1.4rem 0;
     padding: 1rem 1.1rem;
     border: 1px solid var(--rule);
   }
-  .note strong { color: var(--ink); font-weight: 600; }
-  .shots {
-    display: grid;
-    gap: 1rem;
-    margin: 1.5rem 0 1.2rem;
-  }
-  .shot-frame {
+  .shot {
+    margin: 1.25rem auto;
     border: 1px solid var(--green);
-    min-height: 14rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 1.25rem;
-    color: var(--ink);
+    background: var(--paper);
+    padding: 0;
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption {
+    margin: 0;
+    padding: .45rem .7rem .55rem;
+    border-top: 1px solid var(--rule);
     font-family: "Cormorant Garamond", Palatino, serif;
     font-style: italic;
-    font-size: 1.05rem;
-    background: var(--paper);
+    font-size: .95rem;
+    color: var(--ink);
+  }
+  .shot-phone { max-width: 18rem; }
+  .shot-wide { max-width: 100%; }
+  .shots-pair {
+    display: grid;
+    gap: 1rem;
+    margin: 1.25rem 0;
+    justify-items: center;
+    align-items: start;
   }
   footer {
     padding-top: 2.5rem;
@@ -119,8 +133,7 @@
     .wordmark { font-size: 4.25rem; }
     body { font-size: 1.125rem; }
     header { padding-top: 6.25rem; padding-bottom: 3.75rem; }
-    .shots { grid-template-columns: 1fr 1fr; }
-    .shot-frame { min-height: 18rem; }
+    .shots-pair { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -134,22 +147,56 @@
 <main>
   <section id="about">
     <h2>Who we are</h2>
-    <p>SJG Media is an Australian company that makes apps and websites. Our first app is Haul Diary, and we also make the odd free game.</p>
+    <p>SJG Media is an Australian company that makes apps and websites. Our first app is Long Haul Notes, and we also make the odd free game.</p>
   </section>
 
-  <section id="haul-diary">
-    <h2>Haul Diary</h2>
-    <p>Haul Diary is a guide app for heavy vehicle drivers. It helps a driver keep track of their Driving, Work and Rest time through the day. With the driver's permission, it uses that to fill in a day sheet for them.</p>
-    <div class="shots">
-      <div class="shot-frame">Screenshots coming soon</div>
-      <div class="shot-frame">Screenshots coming soon</div>
+  <section id="long-haul-notes">
+    <h2>Long Haul Notes</h2>
+    <p class="one-liner">Long Haul Notes: your day on the road, on one clock.</p>
+
+    <figure class="shot shot-phone">
+      <img src="lhn-01-day-clock.webp" width="800" height="1731" alt="Long Haul Notes Day clock, showing driving on a 24-hour dial.">
+      <figcaption>Day clock</figcaption>
+    </figure>
+
+    <p>Long Haul Notes is a simple app for heavy vehicle drivers. You tap what you're doing: driving, work, break or off duty. The app keeps your own record on one big Day clock, and turns it into tidy day sheets you can save or share. It's a personal record only, not a work diary.</p>
+
+    <h3>Record in one tap</h3>
+    <p>One-tap recording: DRIVING, WORK, BREAK, STOP FOR TODAY. Big buttons, made for gloves and a bumpy cab.</p>
+    <figure class="shot shot-phone">
+      <img src="lhn-05-on-break.webp" width="800" height="1731" alt="Long Haul Notes Day clock, showing an on-break record and the Break over button." loading="lazy">
+      <figcaption>On break</figcaption>
+    </figure>
+
+    <h3>Remind and plan</h3>
+    <p>Big REMINDERS and PLAN BREAKS buttons right under the clock.</p>
+    <p>Your own reminders: every X hours of driving, every X hours of work, or a clock time every day. You set them. They ring with the phone locked.</p>
+    <p>Plan your breaks: a wheel on the clock to place planned breaks (shown as a coffee cup), up to three days ahead. Each one rings when it's due. Optional. Planned breaks are reminders only, never printed as breaks.</p>
+    <div class="shots-pair">
+      <figure class="shot shot-phone">
+        <img src="lhn-14-reminders-plan-buttons.webp" width="800" height="1731" alt="The Long Haul Notes home screen with the Reminders and Plan breaks buttons under the clock." loading="lazy">
+        <figcaption>Reminders and Plan breaks</figcaption>
+      </figure>
+      <figure class="shot shot-phone">
+        <img src="lhn-15-plan-your-breaks.webp" width="800" height="1731" alt="The Plan your breaks screen, with planned breaks placed on the Day clock." loading="lazy">
+        <figcaption>Plan your breaks</figcaption>
+      </figure>
     </div>
-    <ul>
-      <li>Driving and Work are kept as two separate things.</li>
-      <li>The driver can save or share their sheets from their phone as PDF, Excel or CSV.</li>
-    </ul>
-    <div class="note"><strong>Haul Diary is a guide only.</strong> It is not the log book and it is not a legal document.</div>
-    <p>Haul Diary is still being built and tested. It is not available to download yet.</p>
+
+    <h3>Day sheets</h3>
+    <p>Day sheets to save or share: PDF, Excel and CSV, with the day drawn as a clock or a line.</p>
+    <p>Catch up: fill in the last 3–14 days by dragging on a day sheet.</p>
+    <figure class="shot shot-wide">
+      <img src="lhn-16-day-sheet.webp" width="1100" height="508" alt="A Long Haul Notes day sheet in landscape, with driving, work, break and off duty shown as a line." loading="lazy">
+      <figcaption>Day Sheet</figcaption>
+    </figure>
+    <figure class="shot shot-phone">
+      <img src="lhn-12-export.webp" width="800" height="1731" alt="The Export screen, for saving or sharing day sheets as PDF, Excel or CSV." loading="lazy">
+      <figcaption>Export</figcaption>
+    </figure>
+
+    <p class="note">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+    <p>In testing now – not available yet.</p>
   </section>
 
   <section id="redpen">
@@ -172,7 +219,7 @@
 
 <footer>
   <p><strong>SJG AI PTY LTD</strong>, ACN 703 594 138</p>
-  <p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Haul Diary and RedPen Pro are SJG Media products.</p>
+  <p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Long Haul Notes and RedPen Pro are SJG Media products.</p>
   <p>&copy; 2026 SJG AI PTY LTD</p>
 </footer>
 </body>
