@@ -190,6 +190,74 @@
     header { padding-top: 6.25rem; padding-bottom: 3.75rem; }
     .shots-pair { grid-template-columns: 1fr 1fr; }
   }
+
+  .lhn-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(8.5rem, 14rem);
+    gap: 1.5rem 2rem;
+    align-items: start;
+    justify-content: start;
+    margin: 1.25rem 0 0;
+  }
+  .lhn-pair .phone-link {
+    margin: 0;
+    max-width: 18rem;
+    width: 100%;
+  }
+  .pow-open {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-left: 1px solid var(--gold);
+    padding: .2rem 0 .2rem 1.15rem;
+  }
+  .pow-open:hover { color: inherit; }
+  .pow-open:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .pow-kicker {
+    display: block;
+    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--green);
+    letter-spacing: .16em;
+    line-height: 1.3;
+    font-variant: small-caps;
+    text-transform: lowercase;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: .45rem;
+    margin: 0 0 .85rem;
+  }
+  .pow-title {
+    display: block;
+    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    line-height: 1.1;
+    color: var(--ink);
+    margin: 0 0 .7rem;
+  }
+  .pow-go {
+    display: inline-block;
+    font-size: .98rem;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .pow-open:hover .pow-go { text-decoration-thickness: 2px; color: var(--green); }
+  @media (max-width: 520px) {
+    .lhn-pair {
+      grid-template-columns: minmax(0, 1.35fr) minmax(6.4rem, .9fr);
+      gap: .85rem .9rem;
+      align-items: start;
+    }
+    .pow-title { font-size: 1.25rem; }
+    .pow-kicker { font-size: .82rem; letter-spacing: .1em; }
+    .pow-go { font-size: .9rem; }
+    .pow-open { padding-left: .8rem; }
+  }
+
 </style>
 </head>
 <body>
@@ -207,9 +275,16 @@
 
   <section id="long-haul-notes">
     <h2><a href="long-haul-notes.html">Long Haul Notes</a></h2>
+    <div class="lhn-pair">
     <a class="phone-link" href="long-haul-notes.html">
       <img src="lhn-your-state.webp" width="720" height="1510" alt="Long Haul Notes on an iPhone, showing the Your state screen with Western Australia picked.">
     </a>
+    <a class="pow-open" href="proof-of-work.html">
+      <span class="pow-kicker">Proof of work</span>
+      <span class="pow-title">Long Haul Notes</span>
+      <span class="pow-go">Open the record</span>
+    </a>
+    </div>
     <p class="note">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
     <p>In testing – not available yet.</p>
   </section>

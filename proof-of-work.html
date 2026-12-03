@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof of work: Long Haul Notes B3d</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fff;--ink:#111;--rule:#e5e5e5;--gold:#b8975a;--green:#1f3a2e;--soft:#faf8f3}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.7;font-weight:400}
+header,main,footer{max-width:44rem;margin:0 auto;padding:0 1.5rem}
+.draft{background:var(--ink);color:#fff;text-align:center;font-size:.85rem;letter-spacing:.06em;padding:.55rem .8rem;line-height:1.4}
+.draft b{color:var(--gold)}
+header{padding-top:4.5rem;padding-bottom:2.5rem}
+.eyebrow{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:600;margin:0 0 .9rem}
+.wordmark{margin:0;font-family:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;font-weight:600;font-size:3rem;letter-spacing:.02em;line-height:1.05}
+.wordmark-rule{display:block;width:3.5rem;height:1px;background:var(--gold);border:0;margin:1.15rem 0 0}
+.tag{margin:1rem 0 0;font-size:.98rem;letter-spacing:.04em}
+.lede{font-size:1.15rem;margin:1rem 0 0}
+section{padding:2.75rem 0;border-top:1px solid var(--rule)}
+h2{margin:0 0 1.15rem;font-family:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;font-weight:500;font-size:1.15rem;color:var(--green);letter-spacing:.16em;line-height:1.3;font-variant:small-caps;font-variant-caps:small-caps;text-transform:lowercase;border-bottom:1px solid var(--gold);padding-bottom:.55rem;display:inline-block}
+h3{margin:1.9rem 0 .6rem;font-family:"Source Sans 3",system-ui,sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.01em}
+.big-h{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2rem;line-height:1.15;margin:.2rem 0 .8rem}
+p{margin:.7rem 0}ul{margin:.85rem 0;padding-left:1.2rem}li{margin:.4rem 0}
+.note{margin:1.4rem 0;padding:1rem 1.1rem;border:1px solid var(--rule)}
+.locked{margin:1.6rem 0 0;padding:1rem 1.1rem;border:1px solid var(--rule);border-left:3px solid var(--gold)}
+.src{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:.2rem .6rem;margin:0 0 .7rem;border:1px solid var(--green);color:var(--green);background:#fff}
+.src.claude{background:var(--green);color:#fff}
+.src.grok{background:var(--ink);color:#fff;border-color:var(--ink)}
+.src.chk{border-color:var(--gold);color:#6f5524;background:var(--soft)}
+.status{border:1px solid var(--green);padding:1.2rem 1.3rem;margin:1.2rem 0;border-top:3px solid var(--gold)}
+.status .big-h{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1.2rem 0}
+.card{border:1px solid var(--green);padding:.9rem 1rem}
+.card.wide{grid-column:1/-1}
+.card .num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2.4rem;line-height:1;color:var(--ink)}
+.card .num.sm{font-size:1.7rem}
+.card .label{font-weight:600;margin-top:.45rem;line-height:1.35}
+.card .note-s{font-size:.9rem;color:#444;margin-top:.25rem;line-height:1.45}
+.card.tbcc{border-style:dashed;border-color:var(--gold);background:var(--soft)}
+.card.tbcc .num{color:#6f5524}
+.span{border:1px solid var(--green);padding:1rem;margin:1.2rem 0}
+.span .ends{display:flex;justify-content:space-between;gap:1rem;font-size:.92rem}
+.span .ends b{display:block;font-size:1rem}
+.span .line{height:1px;background:var(--gold);margin:.8rem 0;position:relative}
+.span .line::before,.span .line::after{content:"";position:absolute;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.span .line::before{left:0}.span .line::after{right:0}
+.span .mid{text-align:center;font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem;line-height:1.5}
+th,td{overflow-wrap:break-word;text-align:left;vertical-align:top;padding:.55rem .6rem;border-bottom:1px solid var(--rule)}
+td.build,th.build{white-space:nowrap;overflow-wrap:normal;width:8.2rem}
+th{font-weight:600;border-bottom:1px solid var(--green);color:var(--green);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+tr.total td{font-weight:700;border-top:1px solid var(--green)}
+.hash,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;overflow-wrap:anywhere;word-break:break-all;line-height:1.5}
+pre{background:var(--soft);border:1px solid var(--rule);padding:.8rem .9rem;white-space:pre-wrap;margin:.8rem 0}
+.ok{color:var(--green);font-weight:600}
+.tbc{list-style:none;margin-left:-1.2rem;padding:.45rem .8rem;border-left:3px solid var(--gold);background:var(--soft)}
+.tbc b{color:#6f5524}
+.steps{list-style:none;padding:0;margin:1rem 0}
+.steps li{display:grid;grid-template-columns:2.4rem 1fr;gap:.4rem;padding:.7rem 0;border-bottom:1px solid var(--rule);margin:0}
+.steps .k{font-family:"Cormorant Garamond",serif;font-weight:600;color:var(--gold);font-size:1.4rem;line-height:1.2}
+.steps h4{margin:0;font-size:1rem;font-weight:600}
+.steps p{margin:.15rem 0 0;font-size:.97rem}
+.rules{display:grid;gap:.9rem;margin:1rem 0}
+.rules div{border-left:2px solid var(--gold);padding-left:.9rem}
+.rules b{display:block}
+footer{padding-top:2.5rem;padding-bottom:4.5rem;border-top:1px solid var(--green);font-size:.92rem}
+footer p{margin:.4rem 0}footer strong{color:var(--green);font-weight:600}
+@media (min-width:640px){.wordmark{font-size:4.25rem}body{font-size:1.125rem}header{padding-top:5.5rem}.grid{grid-template-columns:repeat(3,1fr)}.card.wide{grid-column:span 3}}
+@media print{.draft{background:#fff;color:#000;border:1px solid #000}section{break-inside:avoid-page}.src.claude,.src.grok{background:#fff;color:#000}}
+
+.back{margin:1.1rem 0 0;font-size:.95rem}
+.back a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<p class="back" style="max-width:44rem;margin-left:auto;margin-right:auto;padding:0 1.5rem"><a href="index.html">Back to SJG Media</a></p>
+<header>
+<p class="eyebrow">SJG Media &middot; Proof of work</p>
+<h1 class="wordmark">Long Haul Notes</h1>
+<hr class="wordmark-rule">
+<p class="tag">Build B3d &middot; written 3 Dec 2026, AEST (Australia/Brisbane)</p>
+<p class="lede">Every figure on this page comes from the records.</p>
+<p class="locked">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+</header>
+<main>
+
+<section id="summary">
+<h2>Where it stands</h2>
+<div class="status">
+<div class="big-h">Submitted 3 Dec 2026, 11:45 AM AEST. Pending Bitcoin confirmation.</div>
+<p>All 8 items in the stamp list were stamped with OpenTimestamps (ots v0.7.2) and submitted to 4 public calendars. Bitcoin confirmation is still pending, so no block height or transaction ID is shown. They will be added only when the real result exists.</p>
+<p><span class="src chk">Checked for this report</span><br>8 of 8 .ots files found next to the items in the stamp folder. Each .ots file records the SHA-256 of its item, and 8 of 8 match the item&rsquo;s current hash. The 8 items match the stamp list. The stamp list now shows the same status: submitted 3 Dec 2026, 11:45 AM AEST, pending Bitcoin confirmation. The stamp list is not one of the 8 stamped items, so updating it changed no stamped hash.</p>
+</div>
+<p>Long Haul Notes is a record-only app for truck drivers to keep their own log of work, breaks and rest. This report is the dated record behind build <b>B3d</b>, shown in the app as &ldquo;B3d (2 Dec 2026)&rdquo;, iOS 1.0 (1). It was renamed from Haul Diary on 30 Nov 2026.</p>
+<table>
+<tr><th>Fact</th><th>Value</th></tr>
+<tr><td>Commit</td><td><span class="hash">f38e8cbfb2ccb6e573ec48a0171aaa0dcd6de81d</span><br>branch main, 2 Dec 2026, 10:55 PM AEST</td></tr>
+<tr><td>Pushed?</td><td>No. The public copy of main is still at 5c9ec24.</td></tr>
+<tr><td>Reviewed by Fable?</td><td>Not yet.</td></tr>
+<tr><td>Not in this pack</td><td>B3e. It is being built and is not finished.</td></tr>
+<tr><td>Website repo</td><td>SJG Media website, commit d7e6186</td></tr>
+</table>
+<p>Rule M22: only SHA-256 fingerprints go on the public network. Files, names and private details never do. This report page is not one of the stamped items. It would need its own fingerprint after the user approves it.</p>
+</section>
+
+<section id="numbers">
+<h2>The numbers</h2>
+<p>Counted from the files and logs in the pack. Where a count comes from the pack&rsquo;s notes and was not re-counted here, the note under it says so.</p>
+<div class="grid">
+<div class="card"><div class="num">8,455</div><div class="label">Lines of code</div><div class="note-s">Counted in the B3d source zip. The app&rsquo;s own code only: 7,211 JavaScript, 1,036 CSS, 35 HTML, 173 Swift. Vendor libraries, tests and tools are not included. 8,208 of the 8,455 are not blank.</div></div>
+<div class="card"><div class="num">82,100</div><div class="label">SIM runs reached</div><div class="note-s">About 82,100 of 88,060 workload trips in the B3d 100,000 set. Stopped by the user at 9:10 AM on 3 Dec 2026. Not a 100,000 pass. 82,136 diaries on disk.</div></div>
+<div class="card"><div class="num">8</div><div class="label">Builds reviewed</div><div class="note-s">The review team&rsquo;s record: Haul Diary A3c, B2b, B2c, B2d, B2e, B2f, B3c and B3d. Five builds were not reviewed by this team.</div></div>
+<div class="card"><div class="num">116</div><div class="label">Source files in the zip</div><div class="note-s">Checked: 116 of 116 match the manifest.</div></div>
+<div class="card"><div class="num">8 of 8</div><div class="label">Items stamped</div><div class="note-s">Checked: 8 of 8 .ots files found and matching.</div></div>
+<div class="card"><div class="num">201</div><div class="label">Commits in the app log</div><div class="note-s">9 Nov to 3 Dec 2026. Claude record; from the pack&rsquo;s notes.</div></div>
+<div class="card"><div class="num">531</div><div class="label">Lines in the decisions log</div><div class="note-s">Claude record; from the pack&rsquo;s notes.</div></div>
+<div class="card"><div class="num">469</div><div class="label">Files in the notes manifest</div><div class="note-s">5 + 454 + 10. Checked: 469 of 469 lines. Only 4 files are on this computer.</div></div>
+<div class="card"><div class="num">315</div><div class="label">MED-003 job files copied</div><div class="note-s">Dates kept. Claude record; from the pack&rsquo;s notes.</div></div>
+<div class="card"><div class="num">131</div><div class="label">Files in the docs folder</div><div class="note-s">Locked-list ticks, progress notes, plans and handovers at B3d. Claude record.</div></div>
+<div class="card"><div class="num">1,058</div><div class="label">Job-folder files fingerprinted</div><div class="note-s">Includes the large files that were not copied. From the pack&rsquo;s notes.</div></div>
+<div class="card"><div class="num">8,189</div><div class="label">Scratch files fingerprinted</div><div class="note-s">887 MB, not copied, not committed. From the pack&rsquo;s notes.</div></div>
+<div class="card"><div class="num">1,177</div><div class="label">Files in the Grok Bot work manifest</div><div class="note-s">Website drafts, live-site saves, the B3c save. Grok Bot record.</div></div>
+<div class="card"><div class="num">7</div><div class="label">Files changed in B3d</div><div class="note-s">98 lines added, 28 removed. No colour, word or layout change.</div></div>
+<div class="card"><div class="num">8</div><div class="label">Checks, all pass</div><div class="note-s">19 / 11 / 32 / 28 / 82 / 92 / 24 / 3. The builder&rsquo;s record; not re-run.</div></div>
+<div class="card"><div class="num">5</div><div class="label">Website commits on 2 Dec</div><div class="note-s">First public publish at 2:46:55 PM to the SJG sheets at 10:59:05 PM. Grok Bot record.</div></div>
+</div>
+<div class="span">
+<div class="ends"><div><b>First commit</b>9 Nov 2026, 10:51 PM AEST</div><div style="text-align:right"><b>B3d commit</b>2 Dec 2026, 10:55 PM AEST</div></div>
+<div class="line"></div>
+<div class="mid">23 days</div>
+<p style="text-align:center;margin:.2rem 0 0;font-size:.9rem">First commit to B3d commit: 23 days and 4 minutes, worked out from the two commit times.</p>
+</div>
+</section>
+
+
+<section id="review">
+<h2>Review work</h2>
+<span class="src chk">From the review team&rsquo;s proof-of-work note, 3 Dec 2026</span>
+<p>This is the review work done on Long Haul Notes. It records the builds reviewed, the simulator builds and the trip runs. It is not a list of app faults. The review team changed no app code, tests or git.</p>
+<div class="grid">
+<div class="card"><div class="num">8</div><div class="label">Builds reviewed</div><div class="note-s">Haul Diary A3c on 30 Nov 2026 through B3d on 3 Dec 2026, about 10:05 AM.</div></div>
+<div class="card"><div class="num">82,100</div><div class="label">SIM runs reached</div><div class="note-s">B3d 100,000 set. Stopped by the user at 9:10 AM, 3 Dec 2026. Not a 100,000 pass.</div></div>
+<div class="card"><div class="num">291</div><div class="label">Locked checks, all pass</div><div class="note-s">Eight checks on B3d: 19 / 11 / 32 / 28 / 82 / 92 / 24 / 3. 2 Dec 2026, 11:37 PM to 11:47 PM.</div></div>
+<div class="card"><div class="num">1,254</div><div class="label">Screens in the B3d size sweep</div><div class="note-s">22 runs &times; 57 screens. 8 iPhone sizes and 3 iPad sizes. 2 Dec 11:49 PM to 3 Dec 12:33 AM.</div></div>
+<div class="card"><div class="num">1,254</div><div class="label">Screens in the B3c size sweep</div><div class="note-s">Also 22 runs &times; 57 screens. 2 Dec 2026, 7:34 PM to 8:08 PM. A separate sweep from B3d.</div></div>
+<div class="card"><div class="num">7</div><div class="label">iPhone Simulator builds recorded</div><div class="note-s">The builder&rsquo;s record, 13 Nov through B3d on 2 Dec 2026 at 11:20 PM. The review team did not run the iPhone Simulator.</div></div>
+</div>
+
+<h3>Builds reviewed</h3>
+<p>Engineering Lead ran the outside review. Each build was read and tested, then sent to Code Review 1 (bugs and logic), Code Review 2 (security and secrets) and Code Review 3 (tidy and speed), and, when the user asked, to the Nightly Audit Engineer. The result column is the count the review recorded. It is not a fault list.</p>
+<table>
+<tr><th class="build">Build</th><th>When (AEST)</th><th>Who reviewed</th><th>Review result (count only)</th></tr>
+<tr><td class="build">Haul Diary A3c</td><td>30 Nov 2026, 12:05 PM</td><td>Code Review 1, 2 and 3, Nightly Audit</td><td>Not yet. 1 Critical, 10 High, 12 Medium, 18 Low</td></tr>
+<tr><td class="build">B2b (88a3f2a)</td><td>1 Dec 2026, 6:43 PM</td><td>Code Review 1, 2 and 3, Grok</td><td>NOT OK. 0 Critical, 3 High, 9 Medium, 21 Low. Big trip rig not run (the user)</td></tr>
+<tr><td class="build">B2c (e33dbca)</td><td>1 Dec 2026, 8:40 PM</td><td>Grok alone. The three review bots were not sent this build</td><td>NOT OK. 0 Critical, 1 High, 8 Medium, 5 Low</td></tr>
+<tr><td class="build">B2d (9d855ba)</td><td>1 Dec 2026, 11:26 PM</td><td>Code Review 1, 2 and 3, Grok</td><td>NOT OK. 0 Critical, 2 High, 3 Medium, 13 Low</td></tr>
+<tr><td class="build">B2e (675c346)</td><td>2 Dec 2026, 2:18 AM</td><td>Code Review 1, 2 and 3, Grok</td><td>NOT OK. 0 Critical, 2 High, 2 Medium, 8 Low</td></tr>
+<tr><td class="build">B2f (ae8fd25)</td><td>2 Dec 2026, 1:00 PM</td><td>Code Review 1, 2 and 3</td><td>PASS on the code review. 0 Critical, 0 High, 0 Medium, 1 Low</td></tr>
+<tr><td class="build">B3c (f7d0b9c)</td><td>2 Dec 2026, about 8:59 PM</td><td>Code Review 1, 2 and 3, Nightly Audit, independent rig</td><td>NOT OK. 0 Critical, 3 High, 3 Medium. Fable later confirmed those 3 High and 3 Medium hold (the user, 2 Dec, 10:20 PM)</td></tr>
+<tr><td class="build">B3d (f38e8cb)</td><td>3 Dec 2026, about 10:05 AM</td><td>Code Review 1, 2 and 3, Nightly Audit, independent rig</td><td>NOT OK. 0 Critical, 0 High, 2 Medium, 6 Low. Not a go</td></tr>
+</table>
+<p>Not reviewed by this team: A3b (review dropped), B2g (review dropped), B3 and B3b (no review folder on this computer), B3e (being built, not sent for review).</p>
+
+<h3>SIM runs (review rig, made-up trips)</h3>
+<p>The trip rig loads the app files and does not change them. It checks the record, saves, modes, exports and reminders. These are made-up trip runs in headless Chrome, not the iPhone Simulator. The runs overlap, so they are not added into one total.</p>
+<table>
+<tr><th class="build">Build</th><th>Run</th><th>Result</th><th>When (AEST)</th></tr>
+<tr><td class="build">B2b</td><td>Big trip rig</td><td>Not run (the user)</td><td>1 Dec 2026</td></tr>
+<tr><td class="build">B2e</td><td>201-trip piece</td><td>177/177 Node replays. 176/177 real-app exports (the miss was a midnight Day Sheet row). 18/24 reminder trips (the 6 were same-minute alerts). 2/2 N1 checks</td><td>2 Dec 2026, in the 2:18 AM review</td></tr>
+<tr><td class="build">B2e</td><td>20,000 trips</td><td>19,276 passed and 724 failed, of 20,000, plus N1 passed. Of the fails, 595 were reminder trips (same-minute alerts), 126 were the midnight Day Sheet row, and 3 were a rig-clock artefact</td><td>2 Dec 2026, 1:43 AM to 8:46 AM</td></tr>
+<tr><td class="build">B2f</td><td>201 and 5,000</td><td>The 201 was run. The user stopped the 5,000 at 12:53 PM</td><td>2 Dec 2026</td></tr>
+<tr><td class="build">B3c</td><td>5,000 + 201 piece</td><td>5,000/5,000 passed, 0 failed. 201 piece all passed</td><td>2 Dec 2026, evening (workload 7:26 PM)</td></tr>
+<tr><td class="build">B3d</td><td>5,000 + 201 piece</td><td>Run 1 crashed in the runner. Not a pass. Rerun 5,000/5,000 passed, plus the 201 piece all passed</td><td>Rerun 3 Dec 2026, 12:01 AM to 1:19 AM</td></tr>
+<tr><td class="build">B3d</td><td>100,000</td><td>Stopped by the user at 9:10 AM. Last counter about 82,100 of 88,060 workload trips. 82,136 diaries on disk, all readable. No per-trip pass or fail file, so a full pass is not proven. 0 proven fails. 5,924 workload trips never reached. Not a 100,000 pass</td><td>3 Dec 2026, 1:19 AM to 9:10 AM</td></tr>
+<tr><td class="build">B3d</td><td>11,940 reminder runs of the 100,000 set</td><td>11,940/11,940 passed, 0 failed</td><td>3 Dec 2026, 9:13 AM to 9:15 AM</td></tr>
+<tr><td class="build">B3d</td><td>5,000 random real-app replays from the finished 100,000 diaries</td><td>5,000/5,000 passed, 5,000 distinct, none from the 3,731 that overlap the 5,000. Seed 1203091210</td><td>3 Dec 2026, 9:15 AM to 10:03 AM</td></tr>
+<tr><td class="build">B3d</td><td>Extra 150,000</td><td>Not started. The user&rsquo;s rule was to run it only if the 100,000 finished before 3:00 AM on 3 Dec, and as a different set</td><td>&mdash;</td></tr>
+</table>
+<p>The 500,000 overnight run was on the plan only, for when the user says so. It was not started.</p>
+
+<h3>iPhone Simulator builds (builder&rsquo;s record)</h3>
+<p>The review team did not run the iPhone Simulator. The seven records below are the builder&rsquo;s, from the app&rsquo;s git log and HANDOFF.</p>
+<table>
+<tr><th>When (AEST)</th><th>Record</th><th>What was recorded</th></tr>
+<tr><td>13 Nov 2026, 2:58 AM</td><td>commit 8cf5d5b</td><td>Capacitor wrap built and run in the iPhone Simulator. A test alert reached the simulator&rsquo;s locked screen</td></tr>
+<tr><td>13 Nov 2026, 3:32 AM</td><td>commit 94cd047</td><td>Page-stays-on-screen fault, seen in the iPhone Simulator, fixed</td></tr>
+<tr><td>13 Nov 2026, 10:41 AM</td><td>commit dfbaf54</td><td>Three faults found by running the wrapped app in the iPhone Simulator, fixed</td></tr>
+<tr><td>28 Nov 2026, 11:12 AM</td><td>commit 4ebbca0</td><td>Reduce Transparency compiled in a simulator build and seen in the iPhone Simulator. Not proven on a real phone</td></tr>
+<tr><td>28 Nov 2026, 2:35 PM</td><td>commit d634964</td><td>13 website screenshots from a scratch simulator build, made-up data</td></tr>
+<tr><td>29 Nov 2026</td><td>HANDOFF</td><td>iPhone project builds with A3. A demo copy was seen in the iPhone 17 Simulator, not on a phone</td></tr>
+<tr><td>2 Dec 2026, 11:20 PM</td><td>commit b031655</td><td>B3d (f38e8cb) built, run in the Simulator and on the user&rsquo;s iPhone 16 by cable</td></tr>
+</table>
+<p>B3d in the Simulator, from HANDOFF: iPhone 17 Simulator, iOS 27.2. The first-start screen and the Day clock stayed upright when turned. Catch-up and Correct this day turned sideways and came back upright. The iPad Air 11 Simulator turned freely. The user&rsquo;s phone-test file records the six-step test on the iPhone 16 as passed at 11:30 PM on 2 Dec. That is the user&rsquo;s test, not a review go.</p>
+
+<h3>Other checks on B3d</h3>
+<ul>
+<li>Eight locked checks, 2 Dec 2026, 11:37 PM to 11:47 PM: all passed, 19 / 11 / 32 / 28 / 82 / 92 / 24 / 3 = 291. Tests unchanged from B3c.</li>
+<li>Size sweep, 2 Dec 11:49 PM to 3 Dec 12:33 AM: 22 runs, 57 screens each, 1,254 screens. 8 iPhone sizes and 3 iPad sizes.</li>
+<li>B3c size sweep: 22 runs &times; 57 screens = 1,254 screens, 2 Dec 2026, 7:34 PM to 8:08 PM.</li>
+<li>Code Review 1, 2 and 3 reports, and the Nightly Audit report, all in for B3d.</li>
+<li>One file for the user, sent 3 Dec 2026, about 10:05 AM.</li>
+</ul>
+</section>
+
+<section id="hours">
+<h2>Hours worked</h2>
+<span class="src chk">Worked out from the records &middot; lower bound</span>
+<p>No timesheet of hours was ever logged. The figures below are worked out from the timestamps in the records. They are <b>lower bounds</b>: they only cover time between recorded events, not work that left no timestamp. The Claude and Grok Bot totals are <b>not added together</b>, because the two can overlap on the same day.</p>
+<div class="grid">
+<div class="card wide"><div class="num">73 h 54 min 44 s</div><div class="label">Claude record, through B3d</div><div class="note-s">The figure for the stamped B3d version. 111 sessions, 17 of them zero-length. Decision-log times and app git times combined, to 2 Dec 2026 (decision log to 11:31 PM; B3d handover at 11:21:58 PM).</div></div>
+<div class="card wide"><div class="num">75 h 36 min 44 s</div><div class="label">Claude record, including 3 Dec</div><div class="note-s">Adds 1 h 42 min on 3 Dec, after B3d.</div></div>
+<div class="card wide"><div class="num">0 h 18 min 14 s</div><div class="label">Grok Bot record, website git only</div><div class="note-s">6 sessions, 4 of them zero-length. Website git only.</div></div>
+</div>
+<h3>How it was worked out</h3>
+<ul>
+<li>Activity timestamps are sorted. A gap of more than 30 minutes starts a new session.</li>
+<li>A session&rsquo;s length is the time from its first timestamp to its last. A session with a single timestamp counts as zero length: it is a point in time, and its duration can&rsquo;t be measured from that record.</li>
+<li>A session that crosses midnight is split at midnight for the per-day table.</li>
+<li>These are lower bounds. They only cover time between recorded events.</li>
+<li>One exception: the Claude notes already record a session window of &ldquo;about 11:30 AM to 12:15 PM&rdquo; on 3 Dec (45 minutes). The 30-minute rule would split those two times into two zero-length points, so the recorded window is kept as one session.</li>
+</ul>
+<h3>Sources used</h3>
+<ul>
+<li><b>Claude, app git:</b> 201 commit times, 9 Nov 2026 10:51:09 PM to 3 Dec 2026 11:17:38 AM. The last is B3e, which is not in the B3d pack. The last B3d-related commit is the B3d handover at 2 Dec 2026, 11:21:58 PM.</li>
+<li><b>Claude, decision log:</b> the first clock time on each dated line (432 unique times, 7 Nov 2026 3:41 PM to 3 Dec 2026 10:48 AM). Later times on the same line were not used, because many are example times in the wording. Six dated lines with no clock were not used.</li>
+<li><b>Claude, notes session window:</b> &ldquo;about 11:30 AM to 12:15 PM AEST&rdquo; on 3 Dec.</li>
+<li><b>Grok Bot, website git:</b> eight commits, 2 Dec 2026 2:46:55 PM to 3 Dec 2026 12:28:23 PM. The last is after the stamped site fingerprint at d7e6186 and is not covered by it. The 9:34 to 9:35 AM commits on 3 Dec are the automatic CNAME delete and recreate during the certificate job.</li>
+</ul>
+<h3>Claude record, hours per day</h3>
+<table>
+<tr><th>Day (AEST)</th><th>Hours</th><th>Notes</th></tr>
+<tr><td>7 Nov 2026</td><td>2 h 45 min</td><td>Decision log only (app git starts 9 Nov)</td></tr><tr><td>8 Nov 2026</td><td>1 h 20 min</td><td>Decision log only</td></tr><tr><td>9 Nov 2026</td><td>6 h 34 min 41 s</td><td></td></tr><tr><td>10 Nov 2026</td><td>5 h 2 min 55 s</td><td></td></tr><tr><td>11 Nov 2026</td><td>4 h 31 min 52 s</td><td></td></tr><tr><td>12 Nov 2026</td><td>7 h 29 min 12 s</td><td></td></tr><tr><td>13 Nov 2026</td><td>3 h 23 min 53 s</td><td></td></tr><tr><td>14 Nov 2026</td><td>0 h 0 min</td><td>One git timestamp only (a point in time)</td></tr><tr><td>22 Nov 2026</td><td>0 h 0 min</td><td>One decision-log timestamp only (a point in time)</td></tr><tr><td>24 Nov 2026</td><td>0 h 25 min</td><td></td></tr><tr><td>26 Nov 2026</td><td>1 h 34 min 57 s</td><td></td></tr><tr><td>27 Nov 2026</td><td>7 h 8 min 19 s</td><td></td></tr><tr><td>28 Nov 2026</td><td>9 h 27 min 38 s</td><td></td></tr><tr><td>29 Nov 2026</td><td>5 h 13 min 13 s</td><td></td></tr><tr><td>30 Nov 2026</td><td>8 h 2 min 51 s</td><td></td></tr><tr><td>1 Dec 2026</td><td>4 h 28 min 30 s</td><td></td></tr><tr><td>2 Dec 2026</td><td>6 h 26 min 43 s</td><td>Last B3d handover 11:21:58 PM; decision log to 11:31 PM</td></tr>
+<tr class="total"><td>Through B3d</td><td>73 h 54 min 44 s</td><td></td></tr>
+<tr><td>3 Dec 2026</td><td>1 h 42 min</td><td>After B3d. See the note below.</td></tr>
+<tr class="total"><td>Claude total including 3 Dec</td><td>75 h 36 min 44 s</td><td></td></tr>
+</table>
+<p><span class="src chk">Checked for this report</span><br>The 17 day rows above add up to 73 h 54 min 44 s, and adding the 1 h 42 min on 3 Dec gives 75 h 36 min 44 s. Both match the totals in the hours file. 15 of the 17 days have time; 14 Nov and 22 Nov are single points (zero length).</p>
+<p>No timestamps were found on 15 to 21, 23 or 25 Nov 2026 in these records.</p>
+<p><b>3 Dec note:</b> the decision log has times at 10:00, 10:10, 10:15 and 10:48 AM. The 30-minute rule makes 10:00 to 10:15 one 15-minute session, and 10:48 a separate point. The B3e commit is at 11:17:38 AM (not in the B3d pack). The notes record the pack-building window as about 11:30 AM to 12:15 PM. The 11:17 commit is 13 minutes before 11:30 and 29 minutes after 10:48, so they join the recorded window: 10:48 AM to 12:15 PM is 1 h 27 min, plus the 15 minutes at 10:00 to 10:15, gives 1 h 42 min for the day.</p>
+<h3>Claude record, the parts</h3>
+<table>
+<tr><th>Record</th><th>Hours</th><th>Sessions (zero-length)</th></tr>
+<tr><td>App git, 201 commits including B3e</td><td>20 h 19 min 43 s</td><td>94 (44)</td></tr>
+<tr><td>App git through the B3d handover (200 commits)</td><td>20 h 19 min 43 s</td><td>93 (43)</td></tr>
+<tr><td>Decision-log entry times, all 432</td><td>45 h 25 min</td><td>106 (33)</td></tr>
+<tr><td>Decision-log entry times through 2 Dec</td><td>45 h 15 min</td><td>104 (32)</td></tr>
+<tr><td>Recorded pack-building window, 3 Dec</td><td>0 h 45 min</td><td>one recorded window</td></tr>
+</table>
+<p>The combined totals are not the sum of the git hours plus the decision-log hours, because many sessions overlap and merge when the two sets of times are put together.</p>
+<h3>Grok Bot record, hours per day (website git only)</h3>
+<table>
+<tr><th>Day (AEST)</th><th>Hours</th><th>Commits used</th></tr>
+<tr><td>2 Dec 2026</td><td>0 h 17 min 32 s</td><td>2:46:55 PM (alone); 4:13:01 PM (alone); 9:16:50 PM (alone); 10:41:33 to 10:59:05 PM (17 min 32 s)</td></tr>
+<tr><td>3 Dec 2026</td><td>0 h 0 min 42 s</td><td>9:34:52 to 9:35:34 AM (42 s, certificate job); 12:28:23 PM (alone)</td></tr>
+<tr class="total"><td>Total</td><td>0 h 18 min 14 s</td><td></td></tr>
+</table>
+<p>The Grok Bot chat timestamps could not be read, so this is only the eight public-site commits (17 min 32 s + 42 s = 18 min 14 s). It is a lower bound.</p>
+</section>
+
+<section id="build">
+<h2>The build, step by step</h2>
+<span class="src claude">Claude record (Claude's pack)</span>
+<p>Written by Claude on 3 Dec 2026, starting about 11:30 AM AEST. The pack says Claude only read things. Nothing in the code folder or in MED-003 was changed, built, committed or pushed.</p>
+<table>
+<tr><th>When (AEST)</th><th>What</th></tr>
+<tr><td>9 Nov 2026, 10:51 PM</td><td>First commit in the log, c2d3be0. The log has 201 commits from here to 4631534.</td></tr>
+<tr><td>24 Nov</td><td>A1, the first app build, finished.</td></tr>
+<tr><td>27 to 29 Nov</td><td>A2 (built 27 and 28 Nov) and A3 (built 28 and 29 Nov, finished 29 Nov).</td></tr>
+<tr><td>30 Nov</td><td>The user renamed the app Long Haul Notes (locked list J18 to J22, Rev BW to BY). B1 rebuild: record-only app, built 30 Nov to 1 Dec.</td></tr>
+<tr><td>2 Dec, 1:18 PM</td><td>App words locked as they read in B2f (Rev CO).</td></tr>
+<tr><td>2 Dec, 6:55 PM</td><td>B3c, commit f7d0b9c.</td></tr>
+<tr><td>2 Dec, 9:46 to 9:54 PM</td><td>The user&rsquo;s answers to Fable&rsquo;s B3c review.</td></tr>
+<tr><td>2 Dec, 10:55:25 PM</td><td><b>B3d</b>, commit f38e8cbfb2ccb6e573ec48a0171aaa0dcd6de81d.</td></tr>
+<tr><td>2 Dec, 11:20 PM</td><td>B3d put on the user&rsquo;s iPhone by cable. Build log commit b031655 at 11:21 PM (after this version).</td></tr>
+<tr><td>2 Dec, 11:30 PM</td><td>Phone test passed. The phone-test file records all six steps as PASS on the user&rsquo;s iPhone 16.</td></tr>
+<tr><td>3 Dec, 11:17 AM</td><td>B3e commit 4631534, part-done. Not in this pack.</td></tr>
+</table>
+<h3>What the app does</h3>
+<ul>
+<li>The driver&rsquo;s own reminders are set as plain phone alerts at the exact times the driver picks. Planned breaks can be set up to 72 hours ahead.</li>
+<li>The Day clock: a 24 HR clock, a 24 HR line and a 72 HR snake, with earlier and later buttons and a full-screen view.</li>
+<li>Three trip modes. GPS with one plain on/off state. A finger screen to catch up or correct a day. &ldquo;Same as the day before&rdquo;. Log sheets and Excel files shared through the phone&rsquo;s own Share menu.</li>
+<li>iPhone and iPad. Android is not built. Not for drivers until Fable and the Grok rig say OK.</li>
+</ul>
+<h3>What B3d changed since B3c</h3>
+<p>B3d is the fix job from Fable&rsquo;s review of B3c and the user&rsquo;s answers between 9:46 PM and 9:54 PM on 2 Dec. Summary of the builder&rsquo;s own records; not a new check of the app.</p>
+<ol class="steps">
+<li><span class="k">F1</span><div><h4>iPhone stays upright</h4><p>Except the finger screen (catch-up and Correct this day), which can turn sideways. The iPad turns freely as before.</p></div></li>
+<li><span class="k">F2</span><div><h4>Coffee-cup marks spaced</h4><p>Planned cups on the 24 HR clock are spaced round the circle. Never drawn across midnight, never too close.</p></div></li>
+<li><span class="k">F3</span><div><h4>Browser copy loads saved files first</h4><p>Its own saved files, then the network.</p></div></li>
+<li><span class="k">F4</span><div><h4>PLAN BREAKS times whole</h4><p>Times don&rsquo;t split across lines.</p></div></li>
+<li><span class="k">F5</span><div><h4>Quiet background saves</h4><p>Failed background saves don&rsquo;t show &ldquo;Not saved &ndash; tap again.&rdquo;</p></div></li>
+<li><span class="k">F6</span><div><h4>Refresh reopens a closed store</h4><p>If iOS closed the phone&rsquo;s data store.</p></div></li>
+<li><span class="k">F7</span><div><h4>No last position after a STOP</h4><p>The trip&rsquo;s last GPS point isn&rsquo;t written.</p></div></li>
+<li><span class="k">F11</span><div><h4>Broken Hill depot</h4><p>A home depot named Broken Hill no longer gives a red hour row or &ldquo;NSW time&rdquo;.</p></div></li>
+</ol>
+<p>Files changed: 7 files, 98 lines added, 28 removed (the change log, one iOS Swift file, and js/app.js, js/dayclock.js, js/sheets.js, js/store.js, sw.js). The eight checks passed: 19 / 11 / 32 / 28 / 82 / 92 / 24 / 3, on the builder&rsquo;s record. They were <b>not</b> re-run for this report.</p>
+<h3>Why B3d and not the latest commit</h3>
+<p>B3e is being built now. Its commit 4631534 (3 Dec, 11:17 AM AEST) is part-done, with unsaved changes to 3 files. B3d is the last finished build and the last one put on the phone. B3e is <b>not</b> in this pack.</p>
+</section>
+
+<section id="grok">
+<h2>Earlier work with the Grok Bot</h2>
+<span class="src grok">Grok Bot record (Sloane's timeline)</span>
+<p>A dated record of the website and related work the user and the Grok Bot did together, before and alongside the app build. Times are AEST. Sources: dated workstream notes, draft files on the shared computer, and the website&rsquo;s git log (read only; nothing pushed or changed).</p>
+<ol class="steps">
+<li><span class="k">28 Nov</span><div><h4>Website goal and look decided</h4><p>A public, working company website. Un-forced luxury, black and white, hints of gold and underscoring green. A Japanese colour-palette trial was rejected. Public wording describes the app only from locked decisions, as a guide, not a legal work diary. Standing rule: the user OKs each public screenshot before use. Company footer locked. First drafts built at 1:20:51 PM, with a polished draft at 1:33:18 PM and notes at 1:33:35 PM. Not the live site.</p></div></li>
+<li><span class="k">30 Nov</span><div><h4>App renamed Long Haul Notes</h4><p>The code and job folders kept the older names. A hunt for twenty free-to-use replacement names was started, then stopped the same day. Nothing was bought or registered.</p></div></li>
+<li><span class="k">2 Dec</span><div><h4>Website goes up</h4><p>The user told the Grok Bot to get the site up. The locked black-and-white look stayed; a more AI/media restyle was rejected. Locked wording: &ldquo;In testing &ndash; not available yet.&rdquo; Page copy says &ldquo;the user&rdquo;. The front page shows a Your state phone with a Western Australia time zone only (not &ldquo;WA rules&rdquo;).</p></div></li>
+<li><span class="k">3 Dec</span><div><h4>Certificate job</h4><p>9:31 AM: logo work shelved; nothing went live. The user asked for the website certificate job to be picked up again. 9:34:52 AM &ldquo;Delete CNAME&rdquo; (e246c38) and 9:35:34 AM &ldquo;Create CNAME&rdquo; (d7e6186): automatic commits after the custom domain was removed and re-added. The www address then had its own certificate (expires 2 March 2027). Enforce HTTPS was left off. After a fresh reload, the user said it seemed all good.</p></div></li>
+</ol>
+<h3>Website commits on 2 Dec</h3>
+<table>
+<tr><th>Time (AEST)</th><th>Commit</th><th>What</th></tr>
+<tr><td>2:46:55 PM</td><td>5bea6e2</td><td>First public publish</td></tr>
+<tr><td>4:13:01 PM</td><td>5b9b6a8</td><td>Long Haul Notes section updated with current screenshots</td></tr>
+<tr><td>9:16:50 PM</td><td>75549f9</td><td>Mode pack page, with animated screens; front page status updated</td></tr>
+<tr><td>10:41:33 PM</td><td>4bac444</td><td>Catch up and correct-a-day added as the last feature</td></tr>
+<tr><td>10:59:05 PM</td><td>4d39e82</td><td>SJG sheets added: Day Sheet, C1, U1, U2, C3, C3S, U3, U4, C7, U5</td></tr>
+</table>
+<ul>
+<li>About 9:26 PM: an exact copy of the then-live site (75549f9) was saved under the work folder.</li>
+<li>About 9:30 PM: at the user&rsquo;s request, a copy of build B3c was saved, left unchanged. B3c is not the version in this pack.</li>
+<li>Later on 2 Dec and into 3 Dec, a gold-coin logo draft for the website was started. None of it went live and none of it was locked.</li>
+<li>Live website head at the time of the stamp: commit d7e618614f298f4e64e25b8fd055260f0a909061 (SJG Media website repo). A later website commit at 12:28:23 PM on 3 Dec is not covered by that fingerprint.</li>
+</ul>
+
+</section>
+
+<section id="record">
+<h2>Where the record is</h2>
+<span class="src claude">Claude record (Claude's pack)</span>
+<p>The pack does not retell the story. It points to the files below, copied exactly as they are.</p>
+<table>
+<tr><th>Item</th><th>Where</th></tr>
+<tr><td>7. What was asked for and built, with dates</td><td>MED-003_DECISIONS.md (a dated log, 531 lines); a git log of 201 commits; the build log and change log; locked-list ticks and progress notes for each build A1 to B3; the job briefs the builder worked from.</td></tr>
+<tr><td>8. Every decision, who made it, when and why</td><td>MED-003_DECISIONS.md; MED-003_LOCKED.md (Rev CQ, 3 Dec 2026, about 10:12 AM AEST), where each locked row names who locked it, when, and where it is recorded; the Fable and Grok reviews; the builder&rsquo;s answers files.</td></tr>
+<tr><td>10. Specs, design notes, drawings, pictures</td><td>Project brief and project files, design packs, log sheet design tags, layout tick sheets, the A3 and B1 layout folders, pictures at the top of the MED-003 folder, and the app&rsquo;s design sources.</td></tr>
+</table>
+<h3>Who drafted what (what the PM says the files show)</h3>
+<p>From the PM&rsquo;s reply of 3 Dec. Not checked line by line.</p>
+<ul>
+<li>Mode names: the user&rsquo;s (Rev AR, 28 Nov).</li>
+<li>App name Long Haul Notes: the user&rsquo;s (30 Nov).</li>
+<li>Day clock rule: the user&rsquo;s (9 Nov).</li>
+<li>Sheet designs: drawn by Claude in the 8 Nov design packs, then picked and locked by the user (row G18).</li>
+<li>App words: mostly drafted by Claude, then locked by the user as they read in build B2f on 2 Dec at 1:18 PM AEST (Rev CO).</li>
+</ul>
+<h3>What is in the pack</h3>
+<ul>
+<li><b>Source zip:</b> the 116 source files exactly as in commit f38e8cb, taken with git archive, so the B3e changes on disk do not affect it. Left out: node_modules, built web files, iOS build folders, scratch (none are in git), the signing file (never committed), and the record files, which hold private notes.</li>
+<li><b>Source manifest:</b> one SHA-256 line for each of the 116 files.</li>
+<li><b>Notes folder (private):</b> exact copies of the notes, logs, plans and handovers, plus 11_proof. Not fit to publish as it is. <b>It was not copied onto the shared computer in full.</b> Only 4 key documents are here. The other 465 files are covered by the notes manifest (469 lines), whose hash is stamped.</li>
+</ul>
+<table>
+<tr><th>Notes folder part</th><th>Files</th></tr>
+<tr><td>Top level (read-me, what this version does, where the record is, private flags, the PM&rsquo;s reply)</td><td>5</td></tr>
+<tr><td>06_records_exact / repo_at_f38e8cb: docs 131, .claude 4, build log 1, change log 1, project notes 1</td><td>138</td></tr>
+<tr><td>06_records_exact / MED-003_OneDrive</td><td>315</td></tr>
+<tr><td>06_records_exact / the Codex notes file (not in git)</td><td>1</td></tr>
+<tr><td><b>06_records_exact total</b> (138 + 315 + 1)</td><td><b>454</b></td></tr>
+<tr><td>11_proof</td><td>10</td></tr>
+<tr class="total"><td>Notes folder total (5 + 454 + 10)</td><td>469</td></tr>
+</table>
+<p><b>11_proof</b> holds the git history (all 201 commits, full commit hashes, the B3d commit, git&rsquo;s own ID for each file at B3d, git status), INVENTORY_MED-003_OneDrive (SHA-256 of 1,058 files, including the large files not copied) and INVENTORY_scratch_uncommitted (SHA-256 of all 8,189 files in the builder&rsquo;s scratch folder, which also holds B3e work done after f38e8cb). Dates in the dates files are UTC; add 10 hours for AEST.</p>
+<ul>
+<li>Some large MED-003 files (PDFs, review zips, videos, .tgz files and picture folders, about 800 MB) and the scratch folder weren&rsquo;t copied. They are fingerprinted in the 11_proof inventories instead.</li>
+<li>The notes folder was not copied in full. Only 4 key documents are on this computer. The other 465 files are covered by the notes manifest, whose hash is stamped.</li>
+</ul>
+</section>
+
+<section id="proof">
+<h2>Proof and fingerprints</h2>
+<span class="src chk">Checked for this report</span>
+<p>Checks run on the shared computer on 3 Dec 2026, reading the files only. Nothing was moved, edited or deleted.</p>
+<table>
+<tr><th>Check</th><th>Expected</th><th>Result</th></tr>
+<tr><td>Source zip SHA-256</td><td class="hash">390d226f&hellip;fbe537</td><td class="ok">Match</td></tr>
+<tr><td>Source manifest SHA-256</td><td class="hash">aae729ac&hellip;6b49b7e</td><td class="ok">Match</td></tr>
+<tr><td>Files in the zip</td><td>116</td><td class="ok">116</td></tr>
+<tr><td>Zip files against the manifest</td><td>116 of 116</td><td class="ok">116 of 116 OK</td></tr>
+<tr><td>Stamp items 1 to 7 against the stamp-items file</td><td>7 of 7</td><td class="ok">7 of 7 OK</td></tr>
+<tr><td>Stamp-items file (item 8) against the stamp list</td><td>1 of 1</td><td class="ok">Match</td></tr>
+<tr><td>.ots files in the stamp folder</td><td>8</td><td class="ok">8 of 8 found; 8 of 8 match their items</td></tr>
+<tr><td>Lines in the notes manifest</td><td>469</td><td class="ok">469 of 469</td></tr>
+<tr><td>Notes files on this computer, against the manifest</td><td>4 of 4</td><td class="ok">4 of 4 match</td></tr>
+<tr><td>Other notes files (469 &minus; 4 = 465)</td><td>&ndash;</td><td>Not on this computer. Hashed in place on the user&rsquo;s Mac, per the stamp list. Covered by the stamped manifest hash.</td></tr>
+<tr><td>Hours and messages file SHA-256</td><td class="hash">5bba8b5b&hellip;c4c415</td><td class="ok">Match</td></tr>
+<tr><td>Hours per-day tables add up</td><td>73 h 54 min 44 s; 75 h 36 min 44 s; 0 h 18 min 14 s</td><td class="ok">All three add up</td></tr>
+<tr><td>App build line in the source</td><td>&ldquo;B3d (2 Dec 2026)&rdquo;</td><td class="ok">Match</td></tr>
+<tr><td>iOS version and build in the project settings</td><td>1.0 (1)</td><td class="ok">Match</td></tr>
+<tr><td>Commit f38e8cb in the zip</td><td>&ndash;</td><td>The zip carries no commit stamp, so the commit can&rsquo;t be read from it. It is recorded in the pack&rsquo;s git files.</td></tr>
+</table>
+<p>The hours and messages file arrived after the stamp, so it is not one of the 8 stamped items.</p>
+<h3>The 116 source files, by folder</h3>
+<p>Top level 10, css 1, data 1, icons 5, img 10, ios 21, js 29, sounds 1, tests 14, tools 10, vendor 14. That is 10 + 1 + 1 + 5 + 10 + 21 + 29 + 1 + 14 + 10 + 14 = 116. Unzipped size: 12,548,753 bytes.</p>
+<h3>Fingerprints stamped (8 items)</h3>
+<table>
+<tr><th>#</th><th>Item and SHA-256</th></tr>
+<tr><td>1</td><td><b>LHN_source_B3d_20261203.zip</b><br>116 source files, exact from commit f38e8cb<div class="hash">390d226f8ec9b5351e52e8c3e4d9adf4eab7b58908a0ce703497fa9fe8fbe537</div></td></tr><tr><td>2</td><td><b>LHN_manifest_B3d_20261203.sha256</b><br>One SHA-256 line per source file (116 lines)<div class="hash">aae729acb4234b17ab5b685bf7b0d3f5c8fa93cccb6aae79371cc1aee6b49b7e</div></td></tr><tr><td>3</td><td><b>LHN_pow-notes_20261203.sha256</b><br>Manifest of the private notes folder (469 files). The folder stays private.<div class="hash">fdfeca15c74f58cd49393b21fe1fc5d7b4e127899ad7c818f2116299d31bfd8d</div></td></tr><tr><td>4</td><td><b>sjgmedia-site-d7e6186.tar</b><br>Archive of the SJG Media website repo at commit d7e6186 (73 files)<div class="hash">dc9ba494a42ddae7c80d2934fc277ef669d551203f470363588c7346b96c6689</div></td></tr><tr><td>5</td><td><b>sjgmedia-site-d7e6186.fingerprint.txt</b><br>Short public-safe note of that commit and archive hash<div class="hash">aa6ee2c52fff88b3b3c959e5389f05f695e83a95ea38e5d56b2df22cfed51da2</div></td></tr><tr><td>6</td><td><b>SLOANE_haul-diary-work_manifest_20261203.sha256</b><br>Manifest of 1,177 files from the Grok Bot&#x27;s earlier work. The manifest stays on the computer.<div class="hash">a78491f255d54c18ddd6c792ffbd46c46da36a0108c070541a8303e20dbc61dd</div></td></tr><tr><td>7</td><td><b>SLOANE_haul-diary-timeline_20261203.md</b><br>Dated, private-safe timeline of the earlier Grok Bot work<div class="hash">ea302be7ff0b38db3598e8a5cdfde32709842cc1596d03f55b818a1377ac6934</div></td></tr><tr><td>8</td><td><b>LHN_stamp-items_20261203.sha256</b><br>One SHA-256 line for items 1 to 7<div class="hash">cc027b4484df1b396794a1bfd14be91ec95eb966cb9f13923d25c1755d4a4039</div></td></tr>
+</table>
+<p>Item 8 covers items 1 to 7; all 8 items were stamped on their own. Only these fingerprints leave the shared computer.</p>
+<h3>Website fingerprint</h3>
+<pre>site     www.sjgmedia.au
+repo     SJG Media website repo
+commit   d7e618614f298f4e64e25b8fd055260f0a909061 (d7e6186)
+date     2026-12-03 09:35:34 +1000 (AEST, Australia/Brisbane)
+subject  Create CNAME
+archive  sjgmedia-site-d7e6186.tar (73 files)
+sha256   dc9ba494a42ddae7c80d2934fc277ef669d551203f470363588c7346b96c6689</pre>
+<h3>Notes folder fingerprints (top level and 11_proof, 15 of 469)</h3>
+<p>From the notes manifest. The other 454 lines are in the manifest, whose hash is item 3.</p>
+<pre>38eedeb9756eeee35cec811117f2e6278f112c87689870d93fff539e2520ac61  00_READ_ME_FIRST.md
+c9179d6400b76c8af9e6c841cf14ef034612a1f513aa7c15b9f4ade52ce107fd  05_WHAT_THIS_VERSION_DOES_B3d.md
+7bfe3d31c5c35cda139089f8ac41eae6ac5badeb1d453cb224522a381442f63a  07-10_WHERE_THE_RECORD_IS.md
+4ea77c88901d905e2d5443bb1e422f752e3f3a88bd63ed12f5698488dd11fd56  11_proof/INVENTORY_MED-003_OneDrive_all_files.sha256
+63adf356a045b609bb67d7de965de18747a2bf884e790ed1e2a8fc8402aad545  11_proof/INVENTORY_MED-003_OneDrive_dates_sizes_UTC.txt
+dc24a3b8f6679f10f2bc3a55c84a6f50a3c8ae7f76000a67d97ed604107f35a7  11_proof/INVENTORY_scratch_dates_sizes_UTC.txt
+9c9f3b75043cf6473545f7f90d7799fd75f256a5f85e76fce4d5c7a905e173f6  11_proof/INVENTORY_scratch_uncommitted.sha256
+65f4fbeff7c9c2c275a8632ebe731b0e097181bcf0ca3ff4762ae7fabc7a4ac9  11_proof/git_log_full_hashes.txt
+95834065dbb28f3435c90c6e6a71cb52cdf7f80b882adb6b8a374433ebba3ed2  11_proof/git_log_stat_all_201_commits.txt
+2919f57c2ce441b1fd5480499530db993ef46905bce4d1d9e64725898b624e33  11_proof/git_ls-tree_f38e8cb_blob_ids.txt
+b42e7e5183f74e626f0ff8557855f7de80de20e0ce24ff640926413c0384fdc6  11_proof/git_remote.txt
+c5743adb58f89d6af0ec447ef79d35f26efaf4f8a933026b77909308dcf1d58d  11_proof/git_show_f38e8cb_B3d.txt
+1a0ed5b3abb4c0a89be68944a3ad79c43e135c07ff6ffee3bd813517dfb5eb51  11_proof/git_status_20261203.txt
+360a7769dd98d4c207c80622b0b47e2bb8eee516eeab0fbc151f332043ff57ea  12_PRIVATE_FLAGS.md
+a771cd059a90607497cb261cc5511aed581ced8670f80acad330e88dd876b6f5  PM_REPLY_TO_HQ_20261203_1124.txt</pre>
+</section>
+
+<section id="rules">
+<h2>What we held ourselves to</h2>
+<div class="rules">
+<div><b>Record only</b>The app shows no fatigue rule anywhere a driver looks. It keeps the driver&rsquo;s own record.</div>
+<div><b>The locked line</b>Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</div>
+<div><b>Only fingerprints leave</b>Files, names and private details stay on the shared computer (rule M22).</div>
+<div><b>Source untouched</b>The zip is exactly commit f38e8cb. Nothing in it was edited to tidy it up.</div>
+<div><b>No guessing</b>Figures on this page come from the records. Hours are lower bounds.</div>
+<div><b>Not overclaimed</b>B3d is not pushed, not reviewed by Fable, and not yet for drivers. B3e is not in this pack. A stamp shows when a record existed and that it hasn&rsquo;t changed. It does not by itself show effort.</div>
+</div>
+</section>
+
+<section id="privacy">
+<h2>Privacy and flags</h2>
+<span class="src chk">Checked for this report</span>
+<p>The notes folder is <b>not fit to publish</b>. The pack&rsquo;s private-flags file lists where private items sit. This page shows none of their values.</p>
+<ul>
+<li><b>Source zip:</b> no keys, secrets, environment files, signing file, personal email address or company account numbers were found by the pack&rsquo;s pattern search. A pattern search can miss things, so treat that as a minimum. The only email-like text in the source is open-source library authors&rsquo; public contact lines in a licence notice, which is fine to keep.</li>
+<li><b>Notes folder:</b> holds private build notes, personal contact details, company account details, other companies&rsquo; names and documents, source-control account details, and adviser material. None of it is on this page or on the network.</li>
+</ul>
+<div class="status"><b>FLAG.</b> Code comments in <b>js/rules.js</b> name a person. They were left as-is so the zip still matches the commit. A few other files in js/, tests/ and tools/ also carry name references in comments or labels; they were left as-is too. Keep the zip private (only its fingerprint goes out). If a cleaned copy is wanted, the user decides, and that copy would need its own fingerprint.</div>
+
+</section>
+
+
+
+</main>
+<footer>
+<p><strong>SJG MEDIA</strong> &middot; Proof of work &middot; build B3d &middot; 3 Dec 2026</p>
+<p>Method: counted and checked from the records on the shared computer on 3 Dec 2026, AEST. Hours are worked out from timestamps and are lower bounds, not a timesheet.</p>
+<p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Long Haul Notes and RedPen Pro are SJG Media products.</p>
+</footer>
+</body>
+</html>
