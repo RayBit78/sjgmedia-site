@@ -166,6 +166,13 @@
   .feat .words { max-width: 34rem; }
   .feat h2 { margin-bottom: 1rem; }
   .feat p { margin: .7rem 0; }
+  .feat .words ul,
+  .feat .words ol {
+    margin: 1em 0;
+    padding-left: 20px;
+    line-height: 1.7;
+  }
+  .feat .words li { margin: 0; }
   .views { font-weight: 600; letter-spacing: .02em; }
   .lock { font-size: .92rem; font-weight: 600; color: var(--green); margin-top: 1.4rem !important; }
   .solo { display: block; width: 100%; height: auto; }
@@ -202,6 +209,17 @@
   .sheetgal .made { font-size: .875rem; margin-top: 1.4rem; }
   @media (min-width: 520px) { .sheet-grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 820px) { .sheet-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .caps { list-style: none; margin: .9rem 0 0; padding: 0; text-align: left; font-size: .875rem; line-height: 1.4; }
+  .caps li { margin: 0 0 .25rem; padding: 3px 10px; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; color: #555; }
+  .caps li.still { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; }
+  @media (prefers-reduced-motion: no-preference) {
+    .caps li, .caps li.still { background: transparent; border-left-color: transparent; color: #555; box-shadow: none; animation: var(--glow) var(--total) linear infinite; animation-delay: var(--d); }
+    .loop:has(input:checked) .caps li { animation-play-state: paused; }
+  }
+  @keyframes glow2 { 0%, 64%, 100% { background: transparent; border-left-color: transparent; color: #555; box-shadow: none; } 14%, 50% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 8px rgba(27,122,58,.22); } 32% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 16px rgba(27,122,58,.42); } }
+  @keyframes glow3 { 0%, 42.3%, 100% { background: transparent; border-left-color: transparent; color: #555; box-shadow: none; } 9%, 33.3% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 8px rgba(27,122,58,.22); } 21% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 16px rgba(27,122,58,.42); } }
+  @keyframes glow4 { 0%, 32%, 100% { background: transparent; border-left-color: transparent; color: #555; box-shadow: none; } 7%, 25% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 8px rgba(27,122,58,.22); } 16% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 16px rgba(27,122,58,.42); } }
+  @keyframes glow5 { 0%, 27%, 100% { background: transparent; border-left-color: transparent; color: #555; box-shadow: none; } 7%, 20% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 8px rgba(27,122,58,.22); } 13.5% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 16px rgba(27,122,58,.42); } }
   .bottom { max-width: 40rem; margin: 0 auto; border-top: 1px solid var(--gold); padding: 3rem 0 3.5rem; }
   .bottom .lock { font-size: 1rem; margin-top: 0 !important; }
   @media (min-width: 820px) {
@@ -242,14 +260,23 @@
       <img style="--d:2.58s" src="lhn-p1/01c_day-clock_1x.webp" srcset="lhn-p1/01c_day-clock_1x.webp 1x, lhn-p1/01c_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 24 HR LINE view" loading="lazy" decoding="async">
       <img style="--d:4.08s" src="lhn-p1/01e_day-clock_1x.webp" srcset="lhn-p1/01e_day-clock_1x.webp 1x, lhn-p1/01e_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock picture full screen" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow4;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li class="still" style="--d:-0.42s">Day clock, 24 HR CLOCK view, with a finger about to flick sideways</li>
+      <li style="--d:1.08s">Day clock, 72 HR RING view</li>
+      <li style="--d:2.58s">Day clock, 24 HR LINE view</li>
+      <li style="--d:4.08s">Day clock picture full screen</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-the-day-clock" aria-label="Pause the moving pictures for The Day clock"><label class="pp" for="pp-the-day-clock"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
     <h2 id="h-the-day-clock">The Day clock</h2>
-    <p>The home screen is the Day clock. The title in the top bar is “Day clock”, with “☰” “MENU” at the top right. The big clock sits in the middle, and the main buttons stay pinned at the bottom. Those buttons change with what the user is doing. Examples on screen: “▶ START JOURNEY”, “BREAK”, “WORK”, “▶ BREAK OVER”, “▶ BACK TO DRIVING”, “STOP FOR TODAY”.</p>
-    <p>Flick the clock sideways to change the view. The name above the picture is one of these, exactly:</p>
-    <p><span class="views">“24 HR CLOCK” · “72 HR RING” · “24 HR LINE” · “72 HR SNAKE”</span></p>
-    <p>Tap the clock for full screen. The full-screen picture says “tap to go back”.</p>
+    <p>The home screen is the Day clock.</p>
+    <ul>
+      <li>The title in the top bar is “Day clock”, with “☰” “MENU” at the top right.</li>
+      <li>The big clock sits in the middle, and the main buttons stay pinned at the bottom. Those buttons change with what the user is doing. Examples on screen: “▶ START JOURNEY”, “BREAK”, “WORK”, “▶ BREAK OVER”, “▶ BACK TO DRIVING”, “STOP FOR TODAY”.</li>
+      <li>Flick the clock sideways to change the view. The name above the picture is one of these, exactly: <span class="views">“24 HR CLOCK” · “72 HR RING” · “24 HR LINE” · “72 HR SNAKE”</span></li>
+      <li>Tap the clock for full screen. The full-screen picture says “tap to go back”.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -262,13 +289,22 @@
       <img style="--d:2.58s" class="still" src="lhn-p1/02c_twist_1x.webp" srcset="lhn-p1/02c_twist_1x.webp 1x, lhn-p1/02c_twist_2x.webp 2x" width="556" height="890" alt="Two fingers twisting the Day clock further" loading="lazy" decoding="async">
       <img style="--d:4.08s" src="lhn-p1/02d_twist_1x.webp" srcset="lhn-p1/02d_twist_1x.webp 1x, lhn-p1/02d_twist_2x.webp 2x" width="556" height="890" alt="Day clock after a twist, with a line saying which hours are on the face" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow4;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">Day clock before a twist</li>
+      <li style="--d:1.08s">Two fingers twisting the Day clock</li>
+      <li class="still" style="--d:2.58s">Two fingers twisting the Day clock further</li>
+      <li style="--d:4.08s">Day clock after a twist, with a line saying which hours are on the face</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-twist-the-dial" aria-label="Pause the moving pictures for Twist the dial"><label class="pp" for="pp-twist-the-dial"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
     <h2 id="h-twist-the-dial">Twist the dial</h2>
-    <p>Two fingers turn the “24 HR CLOCK” or the “72 HR RING” to look earlier or later. The “24 HR LINE” and the “72 HR SNAKE” do not twist.</p>
-    <p>A line on the screen says which hours are on the face, from one time to another. It only shows when the face is turned.</p>
-    <p>A turned face goes back to showing the current time when the user opens “☰” “MENU” or leaves the Day clock. It also goes back at midnight, and when the user returns to the app after more than about five minutes away.</p>
+    <ul>
+      <li>Two fingers turn the “24 HR CLOCK” or the “72 HR RING” to look earlier or later.</li>
+      <li>The “24 HR LINE” and the “72 HR SNAKE” do not twist.</li>
+      <li>A line on the screen says which hours are on the face, from one time to another. It only shows when the face is turned.</li>
+      <li>A turned face goes back to showing the current time when the user opens “☰” “MENU” or leaves the Day clock. It also goes back at midnight, and when the user returns to the app after more than about five minutes away.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -281,12 +317,22 @@
       <img style="--d:2.58s" src="lhn-p1/03c_plan-by-finger_1x.webp" srcset="lhn-p1/03c_plan-by-finger_1x.webp 1x, lhn-p1/03c_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger lifted, planned break set" loading="lazy" decoding="async">
       <img style="--d:4.08s" src="lhn-p1/03e_plan-by-finger_1x.webp" srcset="lhn-p1/03e_plan-by-finger_1x.webp 1x, lhn-p1/03e_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Double tap on a coffee cup shows CANCEL BREAK" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow4;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li class="still" style="--d:-0.42s">Finger holding the grey part of the clock, a coffee cup bubble with the time on it</li>
+      <li style="--d:1.08s">Finger sliding the coffee cup round the clock</li>
+      <li style="--d:2.58s">Finger lifted, planned break set</li>
+      <li style="--d:4.08s">Double tap on a coffee cup shows CANCEL BREAK</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-plan-breaks-by-finger" aria-label="Pause the moving pictures for Plan breaks by finger"><label class="pp" for="pp-plan-breaks-by-finger"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
     <h2 id="h-plan-breaks-by-finger">Plan breaks by finger</h2>
-    <p>On the full-screen clock, hold the grey part still to come and a ☕ bubble shows the time. Slide to move it, then lift to drop the break.</p>
-    <p>Hold a ☕ to move it. Double tap a ☕ for “CANCEL BREAK”.</p>
+    <ul>
+      <li>On the full-screen clock, hold the grey part still to come and a ☕ bubble shows the time.</li>
+      <li>Slide to move it, then lift to drop the break.</li>
+      <li>Hold a ☕ to move it.</li>
+      <li>Double tap a ☕ for “CANCEL BREAK”.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -295,9 +341,12 @@
   <div class="pic"><img class="solo" src="lhn-p1/04a_plan-breaks_1x.webp" srcset="lhn-p1/04a_plan-breaks_1x.webp 1x, lhn-p1/04a_plan-breaks_2x.webp 2x" width="556" height="890" alt="PLAN BREAKS in the yellow box of the menu wheel" loading="lazy" decoding="async"></div>
   <div class="words">
     <h2 id="h-plan-breaks">PLAN BREAKS</h2>
-    <p>From “☰” “MENU”, open “PLAN BREAKS”. The screen heading is “Plan your breaks”. When a break is being moved, the heading is “Move a planned break”.</p>
-    <p>A clicking “▲” / “▼” wheel sets the time in 15-minute steps. The wheel always opens with room to go forward.</p>
-    <p>Buttons on this screen: “✓ CONFIRM”, “✓ CONFIRM MOVE”, “＋ ADD”, “DONE”, and “DELETE THIS PLANNED BREAK”.</p>
+    <p>From “☰” “MENU”, open “PLAN BREAKS”.</p>
+    <ul>
+      <li>The screen heading is “Plan your breaks”. When a break is being moved, the heading is “Move a planned break”.</li>
+      <li>A clicking “▲” / “▼” wheel sets the time in 15-minute steps. The wheel always opens with room to go forward.</li>
+      <li>Buttons on this screen: “✓ CONFIRM”, “✓ CONFIRM MOVE”, “＋ ADD”, “DONE”, and “DELETE THIS PLANNED BREAK”.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -308,15 +357,21 @@
       <img style="--d:-0.42s" src="lhn-p1/05b_reminders_1x.webp" srcset="lhn-p1/05b_reminders_1x.webp 1x, lhn-p1/05b_reminders_2x.webp 2x" width="556" height="890" alt="New reminder screen" loading="lazy" decoding="async">
       <img style="--d:1.08s" class="still" src="lhn-p1/05c_reminders_1x.webp" srcset="lhn-p1/05c_reminders_1x.webp 1x, lhn-p1/05c_reminders_2x.webp 2x" width="556" height="890" alt="Yellow reminder banner on the Day clock" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow2;--total:3.0s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">New reminder screen</li>
+      <li class="still" style="--d:1.08s">Yellow reminder banner on the Day clock</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-reminders" aria-label="Pause the moving pictures for Reminders"><label class="pp" for="pp-reminders"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
     <h2 id="h-reminders">Reminders</h2>
     <p>From “☰” “MENU”, open “REMINDERS”. The screen heading is “Reminders”.</p>
-    <p>The user sets a time and gets a phone alert. The three kinds on the form are “EVERY … HRS OF DRIVING”, “EVERY … HRS OF WORK”, and “AT A CLOCK TIME”. The add button is “＋ ADD A REMINDER”.</p>
-    <p>With the app open, a yellow banner shows too. It reads “Reminder:” then the time or words, then “You set this reminder.” (or “You set these reminders.” if two go off in the same minute), and “OK”.</p>
-    <p>If phone alerts are off, a line says: “Phone alerts are off – turn them on in your iPhone’s Settings.” One tap on that line opens the iPhone’s Settings for the app.</p>
-    <p>A second line can appear: “Phone alerts were not set – the app tries again at your next tap.” That one is not tappable.</p>
+    <ul>
+      <li>The user sets a time and gets a phone alert. The three kinds on the form are “EVERY … HRS OF DRIVING”, “EVERY … HRS OF WORK”, and “AT A CLOCK TIME”. The add button is “＋ ADD A REMINDER”.</li>
+      <li>With the app open, a yellow banner shows too. It reads “Reminder:” then the time or words, then “You set this reminder.” (or “You set these reminders.” if two go off in the same minute), and “OK”.</li>
+      <li>If phone alerts are off, a line says: “Phone alerts are off – turn them on in your iPhone’s Settings.” One tap on that line opens the iPhone’s Settings for the app.</li>
+      <li>A second line can appear: “Phone alerts were not set – the app tries again at your next tap.” That one is not tappable.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -327,13 +382,19 @@
       <img style="--d:-0.42s" src="lhn-p1/06a_coming-up_1x.webp" srcset="lhn-p1/06a_coming-up_1x.webp 1x, lhn-p1/06a_coming-up_2x.webp 2x" width="556" height="890" alt="Day clock with a finger about to scroll down" loading="lazy" decoding="async">
       <img style="--d:1.08s" class="still" src="lhn-p1/06c_coming-up_1x.webp" srcset="lhn-p1/06c_coming-up_1x.webp 1x, lhn-p1/06c_coming-up_2x.webp 2x" width="556" height="890" alt="CANCEL BREAK on a planned break under the clock" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow2;--total:3.0s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">Day clock with a finger about to scroll down</li>
+      <li class="still" style="--d:1.08s">CANCEL BREAK on a planned break under the clock</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-coming-up" aria-label="Pause the moving pictures for Coming up"><label class="pp" for="pp-coming-up"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
     <h2 id="h-coming-up">Coming up</h2>
-    <p>Scroll down under the clock to the heading “Coming up”. There is a row for every planned ☕ break and 🔔 reminder.</p>
-    <p>Each row names the break or reminder and its time.</p>
-    <p>Double tap a row for “CANCEL BREAK” or “CANCEL REMINDER”. Hold a row to change it.</p>
+    <ul>
+      <li>Scroll down under the clock to the heading “Coming up”. There is a row for every planned ☕ break and 🔔 reminder.</li>
+      <li>Each row names the break or reminder and its time.</li>
+      <li>Double tap a row for “CANCEL BREAK” or “CANCEL REMINDER”. Hold a row to change it.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -345,12 +406,16 @@
       <img style="--d:1.08s" src="lhn-p1/07b_menu-wheel_1x.webp" srcset="lhn-p1/07b_menu-wheel_1x.webp 1x, lhn-p1/07b_menu-wheel_2x.webp 2x" width="556" height="890" alt="Finger spinning the menu wheel" loading="lazy" decoding="async">
       <img style="--d:2.58s" class="still" src="lhn-p1/07c_menu-wheel_1x.webp" srcset="lhn-p1/07c_menu-wheel_1x.webp 1x, lhn-p1/07c_menu-wheel_2x.webp 2x" width="556" height="890" alt="Finger on the yellow box of the menu wheel" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow3;--total:4.5s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">Menu wheel open</li>
+      <li style="--d:1.08s">Finger spinning the menu wheel</li>
+      <li class="still" style="--d:2.58s">Finger on the yellow box of the menu wheel</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-the-menu" aria-label="Pause the moving pictures for The menu"><label class="pp" for="pp-the-menu"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
     <h2 id="h-the-menu">The menu</h2>
     <p>Tap “☰” “MENU”. The menu is headed “MENU”, with “✕ CLOSE”. It is a spinning wheel of big rows, each with an icon, a title and a short line about it. Spin it, then tap the yellow box to open. The hint at the bottom says: “flick ▲ ▼ to spin · tap the yellow box to open”.</p>
-    <p>The menu also has “GPS ON” and “GPS OFF”.</p>
     <p>The ten row titles, exactly:</p>
     <ol>
       <li>“LOCK MODE”</li>
@@ -364,6 +429,9 @@
       <li>“MAP”</li>
       <li>“SETTINGS”</li>
     </ol>
+    <ul>
+      <li>The menu also has “GPS ON” and “GPS OFF”.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -377,13 +445,25 @@
       <img style="--d:3.18s" src="lhn-p1/08d_last-168_1x.webp" srcset="lhn-p1/08d_last-168_1x.webp 1x, lhn-p1/08d_last-168_2x.webp 2x" width="556" height="890" alt="Finger holding an entry to correct that day" loading="lazy" decoding="async">
       <img style="--d:4.38s" src="lhn-p1/08e_last-168_1x.webp" srcset="lhn-p1/08e_last-168_1x.webp 1x, lhn-p1/08e_last-168_2x.webp 2x" width="556" height="890" alt="The finger screen opened on that day" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow5;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li class="still" style="--d:-0.42s">LAST 168 HOURS with the counts</li>
+      <li style="--d:0.78s">LAST 168 HOURS list, finger on FULL SCREEN</li>
+      <li style="--d:1.98s">LAST 168 HOURS full screen</li>
+      <li style="--d:3.18s">Finger holding an entry to correct that day</li>
+      <li style="--d:4.38s">The finger screen opened on that day</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-last-168-hours" aria-label="Pause the moving pictures for LAST 168 HOURS"><label class="pp" for="pp-last-168-hours"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
     <h2 id="h-last-168-hours">LAST 168 HOURS</h2>
     <p>From “☰” “MENU”, open “LAST 168 HOURS”. The screen heading is “Last 168 hours”.</p>
-    <p>It lists every change in the last 168 hours, with the counts “DRIVING HRS”, “WORK HRS”, “OFF DUTY HRS”, and “BREAKS” plus the user’s own minutes setting. The lines are named “DRIVING”, “WORK”, “BREAK” and “OFF DUTY”.</p>
-    <p>There is a “⛶ FULL SCREEN” view, and “📤 EXPORT”. The main screen says: “Your own record of what you tapped – not a rule check. Tap a line to open that day. Hold it to correct it.” The full-screen line says: “Hold a line to correct that day.”</p>
+    <ul>
+      <li>It lists every change in the last 168 hours, with the counts “DRIVING HRS”, “WORK HRS”, “OFF DUTY HRS”, and “BREAKS” plus the user’s own minutes setting.</li>
+      <li>The lines are named “DRIVING”, “WORK”, “BREAK” and “OFF DUTY”.</li>
+      <li>There is a “⛶ FULL SCREEN” view, and “📤 EXPORT”.</li>
+      <li>The main screen says: “Your own record of what you tapped – not a rule check. Tap a line to open that day. Hold it to correct it.”</li>
+      <li>The full-screen line says: “Hold a line to correct that day.”</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -396,12 +476,22 @@
       <img style="--d:2.58s" src="lhn-p1/09c_finger-screen_1x.webp" srcset="lhn-p1/09c_finger-screen_1x.webp 1x, lhn-p1/09c_finger-screen_2x.webp 2x" width="1010" height="436" alt="Driving time drawn on the day" loading="lazy" decoding="async">
       <img style="--d:4.08s" src="lhn-p1/09e_finger-screen_1x.webp" srcset="lhn-p1/09e_finger-screen_1x.webp 1x, lhn-p1/09e_finger-screen_2x.webp 2x" width="1010" height="436" alt="Box listing the days being saved" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow4;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">Finger screen sideways, a day picked in the day bar</li>
+      <li class="still" style="--d:1.08s">Finger dragging along the driving row</li>
+      <li style="--d:2.58s">Driving time drawn on the day</li>
+      <li style="--d:4.08s">Box listing the days being saved</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-correct-or-catch-up-days-by-finger" aria-label="Pause the moving pictures for Correct or catch up days by finger"><label class="pp" for="pp-correct-or-catch-up-days-by-finger"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
     <h2 id="h-correct-or-catch-up-days-by-finger">Correct or catch up days by finger</h2>
     <p>From “☰” “MENU”, open “CORRECT OR CATCH UP DAYS”. The short line under that title says: “Fix a day, or fill in days you missed – the finger screen, 28 days.”</p>
-    <p>The user fixes a day with a finger on the finger screen. A 28-day wheel picks the day. On a past day, the button is “✎ Correct this day”.</p>
+    <ul>
+      <li>The user fixes a day with a finger on the finger screen.</li>
+      <li>A 28-day wheel picks the day.</li>
+      <li>On a past day, the button is “✎ Correct this day”.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -413,6 +503,11 @@
       <img style="--d:1.08s" class="still" src="lhn-p1/10b_trip-modes_1x.webp" srcset="lhn-p1/10b_trip-modes_1x.webp 1x, lhn-p1/10b_trip-modes_2x.webp 2x" width="556" height="890" alt="New journey screen with the three trip modes" loading="lazy" decoding="async">
       <img style="--d:2.58s" src="lhn-p1/10e_trip-modes_1x.webp" srcset="lhn-p1/10e_trip-modes_1x.webp 1x, lhn-p1/10e_trip-modes_2x.webp 2x" width="556" height="890" alt="Day clock in Time, location and KLM mode" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow3;--total:4.5s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">Day clock off duty, finger on START JOURNEY</li>
+      <li class="still" style="--d:1.08s">New journey screen with the three trip modes</li>
+      <li style="--d:2.58s">Day clock in Time, location and KLM mode</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-three-trip-modes" aria-label="Pause the moving pictures for Three trip modes"><label class="pp" for="pp-three-trip-modes"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
@@ -436,6 +531,13 @@
       <img style="--d:3.18s" src="lhn-p1/11d_finish-lock_1x.webp" srcset="lhn-p1/11d_finish-lock_1x.webp 1x, lhn-p1/11d_finish-lock_2x.webp 2x" width="556" height="890" alt="LOCK MODE in the yellow box of the menu wheel" loading="lazy" decoding="async">
       <img style="--d:4.38s" src="lhn-p1/11e_finish-lock_1x.webp" srcset="lhn-p1/11e_finish-lock_1x.webp 1x, lhn-p1/11e_finish-lock_2x.webp 2x" width="556" height="890" alt="LOCK MODE screen" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow5;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li class="still" style="--d:-0.42s">WHERE YOU FINISHED with the place and odometer typed</li>
+      <li style="--d:0.78s">Finger on STOP FOR TODAY</li>
+      <li style="--d:1.98s">Day clock off duty after stopping</li>
+      <li style="--d:3.18s">LOCK MODE in the yellow box of the menu wheel</li>
+      <li style="--d:4.38s">LOCK MODE screen</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-where-you-finished-and-lock-mode" aria-label="Pause the moving pictures for WHERE YOU FINISHED and LOCK MODE"><label class="pp" for="pp-where-you-finished-and-lock-mode"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
@@ -447,7 +549,12 @@
       <li>“3. Lock mode 2” — “Always starts 2. TIME and LOCATION. Hours and places – no km.”</li>
       <li>“4. Lock mode 3” — “Always starts 3. TIME, LOCATION and KLM. Hours, places and odometer km.”</li>
     </ul>
-    <p>After “STOP FOR TODAY”, mode 2 and mode 3 open “WHERE YOU FINISHED”. Mode 3 also asks “Odometer now?”. The buttons are “◀ BACK” and “✓ STOP FOR TODAY”. Mode 1 ends the trip at once, with no “WHERE YOU FINISHED” screen.</p>
+    <ul>
+      <li>After “STOP FOR TODAY”, mode 2 and mode 3 open “WHERE YOU FINISHED”.</li>
+      <li>Mode 3 also asks “Odometer now?”.</li>
+      <li>The buttons are “◀ BACK” and “✓ STOP FOR TODAY”.</li>
+      <li>Mode 1 ends the trip at once, with no “WHERE YOU FINISHED” screen.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -458,6 +565,10 @@
       <img style="--d:-0.42s" class="still" src="lhn-p1/12a_sheets_1x.webp" srcset="lhn-p1/12a_sheets_1x.webp 1x, lhn-p1/12a_sheets_2x.webp 2x" width="556" height="890" alt="Sheets and export, finger on LOOK AT YOUR SHEET FIRST" loading="lazy" decoding="async">
       <img style="--d:1.08s" src="lhn-p1/12c_sheets_1x.webp" srcset="lhn-p1/12c_sheets_1x.webp 1x, lhn-p1/12c_sheets_2x.webp 2x" width="556" height="890" alt="Sheet library" loading="lazy" decoding="async">
     </div>
+    <ul class="caps" style="--glow:glow2;--total:3.0s" aria-label="The pictures in this loop, in order">
+      <li class="still" style="--d:-0.42s">Sheets and export, finger on LOOK AT YOUR SHEET FIRST</li>
+      <li style="--d:1.08s">Sheet library</li>
+    </ul>
     <div class="pp-box"><input type="checkbox" id="pp-the-sjg-sheets" aria-label="Pause the moving pictures for The SJG sheets"><label class="pp" for="pp-the-sjg-sheets"><span class="pause">Pause</span><span class="play">Play</span></label></div>
   </div>
   <div class="words">
@@ -533,8 +644,19 @@
   
   <div class="words">
     <h2 id="h-start-up">Start-up</h2>
-    <p>The first time the user opens the app, it runs seven steps. The pill says “START 1 of 7” through “START 7 of 7”. The headings are “Your state”, “About you”, “Your truck”, “Your base”, “Your log sheet”, “Who gets your sheet”, and “Alerts”. The buttons are “◀ BACK” and “NEXT ▶”, and “✓ FINISH” on the last step. Some steps also say “Click NEXT to skip.” and “Use Settings to add info later if you want.”</p>
-    <p>After “✓ FINISH”, the app says “All set. Next: catch up your last 3 days. These questions won’t be asked again.” It then opens catch-up (the pill says “CATCH UP”), and later the box “Set your reminders?” with “SKIP” and “SET”.</p>
+    <p>The first time the user opens the app, it runs seven steps. The pill says “START 1 of 7” through “START 7 of 7”. The buttons are “◀ BACK” and “NEXT ▶”, and “✓ FINISH” on the last step.</p>
+    <ul>
+      <li>“Your state”</li>
+      <li>“About you”</li>
+      <li>“Your truck”</li>
+      <li>“Your base”</li>
+      <li>“Your log sheet”</li>
+      <li>“Who gets your sheet”</li>
+      <li>“Alerts”</li>
+      <li>Some steps also say “Click NEXT to skip.” and “Use Settings to add info later if you want.”</li>
+      <li>After “✓ FINISH”, the app says “All set. Next: catch up your last 3 days. These questions won’t be asked again.”</li>
+      <li>It then opens catch-up (the pill says “CATCH UP”), and later the box “Set your reminders?” with “SKIP” and “SET”.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -543,8 +665,11 @@
   
   <div class="words">
     <h2 id="h-my-log">MY LOG</h2>
-    <p>From “☰” “MENU”, open “MY LOG”. The screen heading is “My log”. The short line under the menu title says: “Past days on a calendar. Tap a day to see it.”</p>
-    <p>A calendar shows past days. The user can switch “CLOCK” or “LINE”, tap “✎ Correct this day”, or “📤 EXPORT”.</p>
+    <p>From “☰” “MENU”, open “MY LOG”. The screen heading is “My log”.</p>
+    <ul>
+      <li>The short line under the menu title says: “Past days on a calendar. Tap a day to see it.”</li>
+      <li>A calendar shows past days. The user can switch “CLOCK” or “LINE”, tap “✎ Correct this day”, or “📤 EXPORT”.</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -553,8 +678,13 @@
   
   <div class="words">
     <h2 id="h-odometer">ODOMETER</h2>
-    <p>From “☰” “MENU”, open “ODOMETER”. The screen heading is “Odometer”. The short line under the menu title says: “Your truck’s km at the start and end of each trip.”</p>
-    <p>This is for a “3. TIME, LOCATION and KLM” trip. The box is “Start odometer (km)”. While a trip is still going, the screen says: “The end odometer is asked when you stop for today.” If there is no such trip yet, the app says “No journeys yet.”</p>
+    <p>From “☰” “MENU”, open “ODOMETER”. The screen heading is “Odometer”.</p>
+    <ul>
+      <li>The short line under the menu title says: “Your truck’s km at the start and end of each trip.”</li>
+      <li>This is for a “3. TIME, LOCATION and KLM” trip. The box is “Start odometer (km)”.</li>
+      <li>While a trip is still going, the screen says: “The end odometer is asked when you stop for today.”</li>
+      <li>If there is no such trip yet, the app says “No journeys yet.”</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -563,8 +693,11 @@
   
   <div class="words">
     <h2 id="h-map">MAP</h2>
-    <p>From “☰” “MENU”, open “MAP”. The screen heading is “Map”. The short line under the menu title says: “Where you’ve been on this trip.”</p>
-    <p>The screen also says: “Online map is OFF, so nothing downloads.”</p>
+    <p>From “☰” “MENU”, open “MAP”. The screen heading is “Map”.</p>
+    <ul>
+      <li>The short line under the menu title says: “Where you’ve been on this trip.”</li>
+      <li>The screen also says: “Online map is OFF, so nothing downloads.”</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
@@ -574,7 +707,19 @@
   <div class="words">
     <h2 id="h-settings">SETTINGS</h2>
     <p>From “☰” “MENU”, open “SETTINGS”. The screen heading is “Settings”.</p>
-    <p>The screen has rows such as “Your state”, “You”, “Your truck”, “Your base”, “Log sheet – your default”, “Export to files on this phone”, “Excel – last 90 days”, “GPS”, and “⚠ Report a problem”. It also asks “Alerts – how do you want your reminders?” with “📳 BUZZ / TONE” and “🔕 SILENT”.</p>
+    <p>The screen has rows such as:</p>
+    <ul>
+      <li>“Your state”</li>
+      <li>“You”</li>
+      <li>“Your truck”</li>
+      <li>“Your base”</li>
+      <li>“Log sheet – your default”</li>
+      <li>“Export to files on this phone”</li>
+      <li>“Excel – last 90 days”</li>
+      <li>“GPS”</li>
+      <li>“⚠ Report a problem”</li>
+      <li>“Alerts – how do you want your reminders?” with “📳 BUZZ / TONE” and “🔕 SILENT”</li>
+    </ul>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </div>
 </section>
