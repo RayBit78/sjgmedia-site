@@ -152,114 +152,64 @@
     .shots-pair { grid-template-columns: 1fr 1fr; }
   }
 
-  /* Long Haul Notes mode pack (flow + copy styles from the promo pack, scoped to .modepack) */
   .lhn-head { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
   .lhn-head section { border-top: 0; padding-top: 0; padding-bottom: 1.5rem; }
   .status { display: inline-block; background: #c00000; color: #fff; font-family: -apple-system, "Segoe UI", Inter, Arial, sans-serif; font-weight: 700; font-size: 13px; line-height: 1.5; padding: 4px 10px; border-radius: 6px; margin: .5rem 0 0; text-transform: uppercase; }
-  .modepack { max-width: 1100px; margin: 0 auto; padding: 0 24px; font-family: -apple-system, "Segoe UI", Inter, Arial, sans-serif; color: #1d1d1f; font-size: 16px; line-height: 1.5; }
-  .modepack .mode { max-width: 1100px; margin: 0 auto; padding: 40px 0; display: flex; gap: 48px; align-items: center; border-top: 1px solid #eee; }
-  .modepack .mode:nth-of-type(even) { flex-direction: row-reverse; }
-  .modepack .flow { flex: 0 0 360px; text-align: center; }
-  .modepack .stage { position: relative; width: 360px; aspect-ratio: 958/1966; }
-  .modepack .stage img { position: absolute; inset: 0; width: 100%; opacity: 0; transform: scale(.985); transition: opacity .6s ease, transform .6s ease; }
-  .modepack .stage img.on { opacity: 1; transform: none; }
-  .modepack .dots { margin-top: 8px; line-height: 1; }
-  .modepack .dots i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ccc; margin: 0 3px; transition: background .3s; }
-  .modepack .dots i.on { background: #1F5FA8; }
-  .modepack .pp { margin-top: 8px; border: 1px solid #ccc; background: #fff; color: #1d1d1f; border-radius: 16px; padding: 4px 14px; font-family: inherit; font-size: 13px; cursor: pointer; }
-  .modepack .copy { flex: 1; min-width: 0; }
-  .modepack .sel { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #1F5FA8; font-weight: 700; }
-  .modepack h2 { font-family: -apple-system, "Segoe UI", Inter, Arial, sans-serif; font-variant: normal; font-variant-caps: normal; text-transform: none; letter-spacing: 0; display: block; border: 0; padding: 0; color: #1d1d1f; font-size: 30px; font-weight: 700; line-height: 1.25; margin: 6px 0; }
-  .modepack .tag { font-family: "Palatino Linotype", Palatino, "TeX Gyre Pagella", Georgia, serif; font-style: italic; font-size: 24px; letter-spacing: 0; line-height: 1.4; margin: 0 0 12px; color: #333; }
-  .modepack .copy p { line-height: 1.55; margin: 1em 0; }
-  .modepack .copy .tag { line-height: 1.4; }
-  .modepack ul { padding-left: 20px; margin: 1em 0; line-height: 1.7; }
-  .modepack li { margin: 0; }
-  .modepack .lock { font-weight: 600; font-size: 14px; border-left: 3px solid #c00000; padding-left: 10px; }
-  .modepack .flowlist { font-size: 13px; color: #666; }
-  @media (max-width: 820px) {
-    .modepack .mode, .modepack .mode:nth-of-type(even) { flex-direction: column; }
-    .modepack .flow { flex: none; }
-    .modepack .stage { width: 300px; margin: 0 auto; }
-  }
 
-  .modepack section.mode.wide { display: block; padding: 40px 0 8px; }
-  .modepack .mode.wide .widepart { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding: 0 0 36px; border-top: 0; max-width: none; }
-  .modepack .mode.wide .widepart + .widepart { border-top: 1px dashed #e2e2e2; padding-top: 32px; }
-  .modepack .mode.wide .flow { flex: none; width: 100%; max-width: 900px; margin: 0 auto; }
-  .modepack .mode.wide .stage { width: 100%; max-width: 900px; aspect-ratio: 900/505; margin: 0 auto; }
-  .modepack .mode.wide .copy { width: 100%; max-width: 760px; margin: 0 auto; }
-
-  .modepack ul li.glow {
-    background: #e8f6eb;
-    border-left: 3px solid #1b7a3a;
-    margin-left: -3px;
-    padding: 3px 10px 3px 10px;
-    border-radius: 0 6px 6px 0;
-    color: #14532d;
-    box-shadow: 0 0 10px rgba(27, 122, 58, 0.28);
-  }
+  /* Long Haul Notes feature page (built from MED-004 P1 layout) */
+  .lead { margin: 1.1rem 0 0; font-size: 1.15rem; }
+  .lhn-head .lead + .lead { font-size: 1.0625rem; }
+  .lhn-head .lock { margin-top: 1.4rem; }
+  .promo { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+  .feat { display: grid; gap: 1.75rem; padding: 4rem 0; border-top: 1px solid var(--gold); }
+  .feat .pic { justify-self: center; width: 100%; max-width: 24rem; }
+  .feat .words { max-width: 34rem; }
+  .feat h2 { margin-bottom: 1rem; }
+  .feat p { margin: .7rem 0; }
+  .views { font-weight: 600; letter-spacing: .02em; }
+  .lock { font-size: .92rem; font-weight: 600; color: var(--green); margin-top: 1.4rem !important; }
+  .solo { display: block; width: 100%; height: auto; }
+  .feat.nopic { grid-template-columns: 1fr; }
+  .feat.nopic .words { justify-self: center; width: 100%; max-width: 40rem; }
+  .stage { display: grid; }
+  .stage img { grid-area: 1 / 1; display: block; width: 100%; height: auto; opacity: 0; }
+  .stage img.still { opacity: 1; }
+  .pp-box { text-align: center; margin-top: .5rem; }
+  .pp-box input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pp { display: inline-block; border: 1px solid var(--rule); color: var(--ink); background: var(--paper); border-radius: 1rem; padding: .15rem .9rem; font-size: .85rem; cursor: pointer; }
+  .pp .play { display: none; }
+  .pp-box input:checked + .pp .play { display: inline; }
+  .pp-box input:checked + .pp .pause { display: none; }
+  .pp-box input:focus-visible + .pp { outline: 2px solid var(--gold); outline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) {
-    .modepack ul li { transition: background .35s ease, box-shadow .35s ease, color .35s ease, border-color .35s ease; }
-    .modepack ul li.glow { animation: lhn-glow 2.4s ease-in-out infinite; }
+    .stage img, .stage img.still { opacity: 0; animation: var(--fade) var(--total) linear infinite; animation-delay: var(--d); }
+    .loop:has(input:checked) .stage img { animation-play-state: paused; }
   }
-  @keyframes lhn-glow {
-    0%, 100% { box-shadow: 0 0 8px rgba(27, 122, 58, 0.22); }
-    50% { box-shadow: 0 0 16px rgba(27, 122, 58, 0.42); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .modepack .stage img { transition: none; }
-    .modepack ul li.glow { animation: none; box-shadow: none; }
-  }
-
-  /* SJG sheets (from the promo pack, scoped to .modepack) */
-  .modepack section.sheets {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 40px 0;
-    border-top: 1px solid #eee;
-    display: block;
-  }
-  .modepack section.sheets figure { margin: 0; }
-  .modepack section.sheets img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border: 1px solid var(--rule);
-  }
-  .modepack section.sheets .hero { margin: 18px 0 30px; }
-  .modepack section.sheets figcaption {
-    font-family: "Source Sans 3", system-ui, sans-serif;
-    font-size: 14px;
-    color: var(--ink);
-    line-height: 1.45;
-    margin-top: 6px;
-  }
-  .modepack section.sheets .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 26px;
-    margin: 0 0 24px;
-  }
-  .modepack section.sheets h3 {
-    font-family: "Source Sans 3", system-ui, sans-serif;
-    font-weight: 600;
-    font-size: 1.05rem;
-    color: var(--ink);
-    letter-spacing: .01em;
-    margin: 1.75rem 0 .85rem;
-  }
-  .modepack section.sheets > .sel,
-  .modepack section.sheets > h2,
-  .modepack section.sheets > p {
-    max-width: 760px;
-  }
-  .modepack section.sheets > p { line-height: 1.55; }
-  @media (max-width: 820px) {
-    .modepack section.sheets .grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 520px) {
-    .modepack section.sheets .grid { grid-template-columns: 1fr; }
+  @media (prefers-reduced-motion: reduce) { .pp-box { display: none; } }
+  @keyframes fade2 { 0% { opacity: 0; } 14% { opacity: 1; } 50% { opacity: 1; } 64% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes fade3 { 0% { opacity: 0; } 9% { opacity: 1; } 33.3% { opacity: 1; } 42.3% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes fade4 { 0% { opacity: 0; } 7% { opacity: 1; } 25% { opacity: 1; } 32% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes fade5 { 0% { opacity: 0; } 7% { opacity: 1; } 20% { opacity: 1; } 27% { opacity: 0; } 100% { opacity: 0; } }
+  .sheetgal { grid-column: 1 / -1; }
+  .sheetgal h3 { font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: 1.05rem; margin: 1.5rem 0 .6rem; }
+  .sheetgal p { max-width: 40rem; }
+  .sheetgal figure { margin: 0; }
+  .sheetgal a { display: block; }
+  .sheetgal img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+  .sheetgal figcaption { font-size: .875rem; line-height: 1.45; margin-top: .4rem; }
+  .sheet-hero { margin: .5rem 0 1.5rem; }
+  .sheet-grid { display: grid; grid-template-columns: 1fr; gap: 1.6rem; }
+  .sheetgal .made { font-size: .875rem; margin-top: 1.4rem; }
+  @media (min-width: 520px) { .sheet-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 820px) { .sheet-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .bottom { max-width: 40rem; margin: 0 auto; border-top: 1px solid var(--gold); padding: 3rem 0 3.5rem; }
+  .bottom .lock { font-size: 1rem; margin-top: 0 !important; }
+  @media (min-width: 820px) {
+    .feat { grid-template-columns: 24rem 1fr; gap: 4rem; align-items: center; }
+    .feat.flip .pic { order: 2; }
+    .feat.wide { grid-template-columns: 1fr; gap: 2rem; }
+    .feat.wide .pic { max-width: 44rem; }
+    .feat.wide .words { justify-self: center; max-width: 40rem; }
   }
 </style>
 </head>
@@ -276,110 +226,369 @@
   <section id="long-haul-notes">
     <h2>Long Haul Notes</h2>
     <span class="status">In testing – not available yet</span>
+    <p class="lead">Long Haul Notes is a phone app that keeps a personal record of a long-haul day. The user taps what they are doing, and that record stays on the phone.</p>
+    <p class="lead">Pictures on this page use a made-up trip: driver Muzz, Mandurah WA to Port Hedland WA.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </section>
 </main>
 
-<div class="modepack">
-<section class="mode"><div class="flow"><div class="stage"><img src="pack-b3c/startup-01.jpg" alt="Tap your state" class="on" data-glow="0"><img src="pack-b3c/startup-02.jpg" alt="About you" class="" data-glow="1"><img src="pack-b3c/startup-03.jpg" alt="Your truck" class="" data-glow="1"><img src="pack-b3c/startup-04.jpg" alt="Your base" class="" data-glow="2"><img src="pack-b3c/startup-05.jpg" alt="Your log sheet" class="" data-glow="3"><img src="pack-b3c/startup-06.jpg" alt="Who gets your sheet" class="" data-glow="4"><img src="pack-b3c/startup-07.jpg" alt="Alerts" class="" data-glow="5"><img src="pack-b3c/startup-08.jpg" alt="Catch up your last 3 days" class="" data-glow="6"><img src="pack-b3c/startup-09.jpg" alt="Set your reminders?" class="" data-glow="7"></div><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><button class="pp">Pause</button></div>
-<div class="copy"><div class="sel">Start-up · before every mode</div><h2>Start-up – the first time</h2><p class="tag">Seven quick steps, once.</p><p>The first time the user opens Long Haul Notes, the app asks a few short questions. Most can be skipped with NEXT and filled in later in Settings. The same start-up comes before all three modes.</p><ul><li>Tap your state on the map</li><li>Name, licence and truck – all optional</li><li>Your home depot or base</li><li>Pick your log sheet from the sheet library</li><li>PDF, Excel or CSV – saved to the phone, nothing is sent</li><li>How reminders alert you: buzz / tone or silent</li><li>Catch up your last 3 days, or skip</li><li>Set your reminders – or skip and do it later</li></ul><p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p><p class="flowlist"><b>Flow (9 screens):</b> Tap your state → About you → Your truck → Your base → Your log sheet → Who gets your sheet → Alerts → Catch up your last 3 days → Set your reminders?</p></div></section>
+<main class="promo">
 
-<section class="mode"><div class="flow" data-n="10"><div class="stage"><img loading="lazy" src="pack-b3c/time-only-01.jpg" alt="Pick 1. Time only" class="on" data-glow=""><img loading="lazy" src="pack-b3c/time-only-03.jpg" alt="Day clock" class="" data-glow="0,1"><img loading="lazy" src="pack-b3c/time-only-05.jpg" alt="24-hour line" class="" data-glow="2"><img loading="lazy" src="pack-b3c/time-only-06.jpg" alt="72-hour snake" class="" data-glow="2"><img loading="lazy" src="pack-b3c/time-only-08.jpg" alt="Your own reminders" class="" data-glow="3"><img loading="lazy" src="pack-b3c/time-only-07.jpg" alt="Plan your breaks" class="" data-glow="4"><img loading="lazy" src="pack-b3c/time-only-10.jpg" alt="Day sheets to save or share" class="" data-glow="5"><img loading="lazy" src="pack-b3c/time-only-02.jpg" alt="Hours only – no places, no km" class="" data-glow=""><img loading="lazy" src="pack-b3c/time-only-04.jpg" alt="Reminders and Plan breaks" class="" data-glow=""><img loading="lazy" src="pack-b3c/time-only-09.jpg" alt="Any past day" class="" data-glow=""></div><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><button class="pp">Pause</button></div>
-<div class="copy"><div class="sel">Selection 1 of 3 · Mode 1</div><h2>1. TIME ONLY</h2><p class="tag">Just your hours.</p><p>Tap what you’re doing – driving, work, break or off duty – and Long Haul Notes keeps your own record of the hours. No places asked, no km, no location read.</p><ul><li>One-tap DRIVING, WORK, BREAK and STOP FOR TODAY</li><li>The Day clock: your day on one 24-hour dial</li><li>24-hour line and 72-hour snake views</li><li>Your own reminders – every X hours or a clock time</li><li>Plan your breaks ahead on the clock</li><li>Day sheets to save or share: PDF, Excel, CSV</li></ul><p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p><p class="flowlist"><b>Flow (10 screens):</b> Pick 1. Time only → Day clock → 24-hour line → 72-hour snake → Your own reminders → Plan your breaks → Day sheets to save or share → Hours only – no places, no km → Reminders and Plan breaks → Any past day</p></div></section>
-
-<section class="mode"><div class="flow" data-n="9"><div class="stage"><img loading="lazy" src="pack-b3c/time-location-01.jpg" alt="Pick 2. Time and location" class="on" data-glow=""><img loading="lazy" src="pack-b3c/time-location-02.jpg" alt="Where you are, where you’re going" class="" data-glow="0,1"><img loading="lazy" src="pack-b3c/time-location-05.jpg" alt="24-hour line with towns" class="" data-glow="2"><img loading="lazy" src="pack-b3c/time-location-06.jpg" alt="72 hours, full screen" class="" data-glow="2"><img loading="lazy" src="pack-b3c/time-location-04.jpg" alt="Open your maps app" class="" data-glow="3"><img loading="lazy" src="pack-b3c/time-location-08.jpg" alt="Past day with places" class="" data-glow="4"><img loading="lazy" src="pack-b3c/time-location-09.jpg" alt="Day sheets to save or share" class="" data-glow="5"><img loading="lazy" src="pack-b3c/time-location-03.jpg" alt="Day clock" class="" data-glow=""><img loading="lazy" src="pack-b3c/time-location-07.jpg" alt="Plan your breaks" class="" data-glow=""></div><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><button class="pp">Pause</button></div>
-<div class="copy"><div class="sel">Selection 2 of 3 · Mode 2</div><h2>2. TIME and LOCATION</h2><p class="tag">Your hours, and where you were.</p><p>Everything in Time only, plus places. Type where you are and where you’re heading, or let GPS fill in the towns. No km kept.</p><ul><li>Start and destination for each trip</li><li>GPS optional – type the town if you like</li><li>Towns marked on the line and the 72-hour view</li><li>Open your maps app with your destination</li><li>Past days show where you started and finished</li><li>Day sheets with places: PDF, Excel, CSV</li></ul><p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p><p class="flowlist"><b>Flow (9 screens):</b> Pick 2. Time and location → Where you are, where you’re going → 24-hour line with towns → 72 hours, full screen → Open your maps app → Past day with places → Day sheets to save or share → Day clock → Plan your breaks</p></div></section>
-
-<section class="mode"><div class="flow" data-n="9"><div class="stage"><img loading="lazy" src="pack-b3c/klm-01.jpg" alt="Pick 3. Time, location and KLM" class="on" data-glow=""><img loading="lazy" src="pack-b3c/klm-03.jpg" alt="Day clock with odometer" class="" data-glow="0"><img loading="lazy" src="pack-b3c/klm-08.jpg" alt="Km for the day" class="" data-glow="1"><img loading="lazy" src="pack-b3c/klm-05.jpg" alt="24-hour line with towns" class="" data-glow="3"><img loading="lazy" src="pack-b3c/klm-06.jpg" alt="72 hours, full screen" class="" data-glow="3"><img loading="lazy" src="pack-b3c/klm-04.jpg" alt="Open your maps app" class="" data-glow="4"><img loading="lazy" src="pack-b3c/klm-09.jpg" alt="Day sheets to save or share" class="" data-glow="5"><img loading="lazy" src="pack-b3c/klm-02.jpg" alt="Start your trip" class="" data-glow=""><img loading="lazy" src="pack-b3c/klm-07.jpg" alt="Plan your breaks" class="" data-glow=""></div><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><button class="pp">Pause</button></div>
-<div class="copy"><div class="sel">Selection 3 of 3 · Mode 3</div><h2>3. TIME, LOCATION and KLM</h2><p class="tag">Hours, places and kilometres.</p><p>Everything in Time and location, plus the odometer. Enter the reading at the start and the end, and each day shows its km.</p><ul><li>Odometer start on the top strip all trip</li><li>Km for each day on the day and the sheets</li><li>A GPS km estimate when GPS is on</li><li>Towns on the line and the 72-hour view</li><li>Open your maps app with your destination</li><li>Day sheets with places and km: PDF, Excel, CSV</li></ul><p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p><p class="flowlist"><b>Flow (9 screens):</b> Pick 3. Time, location and KLM → Day clock with odometer → Km for the day → 24-hour line with towns → 72 hours, full screen → Open your maps app → Day sheets to save or share → Start your trip → Plan your breaks</p></div></section>
-<section class="mode wide">
-<div class="mode widepart"><div class="flow" data-n="8"><div class="stage"><img loading="lazy" src="pack-b3c/catch-01.jpg" alt="Missed a few days? Catch up" class="on" data-glow="0"><img loading="lazy" src="pack-b3c/catch-02.jpg" alt="Finger on the time you started" class="" data-glow="1"><img loading="lazy" src="pack-b3c/catch-03.jpg" alt="Drag along the row" class="" data-glow="1,2"><img loading="lazy" src="pack-b3c/catch-04.jpg" alt="Driving to 11:00 am – let go" class="" data-glow="2"><img loading="lazy" src="pack-b3c/catch-05.jpg" alt="Driving added" class="" data-glow="4"><img loading="lazy" src="pack-b3c/catch-06.jpg" alt="A break, the same way" class="" data-glow="1"><img loading="lazy" src="pack-b3c/catch-07.jpg" alt="Break added" class="" data-glow="3"><img loading="lazy" src="pack-b3c/catch-08.jpg" alt="Tap SAVE – no gap in your record" class="" data-glow="5"></div><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><button class="pp">Pause</button></div>
-<div class="copy"><div class="sel">Every mode · phone sideways</div><h2>Catch up the days you missed</h2><p class="tag">Your finger does the work.</p><p>Coming back after a few days off the app? Turn the phone sideways and draw each day back in. Put your finger on the row – driving, work, break or off duty – and drag along to the time. Rough times are OK.</p><ul><li>Catch up your last 3, 7 or 14 days</li><li>Drag along a row = that time</li><li>A bubble shows the time as you drag</li><li>OFF DUTY: one tap fills the whole day</li><li>SAME AS the day before, and UNDO</li><li>Tap SAVE – no gap in your record</li></ul><p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p><p class="flowlist"><b>Flow (8 screens):</b> Missed a few days? Catch up → Finger on the time you started → Drag along the row → Driving to 11:00 am – let go → Driving added → A break, the same way → Break added → Tap SAVE – no gap in your record</p></div></div>
-<div class="mode widepart"><div class="flow" data-n="7"><div class="stage"><img loading="lazy" src="pack-b3c/correct-01.jpg" alt="See something wrong? Correct this day" class="on" data-glow="0"><img loading="lazy" src="pack-b3c/correct-02.jpg" alt="Turn the phone sideways" class="" data-glow="1"><img loading="lazy" src="pack-b3c/correct-03.jpg" alt="Finished later? Finger on the end" class="" data-glow="2"><img loading="lazy" src="pack-b3c/correct-04.jpg" alt="Drag it along" class="" data-glow="2"><img loading="lazy" src="pack-b3c/correct-05.jpg" alt="5:15 pm – let go" class="" data-glow="2"><img loading="lazy" src="pack-b3c/correct-06.jpg" alt="Fixed" class="" data-glow="5"><img loading="lazy" src="pack-b3c/correct-07.jpg" alt="Tap SAVE" class="" data-glow="5"></div><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><button class="pp">Pause</button></div>
-<div class="copy"><div class="sel">Every mode · phone sideways</div><h2>See something wrong? Fix it with your finger</h2><p class="tag">Made a mistake? Change it easily.</p><p>Tapped the wrong button, or finished later than the app shows? Open the day, tap Correct this day, turn the phone sideways and drag the change to the right time. Changes land on a 15-minute step.</p><ul><li>Correct this day from My log</li><li>The whole day as a sheet, sideways</li><li>Drag a change to move it</li><li>Bring two bars together and they join</li><li>Press and hold for a new bar</li><li>UNDO, then SAVE</li></ul><p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p><p class="flowlist"><b>Flow (7 screens):</b> See something wrong? Correct this day → Turn the phone sideways → Finished later? Finger on the end → Drag it along → 5:15 pm – let go → Fixed → Tap SAVE</p></div></div>
+<section class="feat" id="the-day-clock" aria-labelledby="h-the-day-clock">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade4;--total:6.0s">
+      <img style="--d:-0.42s" class="still" src="lhn-p1/01a_day-clock_1x.webp" srcset="lhn-p1/01a_day-clock_1x.webp 1x, lhn-p1/01a_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 24 HR CLOCK view, with a finger about to flick sideways" decoding="async">
+      <img style="--d:1.08s" src="lhn-p1/01b_day-clock_1x.webp" srcset="lhn-p1/01b_day-clock_1x.webp 1x, lhn-p1/01b_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 72 HR RING view" loading="lazy" decoding="async">
+      <img style="--d:2.58s" src="lhn-p1/01c_day-clock_1x.webp" srcset="lhn-p1/01c_day-clock_1x.webp 1x, lhn-p1/01c_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 24 HR LINE view" loading="lazy" decoding="async">
+      <img style="--d:4.08s" src="lhn-p1/01e_day-clock_1x.webp" srcset="lhn-p1/01e_day-clock_1x.webp 1x, lhn-p1/01e_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock picture full screen" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-the-day-clock" aria-label="Pause the moving pictures for The Day clock"><label class="pp" for="pp-the-day-clock"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-the-day-clock">The Day clock</h2>
+    <p>The home screen is the Day clock. The title in the top bar is “Day clock”, with “☰” “MENU” at the top right. The big clock sits in the middle, and the main buttons stay pinned at the bottom. Those buttons change with what the user is doing. Examples on screen: “▶ START JOURNEY”, “BREAK”, “WORK”, “▶ BREAK OVER”, “▶ BACK TO DRIVING”, “STOP FOR TODAY”.</p>
+    <p>Flick the clock sideways to change the view. The name above the picture is one of these, exactly:</p>
+    <p><span class="views">“24 HR CLOCK” · “72 HR RING” · “24 HR LINE” · “72 HR SNAKE”</span></p>
+    <p>Tap the clock for full screen. The full-screen picture says “tap to go back”.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
 </section>
 
-<section class="sheets">
-<div class="sel">Every mode · made from your record</div>
-<h2>The SJG sheets</h2>
-<p class="tag">Your day, on paper.</p>
-<p>At the end of the day the app turns your record into tidy sheets – save or share them as PDF, with Excel and CSV too. Ten sheets to pick from in the sheet library. The SJG Day Sheet is the default. Every sheet says GUIDE ONLY – not a work diary – across the top.</p>
-<figure class="hero">
-  <img src="pack-b3c/sheet-00.jpg" alt="SJG Day Sheet" width="1300" height="937">
-  <figcaption><b>SJG Day Sheet</b> – the default. One day a page: driver and truck, the 24-hour work and rest grid, totals, and each change between work and rest.</figcaption>
-</figure>
-<h3>The other nine</h3>
-<div class="grid">
-  <figure>
-    <img loading="lazy" src="pack-b3c/sheet-01.jpg" alt="C1 · Day clock + line" width="700" height="970">
-    <figcaption><b>C1 · Day clock + line</b><br>One day: the Day clock and the same day as a straight line, with every change listed.</figcaption>
-  </figure>
-  <figure>
-    <img loading="lazy" src="pack-b3c/sheet-02.jpg" alt="U1 · Day clock" width="700" height="970">
-    <figcaption><b>U1 · Day clock</b><br>One day on the clock, every change numbered.</figcaption>
-  </figure>
-  <figure>
-    <img loading="lazy" src="pack-b3c/sheet-03.jpg" alt="U2 · Simple list" width="700" height="970">
-    <figcaption><b>U2 · Simple list</b><br>One day as a plain list of changes, with totals.</figcaption>
-  </figure>
-  <figure>
-    <img loading="lazy" src="pack-b3c/sheet-04.jpg" alt="C3 · Three days, lines" width="700" height="970">
-    <figcaption><b>C3 · Three days, lines</b><br>Three days, each as a clock and a line.</figcaption>
-  </figure>
-  <figure>
-    <img loading="lazy" src="pack-b3c/sheet-05.jpg" alt="C3S · The snake" width="700" height="970">
-    <figcaption><b>C3S · The snake</b><br>Three days as one long line, down and up the page.</figcaption>
-  </figure>
-  <figure>
-    <img loading="lazy" src="pack-b3c/sheet-06.jpg" alt="U3 · Three day bars" width="700" height="970">
-    <figcaption><b>U3 · Three day bars</b><br>Three days as bars, every change marked.</figcaption>
-  </figure>
-  <figure>
-    <img loading="lazy" src="pack-b3c/sheet-07.jpg" alt="U4 · 3 days + clocks" width="700" height="970">
-    <figcaption><b>U4 · 3 days + clocks</b><br>Three days, each with its own clock and list.</figcaption>
-  </figure>
-  <figure>
-    <img loading="lazy" src="pack-b3c/sheet-08.jpg" alt="C7 · Week, lines" width="700" height="504">
-    <figcaption><b>C7 · Week, lines</b><br>Seven days as lines, with week totals.</figcaption>
-  </figure>
-  <figure>
-    <img loading="lazy" src="pack-b3c/sheet-09.jpg" alt="U5 · Week planner" width="700" height="504">
-    <figcaption><b>U5 · Week planner</b><br>Seven days side by side, each with a clock.</figcaption>
-  </figure>
-</div>
-<p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
-<p class="flowlist">Sheets shown with made-up data (driver “J. Citizen (made up)”, made-up WA runs), drawn by the app's own sheet code, build B3c.</p>
+<section class="feat flip" id="twist-the-dial" aria-labelledby="h-twist-the-dial">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade4;--total:6.0s">
+      <img style="--d:-0.42s" src="lhn-p1/02a_twist_1x.webp" srcset="lhn-p1/02a_twist_1x.webp 1x, lhn-p1/02a_twist_2x.webp 2x" width="556" height="890" alt="Day clock before a twist" loading="lazy" decoding="async">
+      <img style="--d:1.08s" src="lhn-p1/02b_twist_1x.webp" srcset="lhn-p1/02b_twist_1x.webp 1x, lhn-p1/02b_twist_2x.webp 2x" width="556" height="890" alt="Two fingers twisting the Day clock" loading="lazy" decoding="async">
+      <img style="--d:2.58s" class="still" src="lhn-p1/02c_twist_1x.webp" srcset="lhn-p1/02c_twist_1x.webp 1x, lhn-p1/02c_twist_2x.webp 2x" width="556" height="890" alt="Two fingers twisting the Day clock further" loading="lazy" decoding="async">
+      <img style="--d:4.08s" src="lhn-p1/02d_twist_1x.webp" srcset="lhn-p1/02d_twist_1x.webp 1x, lhn-p1/02d_twist_2x.webp 2x" width="556" height="890" alt="Day clock after a twist, with a line saying which hours are on the face" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-twist-the-dial" aria-label="Pause the moving pictures for Twist the dial"><label class="pp" for="pp-twist-the-dial"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-twist-the-dial">Twist the dial</h2>
+    <p>Two fingers turn the “24 HR CLOCK” or the “72 HR RING” to look earlier or later. The “24 HR LINE” and the “72 HR SNAKE” do not twist.</p>
+    <p>A line on the screen says which hours are on the face, from one time to another. It only shows when the face is turned.</p>
+    <p>A turned face goes back to showing the current time when the user opens “☰” “MENU” or leaves the Day clock. It also goes back at midnight, and when the user returns to the app after more than about five minutes away.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
 </section>
-</div>
+
+<section class="feat" id="plan-breaks-by-finger" aria-labelledby="h-plan-breaks-by-finger">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade4;--total:6.0s">
+      <img style="--d:-0.42s" class="still" src="lhn-p1/03a_plan-by-finger_1x.webp" srcset="lhn-p1/03a_plan-by-finger_1x.webp 1x, lhn-p1/03a_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger holding the grey part of the clock, a coffee cup bubble with the time on it" loading="lazy" decoding="async">
+      <img style="--d:1.08s" src="lhn-p1/03b_plan-by-finger_1x.webp" srcset="lhn-p1/03b_plan-by-finger_1x.webp 1x, lhn-p1/03b_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger sliding the coffee cup round the clock" loading="lazy" decoding="async">
+      <img style="--d:2.58s" src="lhn-p1/03c_plan-by-finger_1x.webp" srcset="lhn-p1/03c_plan-by-finger_1x.webp 1x, lhn-p1/03c_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger lifted, planned break set" loading="lazy" decoding="async">
+      <img style="--d:4.08s" src="lhn-p1/03e_plan-by-finger_1x.webp" srcset="lhn-p1/03e_plan-by-finger_1x.webp 1x, lhn-p1/03e_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Double tap on a coffee cup shows CANCEL BREAK" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-plan-breaks-by-finger" aria-label="Pause the moving pictures for Plan breaks by finger"><label class="pp" for="pp-plan-breaks-by-finger"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-plan-breaks-by-finger">Plan breaks by finger</h2>
+    <p>On the full-screen clock, hold the grey part still to come and a ☕ bubble shows the time. Slide to move it, then lift to drop the break.</p>
+    <p>Hold a ☕ to move it. Double tap a ☕ for “CANCEL BREAK”.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat flip" id="plan-breaks" aria-labelledby="h-plan-breaks">
+  <div class="pic"><img class="solo" src="lhn-p1/04a_plan-breaks_1x.webp" srcset="lhn-p1/04a_plan-breaks_1x.webp 1x, lhn-p1/04a_plan-breaks_2x.webp 2x" width="556" height="890" alt="PLAN BREAKS in the yellow box of the menu wheel" loading="lazy" decoding="async"></div>
+  <div class="words">
+    <h2 id="h-plan-breaks">PLAN BREAKS</h2>
+    <p>From “☰” “MENU”, open “PLAN BREAKS”. The screen heading is “Plan your breaks”. When a break is being moved, the heading is “Move a planned break”.</p>
+    <p>A clicking “▲” / “▼” wheel sets the time in 15-minute steps. The wheel always opens with room to go forward.</p>
+    <p>Buttons on this screen: “✓ CONFIRM”, “✓ CONFIRM MOVE”, “＋ ADD”, “DONE”, and “DELETE THIS PLANNED BREAK”.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat" id="reminders" aria-labelledby="h-reminders">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade2;--total:3.0s">
+      <img style="--d:-0.42s" src="lhn-p1/05b_reminders_1x.webp" srcset="lhn-p1/05b_reminders_1x.webp 1x, lhn-p1/05b_reminders_2x.webp 2x" width="556" height="890" alt="New reminder screen" loading="lazy" decoding="async">
+      <img style="--d:1.08s" class="still" src="lhn-p1/05c_reminders_1x.webp" srcset="lhn-p1/05c_reminders_1x.webp 1x, lhn-p1/05c_reminders_2x.webp 2x" width="556" height="890" alt="Yellow reminder banner on the Day clock" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-reminders" aria-label="Pause the moving pictures for Reminders"><label class="pp" for="pp-reminders"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-reminders">Reminders</h2>
+    <p>From “☰” “MENU”, open “REMINDERS”. The screen heading is “Reminders”.</p>
+    <p>The user sets a time and gets a phone alert. The three kinds on the form are “EVERY … HRS OF DRIVING”, “EVERY … HRS OF WORK”, and “AT A CLOCK TIME”. The add button is “＋ ADD A REMINDER”.</p>
+    <p>With the app open, a yellow banner shows too. It reads “Reminder:” then the time or words, then “You set this reminder.” (or “You set these reminders.” if two go off in the same minute), and “OK”.</p>
+    <p>If phone alerts are off, a line says: “Phone alerts are off – turn them on in your iPhone’s Settings.” One tap on that line opens the iPhone’s Settings for the app.</p>
+    <p>A second line can appear: “Phone alerts were not set – the app tries again at your next tap.” That one is not tappable.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat flip" id="coming-up" aria-labelledby="h-coming-up">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade2;--total:3.0s">
+      <img style="--d:-0.42s" src="lhn-p1/06a_coming-up_1x.webp" srcset="lhn-p1/06a_coming-up_1x.webp 1x, lhn-p1/06a_coming-up_2x.webp 2x" width="556" height="890" alt="Day clock with a finger about to scroll down" loading="lazy" decoding="async">
+      <img style="--d:1.08s" class="still" src="lhn-p1/06c_coming-up_1x.webp" srcset="lhn-p1/06c_coming-up_1x.webp 1x, lhn-p1/06c_coming-up_2x.webp 2x" width="556" height="890" alt="CANCEL BREAK on a planned break under the clock" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-coming-up" aria-label="Pause the moving pictures for Coming up"><label class="pp" for="pp-coming-up"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-coming-up">Coming up</h2>
+    <p>Scroll down under the clock to the heading “Coming up”. There is a row for every planned ☕ break and 🔔 reminder.</p>
+    <p>Each row names the break or reminder and its time.</p>
+    <p>Double tap a row for “CANCEL BREAK” or “CANCEL REMINDER”. Hold a row to change it.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat" id="the-menu" aria-labelledby="h-the-menu">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade3;--total:4.5s">
+      <img style="--d:-0.42s" src="lhn-p1/07a_menu-wheel_1x.webp" srcset="lhn-p1/07a_menu-wheel_1x.webp 1x, lhn-p1/07a_menu-wheel_2x.webp 2x" width="556" height="890" alt="Menu wheel open" loading="lazy" decoding="async">
+      <img style="--d:1.08s" src="lhn-p1/07b_menu-wheel_1x.webp" srcset="lhn-p1/07b_menu-wheel_1x.webp 1x, lhn-p1/07b_menu-wheel_2x.webp 2x" width="556" height="890" alt="Finger spinning the menu wheel" loading="lazy" decoding="async">
+      <img style="--d:2.58s" class="still" src="lhn-p1/07c_menu-wheel_1x.webp" srcset="lhn-p1/07c_menu-wheel_1x.webp 1x, lhn-p1/07c_menu-wheel_2x.webp 2x" width="556" height="890" alt="Finger on the yellow box of the menu wheel" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-the-menu" aria-label="Pause the moving pictures for The menu"><label class="pp" for="pp-the-menu"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-the-menu">The menu</h2>
+    <p>Tap “☰” “MENU”. The menu is headed “MENU”, with “✕ CLOSE”. It is a spinning wheel of big rows, each with an icon, a title and a short line about it. Spin it, then tap the yellow box to open. The hint at the bottom says: “flick ▲ ▼ to spin · tap the yellow box to open”.</p>
+    <p>The menu also has “GPS ON” and “GPS OFF”.</p>
+    <p>The ten row titles, exactly:</p>
+    <ol>
+      <li>“LOCK MODE”</li>
+      <li>“REMINDERS”</li>
+      <li>“PLAN BREAKS”</li>
+      <li>“LAST 168 HOURS”</li>
+      <li>“MY LOG”</li>
+      <li>“CORRECT OR CATCH UP DAYS”</li>
+      <li>“SHEETS AND EXPORT”</li>
+      <li>“ODOMETER”</li>
+      <li>“MAP”</li>
+      <li>“SETTINGS”</li>
+    </ol>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat flip" id="last-168-hours" aria-labelledby="h-last-168-hours">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade5;--total:6.0s">
+      <img style="--d:-0.42s" class="still" src="lhn-p1/08a_last-168_1x.webp" srcset="lhn-p1/08a_last-168_1x.webp 1x, lhn-p1/08a_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS with the counts" loading="lazy" decoding="async">
+      <img style="--d:0.78s" src="lhn-p1/08b_last-168_1x.webp" srcset="lhn-p1/08b_last-168_1x.webp 1x, lhn-p1/08b_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS list, finger on FULL SCREEN" loading="lazy" decoding="async">
+      <img style="--d:1.98s" src="lhn-p1/08c_last-168_1x.webp" srcset="lhn-p1/08c_last-168_1x.webp 1x, lhn-p1/08c_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS full screen" loading="lazy" decoding="async">
+      <img style="--d:3.18s" src="lhn-p1/08d_last-168_1x.webp" srcset="lhn-p1/08d_last-168_1x.webp 1x, lhn-p1/08d_last-168_2x.webp 2x" width="556" height="890" alt="Finger holding an entry to correct that day" loading="lazy" decoding="async">
+      <img style="--d:4.38s" src="lhn-p1/08e_last-168_1x.webp" srcset="lhn-p1/08e_last-168_1x.webp 1x, lhn-p1/08e_last-168_2x.webp 2x" width="556" height="890" alt="The finger screen opened on that day" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-last-168-hours" aria-label="Pause the moving pictures for LAST 168 HOURS"><label class="pp" for="pp-last-168-hours"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-last-168-hours">LAST 168 HOURS</h2>
+    <p>From “☰” “MENU”, open “LAST 168 HOURS”. The screen heading is “Last 168 hours”.</p>
+    <p>It lists every change in the last 168 hours, with the counts “DRIVING HRS”, “WORK HRS”, “OFF DUTY HRS”, and “BREAKS” plus the user’s own minutes setting. The lines are named “DRIVING”, “WORK”, “BREAK” and “OFF DUTY”.</p>
+    <p>There is a “⛶ FULL SCREEN” view, and “📤 EXPORT”. The main screen says: “Your own record of what you tapped – not a rule check. Tap a line to open that day. Hold it to correct it.” The full-screen line says: “Hold a line to correct that day.”</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat wide" id="correct-or-catch-up-days-by-finger" aria-labelledby="h-correct-or-catch-up-days-by-finger">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade4;--total:6.0s">
+      <img style="--d:-0.42s" src="lhn-p1/09a_finger-screen_1x.webp" srcset="lhn-p1/09a_finger-screen_1x.webp 1x, lhn-p1/09a_finger-screen_2x.webp 2x" width="1010" height="436" alt="Finger screen sideways, a day picked in the day bar" loading="lazy" decoding="async">
+      <img style="--d:1.08s" class="still" src="lhn-p1/09b_finger-screen_1x.webp" srcset="lhn-p1/09b_finger-screen_1x.webp 1x, lhn-p1/09b_finger-screen_2x.webp 2x" width="1010" height="436" alt="Finger dragging along the driving row" loading="lazy" decoding="async">
+      <img style="--d:2.58s" src="lhn-p1/09c_finger-screen_1x.webp" srcset="lhn-p1/09c_finger-screen_1x.webp 1x, lhn-p1/09c_finger-screen_2x.webp 2x" width="1010" height="436" alt="Driving time drawn on the day" loading="lazy" decoding="async">
+      <img style="--d:4.08s" src="lhn-p1/09e_finger-screen_1x.webp" srcset="lhn-p1/09e_finger-screen_1x.webp 1x, lhn-p1/09e_finger-screen_2x.webp 2x" width="1010" height="436" alt="Box listing the days being saved" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-correct-or-catch-up-days-by-finger" aria-label="Pause the moving pictures for Correct or catch up days by finger"><label class="pp" for="pp-correct-or-catch-up-days-by-finger"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-correct-or-catch-up-days-by-finger">Correct or catch up days by finger</h2>
+    <p>From “☰” “MENU”, open “CORRECT OR CATCH UP DAYS”. The short line under that title says: “Fix a day, or fill in days you missed – the finger screen, 28 days.”</p>
+    <p>The user fixes a day with a finger on the finger screen. A 28-day wheel picks the day. On a past day, the button is “✎ Correct this day”.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat" id="three-trip-modes" aria-labelledby="h-three-trip-modes">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade3;--total:4.5s">
+      <img style="--d:-0.42s" src="lhn-p1/10a_trip-modes_1x.webp" srcset="lhn-p1/10a_trip-modes_1x.webp 1x, lhn-p1/10a_trip-modes_2x.webp 2x" width="556" height="890" alt="Day clock off duty, finger on START JOURNEY" loading="lazy" decoding="async">
+      <img style="--d:1.08s" class="still" src="lhn-p1/10b_trip-modes_1x.webp" srcset="lhn-p1/10b_trip-modes_1x.webp 1x, lhn-p1/10b_trip-modes_2x.webp 2x" width="556" height="890" alt="New journey screen with the three trip modes" loading="lazy" decoding="async">
+      <img style="--d:2.58s" src="lhn-p1/10e_trip-modes_1x.webp" srcset="lhn-p1/10e_trip-modes_1x.webp 1x, lhn-p1/10e_trip-modes_2x.webp 2x" width="556" height="890" alt="Day clock in Time, location and KLM mode" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-three-trip-modes" aria-label="Pause the moving pictures for Three trip modes"><label class="pp" for="pp-three-trip-modes"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-three-trip-modes">Three trip modes</h2>
+    <p>There are three trip modes. The user picks one at “▶ START JOURNEY”, unless “LOCK MODE” is on. The names on screen, exactly:</p>
+    <ul>
+      <li>“1. TIME ONLY” — small words “Time only” — “Hours only – no places, no km”</li>
+      <li>“2. TIME and LOCATION” — small words “Time and location” — “Hours and places – no km”</li>
+      <li>“3. TIME, LOCATION and KLM” — small words “Time, location and KLM” — “Hours, places and odometer km”</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat flip" id="where-you-finished-and-lock-mode" aria-labelledby="h-where-you-finished-and-lock-mode">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade5;--total:6.0s">
+      <img style="--d:-0.42s" class="still" src="lhn-p1/11a_finish-lock_1x.webp" srcset="lhn-p1/11a_finish-lock_1x.webp 1x, lhn-p1/11a_finish-lock_2x.webp 2x" width="556" height="890" alt="WHERE YOU FINISHED with the place and odometer typed" loading="lazy" decoding="async">
+      <img style="--d:0.78s" src="lhn-p1/11b_finish-lock_1x.webp" srcset="lhn-p1/11b_finish-lock_1x.webp 1x, lhn-p1/11b_finish-lock_2x.webp 2x" width="556" height="890" alt="Finger on STOP FOR TODAY" loading="lazy" decoding="async">
+      <img style="--d:1.98s" src="lhn-p1/11c_finish-lock_1x.webp" srcset="lhn-p1/11c_finish-lock_1x.webp 1x, lhn-p1/11c_finish-lock_2x.webp 2x" width="556" height="890" alt="Day clock off duty after stopping" loading="lazy" decoding="async">
+      <img style="--d:3.18s" src="lhn-p1/11d_finish-lock_1x.webp" srcset="lhn-p1/11d_finish-lock_1x.webp 1x, lhn-p1/11d_finish-lock_2x.webp 2x" width="556" height="890" alt="LOCK MODE in the yellow box of the menu wheel" loading="lazy" decoding="async">
+      <img style="--d:4.38s" src="lhn-p1/11e_finish-lock_1x.webp" srcset="lhn-p1/11e_finish-lock_1x.webp 1x, lhn-p1/11e_finish-lock_2x.webp 2x" width="556" height="890" alt="LOCK MODE screen" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-where-you-finished-and-lock-mode" aria-label="Pause the moving pictures for WHERE YOU FINISHED and LOCK MODE"><label class="pp" for="pp-where-you-finished-and-lock-mode"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-where-you-finished-and-lock-mode">WHERE YOU FINISHED and LOCK MODE</h2>
+    <p>“LOCK MODE” lets the user pick one trip mode for every “▶ START JOURNEY”, or be asked each time. The four options, exactly:</p>
+    <ul>
+      <li>“1. Unlocked” — “You will be asked which mode after ▶ START JOURNEY, every time.”</li>
+      <li>“2. Lock mode 1” — “Always starts 1. TIME ONLY. Hours only – no places, no km.”</li>
+      <li>“3. Lock mode 2” — “Always starts 2. TIME and LOCATION. Hours and places – no km.”</li>
+      <li>“4. Lock mode 3” — “Always starts 3. TIME, LOCATION and KLM. Hours, places and odometer km.”</li>
+    </ul>
+    <p>After “STOP FOR TODAY”, mode 2 and mode 3 open “WHERE YOU FINISHED”. Mode 3 also asks “Odometer now?”. The buttons are “◀ BACK” and “✓ STOP FOR TODAY”. Mode 1 ends the trip at once, with no “WHERE YOU FINISHED” screen.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat" id="the-sjg-sheets" aria-labelledby="h-the-sjg-sheets">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade2;--total:3.0s">
+      <img style="--d:-0.42s" class="still" src="lhn-p1/12a_sheets_1x.webp" srcset="lhn-p1/12a_sheets_1x.webp 1x, lhn-p1/12a_sheets_2x.webp 2x" width="556" height="890" alt="Sheets and export, finger on LOOK AT YOUR SHEET FIRST" loading="lazy" decoding="async">
+      <img style="--d:1.08s" src="lhn-p1/12c_sheets_1x.webp" srcset="lhn-p1/12c_sheets_1x.webp 1x, lhn-p1/12c_sheets_2x.webp 2x" width="556" height="890" alt="Sheet library" loading="lazy" decoding="async">
+    </div>
+    <div class="pp-box"><input type="checkbox" id="pp-the-sjg-sheets" aria-label="Pause the moving pictures for The SJG sheets"><label class="pp" for="pp-the-sjg-sheets"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-the-sjg-sheets">The SJG sheets</h2>
+    <p>From “☰” “MENU”, open “SHEETS AND EXPORT”. The short line under that title says: “Look at your sheet first, then save or share it. Your sheet library.”</p>
+    <p>The default sheet is the “SJG Day Sheet” (“1 day a page”). The other nine, with their on-screen names:</p>
+    <ul>
+      <li>“C1 · Day clock + line” — “1 day”</li>
+      <li>“C3 · Three days, lines” — “3 days”</li>
+      <li>“C7 · Week, lines” — “7 days”</li>
+      <li>“C3S · The snake” — “3 days, one line”</li>
+      <li>“U1 · Day clock” — “1 day”</li>
+      <li>“U2 · Simple list” — “1 day”</li>
+      <li>“U3 · Three day bars” — “3 days”</li>
+      <li>“U4 · 3 days + clocks” — “3 days”</li>
+      <li>“U5 · Week planner” — “7 days”</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+  <div class="sheetgal">
+    <h3>All ten sheets</h3>
+    <p>Tap a sheet to open it full size.</p>
+    <div class="sheet-hero">
+    <figure>
+      <a href="pack-b3c/sheet-00.jpg"><img src="pack-b3c/sheet-00.jpg" alt="SJG Day Sheet" width="1300" height="937" loading="lazy" decoding="async"></a>
+      <figcaption><b>SJG Day Sheet</b> – the default. One day a page: driver and truck, the 24-hour work and rest grid, totals, and each change between work and rest.</figcaption>
+    </figure>
+    </div>
+    <h3>The other nine</h3>
+    <div class="sheet-grid">
+    <figure>
+      <a href="pack-b3c/sheet-01.jpg"><img src="pack-b3c/sheet-01.jpg" alt="C1 · Day clock + line" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>C1 · Day clock + line</b><br>One day: the Day clock and the same day as a straight line, with every change listed.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-02.jpg"><img src="pack-b3c/sheet-02.jpg" alt="U1 · Day clock" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>U1 · Day clock</b><br>One day on the clock, every change numbered.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-03.jpg"><img src="pack-b3c/sheet-03.jpg" alt="U2 · Simple list" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>U2 · Simple list</b><br>One day as a plain list of changes, with totals.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-04.jpg"><img src="pack-b3c/sheet-04.jpg" alt="C3 · Three days, lines" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>C3 · Three days, lines</b><br>Three days, each as a clock and a line.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-05.jpg"><img src="pack-b3c/sheet-05.jpg" alt="C3S · The snake" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>C3S · The snake</b><br>Three days as one long line, down and up the page.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-06.jpg"><img src="pack-b3c/sheet-06.jpg" alt="U3 · Three day bars" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>U3 · Three day bars</b><br>Three days as bars, every change marked.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-07.jpg"><img src="pack-b3c/sheet-07.jpg" alt="U4 · 3 days + clocks" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>U4 · 3 days + clocks</b><br>Three days, each with its own clock and list.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-08.jpg"><img src="pack-b3c/sheet-08.jpg" alt="C7 · Week, lines" width="700" height="504" loading="lazy" decoding="async"></a>
+      <figcaption><b>C7 · Week, lines</b><br>Seven days as lines, with week totals.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-09.jpg"><img src="pack-b3c/sheet-09.jpg" alt="U5 · Week planner" width="700" height="504" loading="lazy" decoding="async"></a>
+      <figcaption><b>U5 · Week planner</b><br>Seven days side by side, each with a clock.</figcaption>
+    </figure>
+    </div>
+    <p class="made">Sheets shown with made-up data (driver “J. Citizen (made up)”, made-up WA runs).</p>
+  </div>
+</section>
+
+<section class="feat nopic" id="start-up" aria-labelledby="h-start-up">
+  
+  <div class="words">
+    <h2 id="h-start-up">Start-up</h2>
+    <p>The first time the user opens the app, it runs seven steps. The pill says “START 1 of 7” through “START 7 of 7”. The headings are “Your state”, “About you”, “Your truck”, “Your base”, “Your log sheet”, “Who gets your sheet”, and “Alerts”. The buttons are “◀ BACK” and “NEXT ▶”, and “✓ FINISH” on the last step. Some steps also say “Click NEXT to skip.” and “Use Settings to add info later if you want.”</p>
+    <p>After “✓ FINISH”, the app says “All set. Next: catch up your last 3 days. These questions won’t be asked again.” It then opens catch-up (the pill says “CATCH UP”), and later the box “Set your reminders?” with “SKIP” and “SET”.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat nopic" id="my-log" aria-labelledby="h-my-log">
+  
+  <div class="words">
+    <h2 id="h-my-log">MY LOG</h2>
+    <p>From “☰” “MENU”, open “MY LOG”. The screen heading is “My log”. The short line under the menu title says: “Past days on a calendar. Tap a day to see it.”</p>
+    <p>A calendar shows past days. The user can switch “CLOCK” or “LINE”, tap “✎ Correct this day”, or “📤 EXPORT”.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat nopic" id="odometer" aria-labelledby="h-odometer">
+  
+  <div class="words">
+    <h2 id="h-odometer">ODOMETER</h2>
+    <p>From “☰” “MENU”, open “ODOMETER”. The screen heading is “Odometer”. The short line under the menu title says: “Your truck’s km at the start and end of each trip.”</p>
+    <p>This is for a “3. TIME, LOCATION and KLM” trip. The box is “Start odometer (km)”. While a trip is still going, the screen says: “The end odometer is asked when you stop for today.” If there is no such trip yet, the app says “No journeys yet.”</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat nopic" id="map" aria-labelledby="h-map">
+  
+  <div class="words">
+    <h2 id="h-map">MAP</h2>
+    <p>From “☰” “MENU”, open “MAP”. The screen heading is “Map”. The short line under the menu title says: “Where you’ve been on this trip.”</p>
+    <p>The screen also says: “Online map is OFF, so nothing downloads.”</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat nopic" id="settings" aria-labelledby="h-settings">
+  
+  <div class="words">
+    <h2 id="h-settings">SETTINGS</h2>
+    <p>From “☰” “MENU”, open “SETTINGS”. The screen heading is “Settings”.</p>
+    <p>The screen has rows such as “Your state”, “You”, “Your truck”, “Your base”, “Log sheet – your default”, “Export to files on this phone”, “Excel – last 90 days”, “GPS”, and “⚠ Report a problem”. It also asks “Alerts – how do you want your reminders?” with “📳 BUZZ / TONE” and “🔕 SILENT”.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="bottom" aria-label="About this app">
+  <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  <span class="status">In testing – not available yet</span>
+</section>
+</main>
 
 <footer>
   <p><strong>SJG AI PTY LTD</strong>, ACN 703 594 138</p>
   <p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Long Haul Notes and RedPen Pro are SJG Media products.</p>
   <p>&copy; 2026 SJG AI PTY LTD</p>
 </footer>
-<script>
-document.querySelectorAll('.flow').forEach(f=>{
-  const im=[...f.querySelectorAll('.stage img')];
-  const d=[...f.querySelectorAll('.dots i')];
-  const b=f.querySelector('.pp');
-  const lis=[...f.closest('.mode').querySelectorAll('.copy ul li')];
-  let k=0, run=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const glow=()=>{
-    const raw=(im[k].getAttribute('data-glow')||'').trim();
-    const set=new Set(raw===''?[]:raw.split(',').map(s=>parseInt(s.trim(),10)).filter(n=>!isNaN(n)));
-    lis.forEach((li,i)=>li.classList.toggle('glow', set.has(i)));
-  };
-  const show=n=>{
-    im[k].classList.remove('on'); d[k].classList.remove('on');
-    k=n;
-    im[k].classList.add('on'); d[k].classList.add('on');
-    glow();
-  };
-  d.forEach((x,i)=>{x.style.cursor='pointer'; x.onclick=()=>show(i);});
-  setInterval(()=>{if(run)show((k+1)%im.length);},2400);
-  b.textContent=run?'Pause':'Play';
-  b.onclick=()=>{run=!run; b.textContent=run?'Pause':'Play';};
-  glow();
-});
-</script>
 </body>
 </html>
