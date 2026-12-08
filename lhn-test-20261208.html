@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Haul Notes – SJG Media</title>
+<meta name="description" content="SJG Media is an Australian company making apps and websites, including Long Haul Notes, a simple personal record of driving, work and breaks for heavy vehicle drivers.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath fill='none' stroke='%23b8975a' stroke-width='1.75' stroke-linecap='round' d='M21.2 9.4C20 7.8 18.1 6.9 15.6 6.9 12.2 6.9 9.8 8.8 9.8 11.4c0 5 11.8 3.1 11.8 8.8 0 3.1-2.7 5.4-6.7 5.4-2.9 0-5.3-1.2-6.6-3.3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --rule: #e5e5e5;
+    --gold: #b8975a;
+    --green: #1f3a2e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  header, main, footer { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
+  header { padding-top: 5rem; padding-bottom: 3rem; }
+  .wordmark {
+    margin: 0;
+    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    font-weight: 600;
+    font-size: 3rem;
+    letter-spacing: .02em;
+    color: #111111;
+    line-height: 1.05;
+  }
+  .wordmark-rule {
+    display: block;
+    width: 3.5rem;
+    height: 1px;
+    background: var(--gold);
+    border: 0;
+    margin: 1.15rem 0 0;
+  }
+  .tag {
+    margin: 1rem 0 0;
+    color: var(--ink);
+    font-size: .95rem;
+    letter-spacing: .04em;
+    font-weight: 400;
+  }
+  section { padding: 2.75rem 0; border-top: 1px solid var(--rule); }
+  h2 {
+    margin: 0 0 1.15rem;
+    font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--green);
+    letter-spacing: .16em;
+    line-height: 1.3;
+    font-variant: small-caps;
+    font-variant-caps: small-caps;
+    text-transform: lowercase;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: .55rem;
+    display: inline-block;
+  }
+  h3 {
+    margin: 1.75rem 0 .6rem;
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--ink);
+    letter-spacing: .01em;
+  }
+  p { margin: .7rem 0; }
+  ul { margin: .85rem 0; padding-left: 1.2rem; }
+  li { margin: .4rem 0; }
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  a:hover { text-decoration-thickness: 2px; color: var(--green); }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .one-liner { margin: .2rem 0 1rem; font-size: 1.15rem; }
+  .note {
+    margin: 1.4rem 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--rule);
+  }
+  .shot {
+    margin: 1.25rem auto;
+    border: 1px solid var(--green);
+    background: var(--paper);
+    padding: 0;
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption {
+    margin: 0;
+    padding: .45rem .7rem .55rem;
+    border-top: 1px solid var(--rule);
+    font-family: "Cormorant Garamond", Palatino, serif;
+    font-style: italic;
+    font-size: .95rem;
+    color: var(--ink);
+  }
+  .shot-phone { max-width: 18rem; }
+  .shot-wide { max-width: 100%; }
+  .shots-pair {
+    display: grid;
+    gap: 1rem;
+    margin: 1.25rem 0;
+    justify-items: center;
+    align-items: start;
+  }
+  footer {
+    padding-top: 2.5rem;
+    padding-bottom: 4.5rem;
+    border-top: 1px solid var(--green);
+    font-size: .92rem;
+  }
+  footer p { margin: .4rem 0; }
+  footer strong { color: var(--green); font-weight: 600; }
+
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a:hover { color: inherit; }
+  h2 a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .phone-link {
+    display: block;
+    max-width: 18rem;
+    margin: 1.25rem auto;
+  }
+  .phone-link img { display: block; width: 100%; height: auto; }
+  .phone-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .back { margin: 0 0 1.5rem; font-size: .95rem; }
+  header a.wordmark-link { color: inherit; text-decoration: none; }
+  header a.wordmark-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .shot-device { border: 0; background: transparent; }
+  .shot-device figcaption { border-top: 0; text-align: center; }
+  @media (min-width: 640px) {
+    .wordmark { font-size: 4.25rem; }
+    body { font-size: 1.125rem; }
+    header { padding-top: 6.25rem; padding-bottom: 3.75rem; }
+    .shots-pair { grid-template-columns: 1fr 1fr; }
+  }
+
+  .lhn-head { max-width: 40rem; margin: 0 auto; padding: 0 1.5rem; }
+  .lhn-head section { border-top: 0; padding-top: 0; padding-bottom: 1.5rem; }
+  .status { display: inline-block; background: #c00000; color: #fff; font-family: -apple-system, "Segoe UI", Inter, Arial, sans-serif; font-weight: 700; font-size: 13px; line-height: 1.5; padding: 4px 10px; border-radius: 6px; margin: .5rem 0 0; text-transform: uppercase; }
+
+  /* Long Haul Notes feature page (built from MED-004 P1 layout) */
+  .lead { margin: 1.1rem 0 0; font-size: 1.15rem; }
+  .lhn-head .lead + .lead { font-size: 1.0625rem; }
+  .lhn-head .lock { margin-top: 1.4rem; }
+  .promo { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+  .feat { display: grid; gap: 1.75rem; padding: 4rem 0; border-top: 1px solid var(--gold); }
+  .feat .pic { justify-self: center; width: 100%; max-width: 24rem; }
+  .feat .words { max-width: 34rem; }
+  .feat h2 { margin-bottom: 1rem; }
+  .feat p { margin: .7rem 0; }
+  .feat .words ul,
+  .feat .words ol {
+    margin: 1em 0;
+    padding-left: 20px;
+    line-height: 1.7;
+  }
+  .feat .words li { margin: 0; }
+  .views { font-weight: 600; letter-spacing: .02em; }
+  .lock { font-size: .92rem; font-weight: 600; color: var(--green); margin-top: 1.4rem !important; }
+  .solo { display: block; width: 100%; height: auto; }
+  .feat.nopic { grid-template-columns: 1fr; }
+  .feat.nopic .words { justify-self: center; width: 100%; max-width: 40rem; }
+  .stage { display: grid; }
+  .stage img { grid-area: 1 / 1; display: block; width: 100%; height: auto; opacity: 0; }
+  .stage img.still { opacity: 1; }
+  .pp-box { text-align: center; margin-top: .5rem; }
+  .pp-box input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pp { display: inline-block; border: 1px solid var(--rule); color: var(--ink); background: var(--paper); border-radius: 1rem; padding: .15rem .9rem; font-size: .85rem; cursor: pointer; }
+  .pp .play { display: none; }
+  .pp-box input:checked + .pp .play { display: inline; }
+  .pp-box input:checked + .pp .pause { display: none; }
+  .pp-box input:focus-visible + .pp { outline: 2px solid var(--gold); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .stage img, .stage img.still { opacity: 0; animation: var(--fade) var(--total) linear infinite; animation-delay: var(--d); }
+    .loop:has(input:checked) .stage img { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pp-box { display: none; } }
+  @keyframes fade2 { 0% { opacity: 0; } 14% { opacity: 1; } 50% { opacity: 1; } 64% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes fade3 { 0% { opacity: 0; } 9% { opacity: 1; } 33.3% { opacity: 1; } 42.3% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes fade4 { 0% { opacity: 0; } 7% { opacity: 1; } 25% { opacity: 1; } 32% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes fade5 { 0% { opacity: 0; } 7% { opacity: 1; } 20% { opacity: 1; } 27% { opacity: 0; } 100% { opacity: 0; } }
+  .sheetgal { grid-column: 1 / -1; }
+  .sheetgal h3 { font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: 1.05rem; margin: 1.5rem 0 .6rem; }
+  .sheetgal p { max-width: 40rem; }
+  .sheetgal figure { margin: 0; }
+  .sheetgal a { display: block; }
+  .sheetgal img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+  .sheetgal figcaption { font-size: .875rem; line-height: 1.45; margin-top: .4rem; }
+  .sheet-hero { margin: .5rem 0 1.5rem; }
+  .sheet-grid { display: grid; grid-template-columns: 1fr; gap: 1.6rem; }
+  .sheetgal .made { font-size: .875rem; margin-top: 1.4rem; }
+  @media (min-width: 520px) { .sheet-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 820px) { .sheet-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .caps { list-style: none; margin: .9rem 0 0; padding: 0; text-align: left; font-size: .875rem; line-height: 1.4; }
+  .caps li { margin: 0 0 .25rem; padding: 3px 10px; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; color: #555; }
+  .caps li.still { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; }
+  @media (prefers-reduced-motion: no-preference) {
+    .caps li, .caps li.still { background: transparent; border-left-color: transparent; color: #555; box-shadow: none; animation: var(--glow) var(--total) linear infinite; animation-delay: var(--d); }
+    .loop:has(input:checked) .caps li { animation-play-state: paused; }
+  }
+  @keyframes glow2 { 0%, 64%, 100% { background: transparent; border-left-color: transparent; color: #555; box-shadow: none; } 14%, 50% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 8px rgba(27,122,58,.22); } 32% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 16px rgba(27,122,58,.42); } }
+  @keyframes glow3 { 0%, 42.3%, 100% { background: transparent; border-left-color: transparent; color: #555; box-shadow: none; } 9%, 33.3% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 8px rgba(27,122,58,.22); } 21% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 16px rgba(27,122,58,.42); } }
+  @keyframes glow4 { 0%, 32%, 100% { background: transparent; border-left-color: transparent; color: #555; box-shadow: none; } 7%, 25% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 8px rgba(27,122,58,.22); } 16% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 16px rgba(27,122,58,.42); } }
+  @keyframes glow5 { 0%, 27%, 100% { background: transparent; border-left-color: transparent; color: #555; box-shadow: none; } 7%, 20% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 8px rgba(27,122,58,.22); } 13.5% { background: #e8f6eb; border-left-color: #1b7a3a; color: #14532d; box-shadow: 0 0 16px rgba(27,122,58,.42); } }
+  .bottom { max-width: 40rem; margin: 0 auto; border-top: 1px solid var(--gold); padding: 3rem 0 3.5rem; }
+  .bottom .lock { font-size: 1rem; margin-top: 0 !important; }
+  @media (min-width: 820px) {
+    .feat { grid-template-columns: 24rem 1fr; gap: 4rem; align-items: center; }
+    .feat.flip .pic { order: 2; }
+    .feat.wide { grid-template-columns: 1fr; gap: 2rem; }
+    .feat.wide .pic { max-width: 44rem; }
+    .feat.wide .words { justify-self: center; max-width: 40rem; }
+  }
+
+  /* D29: v10 demo videos, top right on desktop, stacked under the intro on phone */
+  .lhn-top { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: start; }
+  .lhn-top .lhn-head { max-width: none; margin: 0; padding: 0; }
+  .lhn-videos { display: grid; gap: 1.25rem; padding-top: .25rem; }
+  .lhn-video { margin: 0; }
+  .lhn-video h3 { margin: 0 0 .45rem; font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--green); }
+  .lhn-video h3 span { font-weight: 400; color: var(--ink); font-size: .95rem; margin-left: .5rem; }
+  .lhn-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0d1624; border: 1px solid var(--gold); border-radius: 10px; }
+  @media (max-width: 979px) {
+    .lhn-top { grid-template-columns: 1fr; gap: 1.75rem; max-width: 40rem; }
+  }
+
+  .lhn-cd-wrap { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.5rem 1rem; border-top: 1px solid var(--rule); }
+/* LHN click-through demo – SJG Media look (white/black, hint of gold, green glow for the active point).
+   All selectors are prefixed .lhn-cd so this can sit inside long-haul-notes.html without clashing. */
+.lhn-cd {
+  --cd-paper: #ffffff;
+  --cd-ink: #111111;
+  --cd-rule: #e5e5e5;
+  --cd-gold: #b8975a;
+  --cd-green: #1f3a2e;
+  --cd-muted: #555555;
+  --cd-glow-bg: #e8f6eb;
+  --cd-glow-line: #1b7a3a;
+  --cd-glow-text: #14532d;
+  color: var(--cd-ink);
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.lhn-cd *, .lhn-cd *::before, .lhn-cd *::after { box-sizing: border-box; }
+.lhn-cd h2 {
+  margin: 0 0 1rem;
+  font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--cd-green);
+  letter-spacing: .16em;
+  line-height: 1.3;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  border-bottom: 1px solid var(--cd-gold);
+  padding-bottom: .55rem;
+  display: inline-block;
+}
+.lhn-cd .lhn-cd-intro { margin: .2rem 0 1.4rem; }
+
+/* Layout: phone on top on a phone screen; phone left + points right on desktop */
+.lhn-cd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+@media (min-width: 860px) {
+  .lhn-cd-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .lhn-cd-grid { align-items: stretch; }
+  .lhn-cd-sticky { position: sticky; top: 1rem; }
+}
+
+/* Phone stage: a fixed portrait-phone slot; sideways pictures sit centred in it */
+.lhn-cd-stage {
+  position: relative;
+  width: 100%;
+  max-width: 20rem;
+  margin: 0 auto;
+  aspect-ratio: 556 / 890;
+  touch-action: pan-y;
+  scroll-margin-top: .75rem;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+  border-radius: 2rem;
+}
+.lhn-cd-stage:focus-visible { outline: 2px solid var(--cd-gold); outline-offset: 6px; }
+.lhn-cd-stage img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.lhn-cd-stage img.is-on { opacity: 1; }
+/* Sideways pictures (the finger screen, steps 26–29): the slot keeps its portrait height so the buttons
+   don't jump; the picture fills the slot width and sits near the buttons */
+.lhn-cd-stage img.is-land { top: auto; bottom: 3%; }
+@media (prefers-reduced-motion: no-preference) {
+  .lhn-cd-stage img { transition: opacity .18s ease; }
+}
+
+/* Controls */
+.lhn-cd-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  max-width: 20rem;
+  margin: .9rem auto 0;
+}
+.lhn-cd-btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--cd-ink);
+  background: var(--cd-paper);
+  border: 1px solid var(--cd-ink);
+  border-radius: 999px;
+  padding: .45rem 1.1rem;
+  min-width: 6.2rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.lhn-cd-btn:hover:not([disabled]) { background: #faf7f0; border-color: var(--cd-gold); }
+.lhn-cd-btn[disabled] { opacity: .35; cursor: default; }
+.lhn-cd-btn:focus-visible, .lhn-cd-point:focus-visible { outline: 2px solid var(--cd-gold); outline-offset: 3px; }
+.lhn-cd-count {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+}
+.lhn-cd-now {
+  max-width: 22rem;
+  margin: .7rem auto 0;
+  text-align: center;
+  font-size: .95rem;
+  color: var(--cd-green);
+  min-height: 3em;
+}
+.lhn-cd-now b { font-weight: 600; }
+.lhn-cd-hint { max-width: 22rem; margin: .2rem auto 0; text-align: center; font-size: .85rem; color: var(--cd-muted); }
+@media (hover: none) and (pointer: coarse) { .lhn-cd-hint-keys { display: none; } }
+
+/* Points list, grouped by feature, top to bottom in picture order */
+.lhn-cd-points { font-size: .9rem; line-height: 1.4; }
+.lhn-cd-group { margin: 0 0 .9rem; }
+.lhn-cd-group-title {
+  margin: 0 0 .3rem;
+  padding: 0 0 .2rem 10px;
+  font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--cd-green);
+  letter-spacing: .04em;
+}
+.lhn-cd-list { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.lhn-cd-list li { margin: 0 0 .15rem; }
+.lhn-cd-point {
+  display: flex;
+  gap: .55rem;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--cd-muted);
+  background: transparent;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0 6px 6px 0;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.lhn-cd-point:hover { background: #f6f6f6; }
+.lhn-cd-num { flex: 0 0 1.6rem; text-align: right; font-variant-numeric: tabular-nums; opacity: .75; }
+.lhn-cd-point[aria-current="step"] {
+  background: var(--cd-glow-bg);
+  border-left-color: var(--cd-glow-line);
+  color: var(--cd-glow-text);
+  box-shadow: 0 0 16px rgba(27,122,58,.42);
+}
+
+/* Phone screens: size the phone so it and the Back / Next buttons fit on one screen (iPhone 16 is 852 px tall) */
+@media (max-width: 859px) {
+  .lhn-cd-stage { width: min(100%, calc((100svh - 31.5rem) * 556 / 890)); }
+}
+
+/* Desktop: keep the phone and its Back / Next buttons together on screen */
+@media (min-width: 860px) {
+  .lhn-cd-stage { width: min(100%, 20rem, calc((100svh - 28rem) * 556 / 890)); }
+}
+
+
+/* Sideways steps (finger screen): let the sideways phone use the full column width on desktop,
+   and drop the empty space above it on a phone screen (the buttons move up for these 4 steps) */
+@media (min-width: 860px) {
+  .lhn-cd-phone.is-land-step .lhn-cd-stage { width: 100%; max-width: 40rem; }
+}
+@media (max-width: 859px) {
+  .lhn-cd-phone.is-land-step .lhn-cd-stage { width: 100%; aspect-ratio: 1010 / 436; }
+}
+
+/* Desktop sideways steps: collapse the tall portrait slot so the sideways phone sits with its buttons,
+   in the same place the portrait phone starts */
+@media (min-width: 860px) {
+  .lhn-cd-phone.is-land-step .lhn-cd-stage { aspect-ratio: 1010 / 436; }
+}
+
+
+  /* Demo tabs (preview branch preview/lhn-demo-tab): Videos | Click through, in the top-right media area */
+  .lhn-media { min-width: 0; }
+  .lhn-tabs { display: inline-flex; gap: .25rem; margin: 0 0 .9rem; padding: .2rem; border: 1px solid var(--rule); border-radius: 999px; background: #fafafa; }
+  .lhn-tab { font: inherit; font-weight: 600; font-size: .98rem; line-height: 1.2; color: var(--green); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: .45rem 1.1rem; min-height: 2.5rem; cursor: pointer; }
+  .lhn-tab[aria-selected="true"] { background: #e8f6eb; border-color: #1b7a3a; color: #14532d; box-shadow: 0 0 12px rgba(27,122,58,.35); }
+  .lhn-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .lhn-panel[hidden] { display: none !important; }
+  .lhn-media .lhn-videos { padding-top: 0; }
+  /* The click demo lives in the media slot: drop its old full-width band styling and stack phone above points */
+  .lhn-media .lhn-cd-wrap { max-width: none; margin: 0; padding: 0; border-top: 0; }
+  .lhn-media .lhn-cd h2 { font-size: .95rem; }
+  .lhn-media .lhn-cd .lhn-cd-intro { margin-bottom: 1rem; }
+  .lhn-media .lhn-cd-grid { display: block; }
+  .lhn-media .lhn-cd-points { margin-top: 1.25rem; }
+  .lhn-media .lhn-cd-stage { max-width: 15rem; }
+
+  /* Sheet links (test driver sheet + fillable fault sheet) under the intro */
+  .lhn-sheets { margin-top: 1.6rem; }
+  .lhn-sheets-links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+  .lhn-sheet-btn { display: inline-block; font-weight: 600; font-size: .98rem; line-height: 1.3; color: var(--green); text-decoration: none; border: 1px solid var(--green); border-radius: 999px; padding: .5rem 1rem; background: var(--paper); }
+  .lhn-sheet-btn:hover { background: #e8f6eb; border-color: #1b7a3a; box-shadow: 0 0 12px rgba(27,122,58,.3); }
+  .lhn-sheet-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .lhn-sheets-note { margin: .7rem 0 0; font-size: .9rem; line-height: 1.5; color: #444; }
+
+  /* Phone: keep the screen picture pinned at the top while the user taps or scrolls through the points */
+  @media (max-width: 859px) {
+    .lhn-media .lhn-cd-phone { position: sticky; top: 0; z-index: 3; background: var(--paper); padding: .35rem 0 .4rem; border-bottom: 1px solid var(--rule); }
+    .lhn-media .lhn-cd-stage { width: min(100%, 11.5rem, calc((100svh - 26rem) * 556 / 890)); }
+    .lhn-media .lhn-cd-phone.is-land-step .lhn-cd-stage { width: 100%; max-width: 22rem; }
+    .lhn-media .lhn-cd-controls { margin-top: .5rem; }
+    .lhn-media .lhn-cd-hint { display: none; }
+    .lhn-media .lhn-cd-now { margin-top: .35rem; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 class="wordmark"><a class="wordmark-link" href="index.html">SJG Media</a></h1>
+  <hr class="wordmark-rule">
+  <p class="tag">Apps and websites, made in Australia.</p>
+</header>
+
+<div class="lhn-top">
+<main class="lhn-head">
+  <p class="back"><a href="index.html">Back to SJG Media</a></p>
+
+  <section id="long-haul-notes">
+    <h2>Long Haul Notes</h2>
+    <span class="status">In testing – not available yet</span>
+    <p class="lead">Long Haul Notes is a phone app that keeps a personal record of a long-haul day. The user taps what they are doing, and that record stays on the phone.</p>
+    <p class="lead">Pictures on this page use a made-up trip: driver Muzz, Mandurah WA to Port Hedland WA.</p>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+    <div class="lhn-sheets">
+      <p class="lhn-sheets-links">
+        <a class="lhn-sheet-btn" href="lhn-test-driver-sheet-test.pdf" target="_blank" rel="noopener">Test driver sheet (PDF, print it out)</a>
+        <a class="lhn-sheet-btn" href="lhn-fault-sheet-fillable-test.pdf" target="_blank" rel="noopener">Fill in faults on your phone (PDF)</a>
+      </p>
+      <p class="lhn-sheets-note">The test driver sheet is 2 pages: the sheet on the front and the fault sheet on the back, to print double-sided. To send faults back electronically, fill in the fault sheet, save it, and email it to <a href="mailto:ray@sjgmedia.au?subject=LHN%20fault%20sheet">Ray at ray@sjgmedia.au</a> or <a href="mailto:sloane.kane@sjgmedia.au?subject=LHN%20fault%20sheet">Sloane at sloane.kane@sjgmedia.au</a>.</p>
+    </div>
+  </section>
+</main>
+<div class="lhn-media">
+  <div class="lhn-tabs" role="tablist" aria-label="Long Haul Notes demos">
+    <button type="button" class="lhn-tab" role="tab" id="lhn-tab-videos" aria-controls="lhn-panel-videos" aria-selected="true">Videos</button>
+    <button type="button" class="lhn-tab" role="tab" id="lhn-tab-click" aria-controls="lhn-panel-click" aria-selected="false" tabindex="-1">Click through</button>
+  </div>
+  <div class="lhn-panel lhn-videos" role="tabpanel" id="lhn-panel-videos" aria-labelledby="lhn-tab-videos">
+  <figure class="lhn-video">
+    <h3>Full Features <span>4 min 52 s</span></h3>
+    <video controls playsinline preload="metadata" poster="lhn-video/poster_01_full-features.webp" width="1280" height="720" aria-label="Long Haul Notes Full Features demo video">
+      <source src="lhn-video/VID-LHN-01_full-features-v10-web.mp4" type="video/mp4">
+    </video>
+  </figure>
+  <figure class="lhn-video">
+    <h3>Quick Start <span>1 min 56 s</span></h3>
+    <video controls playsinline preload="metadata" poster="lhn-video/poster_02_quick-start.webp" width="1280" height="720" aria-label="Long Haul Notes Quick Start demo video">
+      <source src="lhn-video/VID-LHN-02_quick-start-v10-web.mp4" type="video/mp4">
+    </video>
+  </figure>
+  </div>
+  <div class="lhn-panel lhn-cd-wrap" role="tabpanel" id="lhn-panel-click" aria-labelledby="lhn-tab-click" hidden>
+<section class="lhn-cd" id="click-through-demo" data-lhn-clickdemo aria-labelledby="h-click-through-demo">
+  <h2 id="h-click-through-demo">Click through the screens</h2>
+  <p class="lhn-cd-intro">Step through the Long Haul Notes screens one at a time. Use “Next ▶” and “◀ Back”, swipe the phone, or tap any point in the list to jump to that screen.</p>
+  <div class="lhn-cd-grid">
+    <div class="lhn-cd-phone">
+      <div class="lhn-cd-sticky">
+      <div class="lhn-cd-stage" tabindex="0" role="group" aria-roledescription="slide show" aria-label="Long Haul Notes app screens. Swipe left or right, or use the arrow keys, to change screen.">
+      <img class="is-on" src="lhn-p1/01a_day-clock_1x.webp" srcset="lhn-p1/01a_day-clock_1x.webp 1x, lhn-p1/01a_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 24 HR CLOCK view, with a finger about to flick sideways" data-step="1" decoding="async">
+      <img src="lhn-p1/01b_day-clock_1x.webp" srcset="lhn-p1/01b_day-clock_1x.webp 1x, lhn-p1/01b_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 72 HR RING view" data-step="2" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/01c_day-clock_1x.webp" srcset="lhn-p1/01c_day-clock_1x.webp 1x, lhn-p1/01c_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 24 HR LINE view" data-step="3" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/01e_day-clock_1x.webp" srcset="lhn-p1/01e_day-clock_1x.webp 1x, lhn-p1/01e_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock picture full screen" data-step="4" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/02a_twist_1x.webp" srcset="lhn-p1/02a_twist_1x.webp 1x, lhn-p1/02a_twist_2x.webp 2x" width="556" height="890" alt="Day clock before a twist" data-step="5" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/02b_twist_1x.webp" srcset="lhn-p1/02b_twist_1x.webp 1x, lhn-p1/02b_twist_2x.webp 2x" width="556" height="890" alt="Two fingers twisting the Day clock" data-step="6" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/02c_twist_1x.webp" srcset="lhn-p1/02c_twist_1x.webp 1x, lhn-p1/02c_twist_2x.webp 2x" width="556" height="890" alt="Two fingers twisting the Day clock further" data-step="7" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/02d_twist_1x.webp" srcset="lhn-p1/02d_twist_1x.webp 1x, lhn-p1/02d_twist_2x.webp 2x" width="556" height="890" alt="Day clock after a twist, with a line saying which hours are on the face" data-step="8" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/03a_plan-by-finger_1x.webp" srcset="lhn-p1/03a_plan-by-finger_1x.webp 1x, lhn-p1/03a_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger holding the grey part of the clock, a coffee cup bubble with the time on it" data-step="9" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/03b_plan-by-finger_1x.webp" srcset="lhn-p1/03b_plan-by-finger_1x.webp 1x, lhn-p1/03b_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger sliding the coffee cup round the clock" data-step="10" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/03c_plan-by-finger_1x.webp" srcset="lhn-p1/03c_plan-by-finger_1x.webp 1x, lhn-p1/03c_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger lifted, planned break set" data-step="11" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/03e_plan-by-finger_1x.webp" srcset="lhn-p1/03e_plan-by-finger_1x.webp 1x, lhn-p1/03e_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Double tap on a coffee cup shows CANCEL BREAK" data-step="12" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/04a_plan-breaks_1x.webp" srcset="lhn-p1/04a_plan-breaks_1x.webp 1x, lhn-p1/04a_plan-breaks_2x.webp 2x" width="556" height="890" alt="PLAN BREAKS in the yellow box of the menu wheel" data-step="13" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/05b_reminders_1x.webp" srcset="lhn-p1/05b_reminders_1x.webp 1x, lhn-p1/05b_reminders_2x.webp 2x" width="556" height="890" alt="New reminder screen" data-step="14" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/05c_reminders_1x.webp" srcset="lhn-p1/05c_reminders_1x.webp 1x, lhn-p1/05c_reminders_2x.webp 2x" width="556" height="890" alt="Yellow reminder banner on the Day clock" data-step="15" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/06a_coming-up_1x.webp" srcset="lhn-p1/06a_coming-up_1x.webp 1x, lhn-p1/06a_coming-up_2x.webp 2x" width="556" height="890" alt="Day clock with a finger about to scroll down" data-step="16" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/06c_coming-up_1x.webp" srcset="lhn-p1/06c_coming-up_1x.webp 1x, lhn-p1/06c_coming-up_2x.webp 2x" width="556" height="890" alt="CANCEL BREAK on a planned break under the clock" data-step="17" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/07a_menu-wheel_1x.webp" srcset="lhn-p1/07a_menu-wheel_1x.webp 1x, lhn-p1/07a_menu-wheel_2x.webp 2x" width="556" height="890" alt="Menu wheel open" data-step="18" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/07b_menu-wheel_1x.webp" srcset="lhn-p1/07b_menu-wheel_1x.webp 1x, lhn-p1/07b_menu-wheel_2x.webp 2x" width="556" height="890" alt="Finger spinning the menu wheel" data-step="19" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/07c_menu-wheel_1x.webp" srcset="lhn-p1/07c_menu-wheel_1x.webp 1x, lhn-p1/07c_menu-wheel_2x.webp 2x" width="556" height="890" alt="Finger on the yellow box of the menu wheel" data-step="20" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/08a_last-168_1x.webp" srcset="lhn-p1/08a_last-168_1x.webp 1x, lhn-p1/08a_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS with the counts" data-step="21" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/08b_last-168_1x.webp" srcset="lhn-p1/08b_last-168_1x.webp 1x, lhn-p1/08b_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS list, finger on FULL SCREEN" data-step="22" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/08c_last-168_1x.webp" srcset="lhn-p1/08c_last-168_1x.webp 1x, lhn-p1/08c_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS full screen" data-step="23" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/08d_last-168_1x.webp" srcset="lhn-p1/08d_last-168_1x.webp 1x, lhn-p1/08d_last-168_2x.webp 2x" width="556" height="890" alt="Finger holding an entry to correct that day" data-step="24" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/08e_last-168_1x.webp" srcset="lhn-p1/08e_last-168_1x.webp 1x, lhn-p1/08e_last-168_2x.webp 2x" width="556" height="890" alt="The finger screen opened on that day" data-step="25" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="is-land" src="lhn-p1/09a_finger-screen_1x.webp" srcset="lhn-p1/09a_finger-screen_1x.webp 1x, lhn-p1/09a_finger-screen_2x.webp 2x" width="1010" height="436" alt="Finger screen sideways, a day picked in the day bar" data-step="26" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="is-land" src="lhn-p1/09b_finger-screen_1x.webp" srcset="lhn-p1/09b_finger-screen_1x.webp 1x, lhn-p1/09b_finger-screen_2x.webp 2x" width="1010" height="436" alt="Finger dragging along the driving row" data-step="27" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="is-land" src="lhn-p1/09c_finger-screen_1x.webp" srcset="lhn-p1/09c_finger-screen_1x.webp 1x, lhn-p1/09c_finger-screen_2x.webp 2x" width="1010" height="436" alt="Driving time drawn on the day" data-step="28" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="is-land" src="lhn-p1/09e_finger-screen_1x.webp" srcset="lhn-p1/09e_finger-screen_1x.webp 1x, lhn-p1/09e_finger-screen_2x.webp 2x" width="1010" height="436" alt="Box listing the days being saved" data-step="29" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/10a_trip-modes_1x.webp" srcset="lhn-p1/10a_trip-modes_1x.webp 1x, lhn-p1/10a_trip-modes_2x.webp 2x" width="556" height="890" alt="Day clock off duty, finger on START JOURNEY" data-step="30" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/10b_trip-modes_1x.webp" srcset="lhn-p1/10b_trip-modes_1x.webp 1x, lhn-p1/10b_trip-modes_2x.webp 2x" width="556" height="890" alt="New journey screen with the three trip modes" data-step="31" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/10e_trip-modes_1x.webp" srcset="lhn-p1/10e_trip-modes_1x.webp 1x, lhn-p1/10e_trip-modes_2x.webp 2x" width="556" height="890" alt="Day clock in Time, location and KLM mode" data-step="32" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/11a_finish-lock_1x.webp" srcset="lhn-p1/11a_finish-lock_1x.webp 1x, lhn-p1/11a_finish-lock_2x.webp 2x" width="556" height="890" alt="WHERE YOU FINISHED with the place and odometer typed" data-step="33" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/11b_finish-lock_1x.webp" srcset="lhn-p1/11b_finish-lock_1x.webp 1x, lhn-p1/11b_finish-lock_2x.webp 2x" width="556" height="890" alt="Finger on STOP FOR TODAY" data-step="34" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/11c_finish-lock_1x.webp" srcset="lhn-p1/11c_finish-lock_1x.webp 1x, lhn-p1/11c_finish-lock_2x.webp 2x" width="556" height="890" alt="Day clock off duty after stopping" data-step="35" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/11d_finish-lock_1x.webp" srcset="lhn-p1/11d_finish-lock_1x.webp 1x, lhn-p1/11d_finish-lock_2x.webp 2x" width="556" height="890" alt="LOCK MODE in the yellow box of the menu wheel" data-step="36" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/11e_finish-lock_1x.webp" srcset="lhn-p1/11e_finish-lock_1x.webp 1x, lhn-p1/11e_finish-lock_2x.webp 2x" width="556" height="890" alt="LOCK MODE screen" data-step="37" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/12a_sheets_1x.webp" srcset="lhn-p1/12a_sheets_1x.webp 1x, lhn-p1/12a_sheets_2x.webp 2x" width="556" height="890" alt="Sheets and export, finger on LOOK AT YOUR SHEET FIRST" data-step="38" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/12c_sheets_1x.webp" srcset="lhn-p1/12c_sheets_1x.webp 1x, lhn-p1/12c_sheets_2x.webp 2x" width="556" height="890" alt="Sheet library" data-step="39" loading="lazy" decoding="async" aria-hidden="true">
+      </div>
+      <div class="lhn-cd-controls">
+        <button type="button" class="lhn-cd-btn" data-cd-back aria-label="Back to the previous screen">◀ Back</button>
+        <p class="lhn-cd-count" aria-live="polite" aria-atomic="true">1 of 39</p>
+        <button type="button" class="lhn-cd-btn" data-cd-next aria-label="Next screen">Next ▶</button>
+      </div>
+      <p class="lhn-cd-now" aria-hidden="true"></p>
+      <p class="lhn-cd-hint">Swipe the phone left or right.<span class="lhn-cd-hint-keys"> On a computer, click the phone and use the ← → arrow keys.</span></p>
+      </div>
+    </div>
+    <div class="lhn-cd-points" role="group" aria-label="The screens in this demo, in order. Tap a point to show that screen.">
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-the-day-clock">The Day clock</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-the-day-clock">
+        <li><button type="button" class="lhn-cd-point" data-step="1" data-group="The Day clock" data-caption="Day clock, 24 HR CLOCK view, with a finger about to flick sideways" aria-current="step"><span class="lhn-cd-num" aria-hidden="true">1</span><span class="lhn-cd-text">Day clock, 24 HR CLOCK view, with a finger about to flick sideways</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="2" data-group="The Day clock" data-caption="Day clock, 72 HR RING view"><span class="lhn-cd-num" aria-hidden="true">2</span><span class="lhn-cd-text">Day clock, 72 HR RING view</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="3" data-group="The Day clock" data-caption="Day clock, 24 HR LINE view"><span class="lhn-cd-num" aria-hidden="true">3</span><span class="lhn-cd-text">Day clock, 24 HR LINE view</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="4" data-group="The Day clock" data-caption="Day clock picture full screen"><span class="lhn-cd-num" aria-hidden="true">4</span><span class="lhn-cd-text">Day clock picture full screen</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-twist-the-dial">Twist the dial</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-twist-the-dial">
+        <li><button type="button" class="lhn-cd-point" data-step="5" data-group="Twist the dial" data-caption="Day clock before a twist"><span class="lhn-cd-num" aria-hidden="true">5</span><span class="lhn-cd-text">Day clock before a twist</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="6" data-group="Twist the dial" data-caption="Two fingers twisting the Day clock"><span class="lhn-cd-num" aria-hidden="true">6</span><span class="lhn-cd-text">Two fingers twisting the Day clock</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="7" data-group="Twist the dial" data-caption="Two fingers twisting the Day clock further"><span class="lhn-cd-num" aria-hidden="true">7</span><span class="lhn-cd-text">Two fingers twisting the Day clock further</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="8" data-group="Twist the dial" data-caption="Day clock after a twist, with a line saying which hours are on the face"><span class="lhn-cd-num" aria-hidden="true">8</span><span class="lhn-cd-text">Day clock after a twist, with a line saying which hours are on the face</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-plan-breaks-by-finger">Plan breaks by finger</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-plan-breaks-by-finger">
+        <li><button type="button" class="lhn-cd-point" data-step="9" data-group="Plan breaks by finger" data-caption="Finger holding the grey part of the clock, a coffee cup bubble with the time on it"><span class="lhn-cd-num" aria-hidden="true">9</span><span class="lhn-cd-text">Finger holding the grey part of the clock, a coffee cup bubble with the time on it</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="10" data-group="Plan breaks by finger" data-caption="Finger sliding the coffee cup round the clock"><span class="lhn-cd-num" aria-hidden="true">10</span><span class="lhn-cd-text">Finger sliding the coffee cup round the clock</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="11" data-group="Plan breaks by finger" data-caption="Finger lifted, planned break set"><span class="lhn-cd-num" aria-hidden="true">11</span><span class="lhn-cd-text">Finger lifted, planned break set</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="12" data-group="Plan breaks by finger" data-caption="Double tap on a coffee cup shows CANCEL BREAK"><span class="lhn-cd-num" aria-hidden="true">12</span><span class="lhn-cd-text">Double tap on a coffee cup shows CANCEL BREAK</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-plan-breaks">PLAN BREAKS</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-plan-breaks">
+        <li><button type="button" class="lhn-cd-point" data-step="13" data-group="PLAN BREAKS" data-caption="PLAN BREAKS in the yellow box of the menu wheel"><span class="lhn-cd-num" aria-hidden="true">13</span><span class="lhn-cd-text">PLAN BREAKS in the yellow box of the menu wheel</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-reminders">Reminders</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-reminders">
+        <li><button type="button" class="lhn-cd-point" data-step="14" data-group="Reminders" data-caption="New reminder screen"><span class="lhn-cd-num" aria-hidden="true">14</span><span class="lhn-cd-text">New reminder screen</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="15" data-group="Reminders" data-caption="Yellow reminder banner on the Day clock"><span class="lhn-cd-num" aria-hidden="true">15</span><span class="lhn-cd-text">Yellow reminder banner on the Day clock</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-coming-up">Coming up</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-coming-up">
+        <li><button type="button" class="lhn-cd-point" data-step="16" data-group="Coming up" data-caption="Day clock with a finger about to scroll down"><span class="lhn-cd-num" aria-hidden="true">16</span><span class="lhn-cd-text">Day clock with a finger about to scroll down</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="17" data-group="Coming up" data-caption="CANCEL BREAK on a planned break under the clock"><span class="lhn-cd-num" aria-hidden="true">17</span><span class="lhn-cd-text">CANCEL BREAK on a planned break under the clock</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-the-menu">The menu</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-the-menu">
+        <li><button type="button" class="lhn-cd-point" data-step="18" data-group="The menu" data-caption="Menu wheel open"><span class="lhn-cd-num" aria-hidden="true">18</span><span class="lhn-cd-text">Menu wheel open</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="19" data-group="The menu" data-caption="Finger spinning the menu wheel"><span class="lhn-cd-num" aria-hidden="true">19</span><span class="lhn-cd-text">Finger spinning the menu wheel</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="20" data-group="The menu" data-caption="Finger on the yellow box of the menu wheel"><span class="lhn-cd-num" aria-hidden="true">20</span><span class="lhn-cd-text">Finger on the yellow box of the menu wheel</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-last-168-hours">LAST 168 HOURS</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-last-168-hours">
+        <li><button type="button" class="lhn-cd-point" data-step="21" data-group="LAST 168 HOURS" data-caption="LAST 168 HOURS with the counts"><span class="lhn-cd-num" aria-hidden="true">21</span><span class="lhn-cd-text">LAST 168 HOURS with the counts</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="22" data-group="LAST 168 HOURS" data-caption="LAST 168 HOURS list, finger on FULL SCREEN"><span class="lhn-cd-num" aria-hidden="true">22</span><span class="lhn-cd-text">LAST 168 HOURS list, finger on FULL SCREEN</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="23" data-group="LAST 168 HOURS" data-caption="LAST 168 HOURS full screen"><span class="lhn-cd-num" aria-hidden="true">23</span><span class="lhn-cd-text">LAST 168 HOURS full screen</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="24" data-group="LAST 168 HOURS" data-caption="Finger holding an entry to correct that day"><span class="lhn-cd-num" aria-hidden="true">24</span><span class="lhn-cd-text">Finger holding an entry to correct that day</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="25" data-group="LAST 168 HOURS" data-caption="The finger screen opened on that day"><span class="lhn-cd-num" aria-hidden="true">25</span><span class="lhn-cd-text">The finger screen opened on that day</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-correct-or-catch-up-days-by-finger">Correct or catch up days by finger</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-correct-or-catch-up-days-by-finger">
+        <li><button type="button" class="lhn-cd-point" data-step="26" data-group="Correct or catch up days by finger" data-caption="Finger screen sideways, a day picked in the day bar"><span class="lhn-cd-num" aria-hidden="true">26</span><span class="lhn-cd-text">Finger screen sideways, a day picked in the day bar</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="27" data-group="Correct or catch up days by finger" data-caption="Finger dragging along the driving row"><span class="lhn-cd-num" aria-hidden="true">27</span><span class="lhn-cd-text">Finger dragging along the driving row</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="28" data-group="Correct or catch up days by finger" data-caption="Driving time drawn on the day"><span class="lhn-cd-num" aria-hidden="true">28</span><span class="lhn-cd-text">Driving time drawn on the day</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="29" data-group="Correct or catch up days by finger" data-caption="Box listing the days being saved"><span class="lhn-cd-num" aria-hidden="true">29</span><span class="lhn-cd-text">Box listing the days being saved</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-three-trip-modes">Three trip modes</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-three-trip-modes">
+        <li><button type="button" class="lhn-cd-point" data-step="30" data-group="Three trip modes" data-caption="Day clock off duty, finger on START JOURNEY"><span class="lhn-cd-num" aria-hidden="true">30</span><span class="lhn-cd-text">Day clock off duty, finger on START JOURNEY</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="31" data-group="Three trip modes" data-caption="New journey screen with the three trip modes"><span class="lhn-cd-num" aria-hidden="true">31</span><span class="lhn-cd-text">New journey screen with the three trip modes</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="32" data-group="Three trip modes" data-caption="Day clock in Time, location and KLM mode"><span class="lhn-cd-num" aria-hidden="true">32</span><span class="lhn-cd-text">Day clock in Time, location and KLM mode</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-where-you-finished-and-lock-mode">WHERE YOU FINISHED and LOCK MODE</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-where-you-finished-and-lock-mode">
+        <li><button type="button" class="lhn-cd-point" data-step="33" data-group="WHERE YOU FINISHED and LOCK MODE" data-caption="WHERE YOU FINISHED with the place and odometer typed"><span class="lhn-cd-num" aria-hidden="true">33</span><span class="lhn-cd-text">WHERE YOU FINISHED with the place and odometer typed</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="34" data-group="WHERE YOU FINISHED and LOCK MODE" data-caption="Finger on STOP FOR TODAY"><span class="lhn-cd-num" aria-hidden="true">34</span><span class="lhn-cd-text">Finger on STOP FOR TODAY</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="35" data-group="WHERE YOU FINISHED and LOCK MODE" data-caption="Day clock off duty after stopping"><span class="lhn-cd-num" aria-hidden="true">35</span><span class="lhn-cd-text">Day clock off duty after stopping</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="36" data-group="WHERE YOU FINISHED and LOCK MODE" data-caption="LOCK MODE in the yellow box of the menu wheel"><span class="lhn-cd-num" aria-hidden="true">36</span><span class="lhn-cd-text">LOCK MODE in the yellow box of the menu wheel</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="37" data-group="WHERE YOU FINISHED and LOCK MODE" data-caption="LOCK MODE screen"><span class="lhn-cd-num" aria-hidden="true">37</span><span class="lhn-cd-text">LOCK MODE screen</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-the-sjg-sheets">The SJG sheets</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-the-sjg-sheets">
+        <li><button type="button" class="lhn-cd-point" data-step="38" data-group="The SJG sheets" data-caption="Sheets and export, finger on LOOK AT YOUR SHEET FIRST"><span class="lhn-cd-num" aria-hidden="true">38</span><span class="lhn-cd-text">Sheets and export, finger on LOOK AT YOUR SHEET FIRST</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="39" data-group="The SJG sheets" data-caption="Sheet library"><span class="lhn-cd-num" aria-hidden="true">39</span><span class="lhn-cd-text">Sheet library</span></button></li>
+      </ol>
+    </div>
+    </div>
+  </div>
+</section>
+  </div>
+</div>
+</div>
+
+<main class="promo">
+
+<section class="feat" id="the-day-clock" aria-labelledby="h-the-day-clock">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade4;--total:6.0s">
+      <img style="--d:-0.42s" class="still" src="lhn-p1/01a_day-clock_1x.webp" srcset="lhn-p1/01a_day-clock_1x.webp 1x, lhn-p1/01a_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 24 HR CLOCK view, with a finger about to flick sideways" decoding="async">
+      <img style="--d:1.08s" src="lhn-p1/01b_day-clock_1x.webp" srcset="lhn-p1/01b_day-clock_1x.webp 1x, lhn-p1/01b_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 72 HR RING view" loading="lazy" decoding="async">
+      <img style="--d:2.58s" src="lhn-p1/01c_day-clock_1x.webp" srcset="lhn-p1/01c_day-clock_1x.webp 1x, lhn-p1/01c_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 24 HR LINE view" loading="lazy" decoding="async">
+      <img style="--d:4.08s" src="lhn-p1/01e_day-clock_1x.webp" srcset="lhn-p1/01e_day-clock_1x.webp 1x, lhn-p1/01e_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock picture full screen" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow4;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li class="still" style="--d:-0.42s">Day clock, 24 HR CLOCK view, with a finger about to flick sideways</li>
+      <li style="--d:1.08s">Day clock, 72 HR RING view</li>
+      <li style="--d:2.58s">Day clock, 24 HR LINE view</li>
+      <li style="--d:4.08s">Day clock picture full screen</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-the-day-clock" aria-label="Pause the moving pictures for The Day clock"><label class="pp" for="pp-the-day-clock"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-the-day-clock">The Day clock</h2>
+    <p>The home screen is the Day clock.</p>
+    <ul>
+      <li>The title in the top bar is “Day clock”, with “☰” “MENU” at the top right.</li>
+      <li>The big clock sits in the middle, and the main buttons stay pinned at the bottom. Those buttons change with what the user is doing. Examples on screen: “▶ START JOURNEY”, “BREAK”, “WORK”, “▶ BREAK OVER”, “▶ BACK TO DRIVING”, “STOP FOR TODAY”.</li>
+      <li>Flick the clock sideways to change the view. The name above the picture is one of these, exactly: <span class="views">“24 HR CLOCK” · “72 HR RING” · “24 HR LINE” · “72 HR SNAKE”</span></li>
+      <li>Tap the clock for full screen. The full-screen picture says “tap to go back”.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat flip" id="twist-the-dial" aria-labelledby="h-twist-the-dial">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade4;--total:6.0s">
+      <img style="--d:-0.42s" src="lhn-p1/02a_twist_1x.webp" srcset="lhn-p1/02a_twist_1x.webp 1x, lhn-p1/02a_twist_2x.webp 2x" width="556" height="890" alt="Day clock before a twist" loading="lazy" decoding="async">
+      <img style="--d:1.08s" src="lhn-p1/02b_twist_1x.webp" srcset="lhn-p1/02b_twist_1x.webp 1x, lhn-p1/02b_twist_2x.webp 2x" width="556" height="890" alt="Two fingers twisting the Day clock" loading="lazy" decoding="async">
+      <img style="--d:2.58s" class="still" src="lhn-p1/02c_twist_1x.webp" srcset="lhn-p1/02c_twist_1x.webp 1x, lhn-p1/02c_twist_2x.webp 2x" width="556" height="890" alt="Two fingers twisting the Day clock further" loading="lazy" decoding="async">
+      <img style="--d:4.08s" src="lhn-p1/02d_twist_1x.webp" srcset="lhn-p1/02d_twist_1x.webp 1x, lhn-p1/02d_twist_2x.webp 2x" width="556" height="890" alt="Day clock after a twist, with a line saying which hours are on the face" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow4;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">Day clock before a twist</li>
+      <li style="--d:1.08s">Two fingers twisting the Day clock</li>
+      <li class="still" style="--d:2.58s">Two fingers twisting the Day clock further</li>
+      <li style="--d:4.08s">Day clock after a twist, with a line saying which hours are on the face</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-twist-the-dial" aria-label="Pause the moving pictures for Twist the dial"><label class="pp" for="pp-twist-the-dial"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-twist-the-dial">Twist the dial</h2>
+    <ul>
+      <li>Two fingers turn the “24 HR CLOCK” or the “72 HR RING” to look earlier or later.</li>
+      <li>The “24 HR LINE” and the “72 HR SNAKE” do not twist.</li>
+      <li>A line on the screen says which hours are on the face, from one time to another. It only shows when the face is turned.</li>
+      <li>A turned face goes back to showing the current time when the user opens “☰” “MENU” or leaves the Day clock. It also goes back at midnight, and when the user returns to the app after more than about five minutes away.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat" id="plan-breaks-by-finger" aria-labelledby="h-plan-breaks-by-finger">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade4;--total:6.0s">
+      <img style="--d:-0.42s" class="still" src="lhn-p1/03a_plan-by-finger_1x.webp" srcset="lhn-p1/03a_plan-by-finger_1x.webp 1x, lhn-p1/03a_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger holding the grey part of the clock, a coffee cup bubble with the time on it" loading="lazy" decoding="async">
+      <img style="--d:1.08s" src="lhn-p1/03b_plan-by-finger_1x.webp" srcset="lhn-p1/03b_plan-by-finger_1x.webp 1x, lhn-p1/03b_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger sliding the coffee cup round the clock" loading="lazy" decoding="async">
+      <img style="--d:2.58s" src="lhn-p1/03c_plan-by-finger_1x.webp" srcset="lhn-p1/03c_plan-by-finger_1x.webp 1x, lhn-p1/03c_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger lifted, planned break set" loading="lazy" decoding="async">
+      <img style="--d:4.08s" src="lhn-p1/03e_plan-by-finger_1x.webp" srcset="lhn-p1/03e_plan-by-finger_1x.webp 1x, lhn-p1/03e_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Double tap on a coffee cup shows CANCEL BREAK" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow4;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li class="still" style="--d:-0.42s">Finger holding the grey part of the clock, a coffee cup bubble with the time on it</li>
+      <li style="--d:1.08s">Finger sliding the coffee cup round the clock</li>
+      <li style="--d:2.58s">Finger lifted, planned break set</li>
+      <li style="--d:4.08s">Double tap on a coffee cup shows CANCEL BREAK</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-plan-breaks-by-finger" aria-label="Pause the moving pictures for Plan breaks by finger"><label class="pp" for="pp-plan-breaks-by-finger"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-plan-breaks-by-finger">Plan breaks by finger</h2>
+    <ul>
+      <li>On the full-screen clock, hold the grey part still to come and a ☕ bubble shows the time.</li>
+      <li>Slide to move it, then lift to drop the break.</li>
+      <li>Hold a ☕ to move it.</li>
+      <li>Double tap a ☕ for “CANCEL BREAK”.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat flip" id="plan-breaks" aria-labelledby="h-plan-breaks">
+  <div class="pic"><img class="solo" src="lhn-p1/04a_plan-breaks_1x.webp" srcset="lhn-p1/04a_plan-breaks_1x.webp 1x, lhn-p1/04a_plan-breaks_2x.webp 2x" width="556" height="890" alt="PLAN BREAKS in the yellow box of the menu wheel" loading="lazy" decoding="async"></div>
+  <div class="words">
+    <h2 id="h-plan-breaks">PLAN BREAKS</h2>
+    <p>From “☰” “MENU”, open “PLAN BREAKS”.</p>
+    <ul>
+      <li>The screen heading is “Plan your breaks”. When a break is being moved, the heading is “Move a planned break”.</li>
+      <li>A clicking “▲” / “▼” wheel sets the time in 15-minute steps. The wheel always opens with room to go forward.</li>
+      <li>Buttons on this screen: “✓ CONFIRM”, “✓ CONFIRM MOVE”, “＋ ADD”, “DONE”, and “DELETE THIS PLANNED BREAK”.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat" id="reminders" aria-labelledby="h-reminders">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade2;--total:3.0s">
+      <img style="--d:-0.42s" src="lhn-p1/05b_reminders_1x.webp" srcset="lhn-p1/05b_reminders_1x.webp 1x, lhn-p1/05b_reminders_2x.webp 2x" width="556" height="890" alt="New reminder screen" loading="lazy" decoding="async">
+      <img style="--d:1.08s" class="still" src="lhn-p1/05c_reminders_1x.webp" srcset="lhn-p1/05c_reminders_1x.webp 1x, lhn-p1/05c_reminders_2x.webp 2x" width="556" height="890" alt="Yellow reminder banner on the Day clock" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow2;--total:3.0s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">New reminder screen</li>
+      <li class="still" style="--d:1.08s">Yellow reminder banner on the Day clock</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-reminders" aria-label="Pause the moving pictures for Reminders"><label class="pp" for="pp-reminders"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-reminders">Reminders</h2>
+    <p>From “☰” “MENU”, open “REMINDERS”. The screen heading is “Reminders”.</p>
+    <ul>
+      <li>The user sets a time and gets a phone alert. The three kinds on the form are “EVERY … HRS OF DRIVING”, “EVERY … HRS OF WORK”, and “AT A CLOCK TIME”. The add button is “＋ ADD A REMINDER”.</li>
+      <li>With the app open, a yellow banner shows too. It reads “Reminder:” then the time or words, then “You set this reminder.” (or “You set these reminders.” if two go off in the same minute), and “OK”.</li>
+      <li>If phone alerts are off, a line says: “Phone alerts are off – turn them on in your iPhone’s Settings.” One tap on that line opens the iPhone’s Settings for the app.</li>
+      <li>A second line can appear: “Phone alerts were not set – the app tries again at your next tap.” That one is not tappable.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat flip" id="coming-up" aria-labelledby="h-coming-up">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade2;--total:3.0s">
+      <img style="--d:-0.42s" src="lhn-p1/06a_coming-up_1x.webp" srcset="lhn-p1/06a_coming-up_1x.webp 1x, lhn-p1/06a_coming-up_2x.webp 2x" width="556" height="890" alt="Day clock with a finger about to scroll down" loading="lazy" decoding="async">
+      <img style="--d:1.08s" class="still" src="lhn-p1/06c_coming-up_1x.webp" srcset="lhn-p1/06c_coming-up_1x.webp 1x, lhn-p1/06c_coming-up_2x.webp 2x" width="556" height="890" alt="CANCEL BREAK on a planned break under the clock" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow2;--total:3.0s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">Day clock with a finger about to scroll down</li>
+      <li class="still" style="--d:1.08s">CANCEL BREAK on a planned break under the clock</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-coming-up" aria-label="Pause the moving pictures for Coming up"><label class="pp" for="pp-coming-up"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-coming-up">Coming up</h2>
+    <ul>
+      <li>Scroll down under the clock to the heading “Coming up”. There is a row for every planned ☕ break and 🔔 reminder.</li>
+      <li>Each row names the break or reminder and its time.</li>
+      <li>Double tap a row for “CANCEL BREAK” or “CANCEL REMINDER”. Hold a row to change it.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat" id="the-menu" aria-labelledby="h-the-menu">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade3;--total:4.5s">
+      <img style="--d:-0.42s" src="lhn-p1/07a_menu-wheel_1x.webp" srcset="lhn-p1/07a_menu-wheel_1x.webp 1x, lhn-p1/07a_menu-wheel_2x.webp 2x" width="556" height="890" alt="Menu wheel open" loading="lazy" decoding="async">
+      <img style="--d:1.08s" src="lhn-p1/07b_menu-wheel_1x.webp" srcset="lhn-p1/07b_menu-wheel_1x.webp 1x, lhn-p1/07b_menu-wheel_2x.webp 2x" width="556" height="890" alt="Finger spinning the menu wheel" loading="lazy" decoding="async">
+      <img style="--d:2.58s" class="still" src="lhn-p1/07c_menu-wheel_1x.webp" srcset="lhn-p1/07c_menu-wheel_1x.webp 1x, lhn-p1/07c_menu-wheel_2x.webp 2x" width="556" height="890" alt="Finger on the yellow box of the menu wheel" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow3;--total:4.5s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">Menu wheel open</li>
+      <li style="--d:1.08s">Finger spinning the menu wheel</li>
+      <li class="still" style="--d:2.58s">Finger on the yellow box of the menu wheel</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-the-menu" aria-label="Pause the moving pictures for The menu"><label class="pp" for="pp-the-menu"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-the-menu">The menu</h2>
+    <p>Tap “☰” “MENU”. The menu is headed “MENU”, with “✕ CLOSE”. It is a spinning wheel of big rows, each with an icon, a title and a short line about it. Spin it, then tap the yellow box to open. The hint at the bottom says: “flick ▲ ▼ to spin · tap the yellow box to open”.</p>
+    <p>The ten row titles, exactly:</p>
+    <ol>
+      <li>“LOCK MODE”</li>
+      <li>“REMINDERS”</li>
+      <li>“PLAN BREAKS”</li>
+      <li>“LAST 168 HOURS”</li>
+      <li>“MY LOG”</li>
+      <li>“CORRECT OR CATCH UP DAYS”</li>
+      <li>“SHEETS AND EXPORT”</li>
+      <li>“ODOMETER”</li>
+      <li>“MAP”</li>
+      <li>“SETTINGS”</li>
+    </ol>
+    <ul>
+      <li>The menu also has “GPS ON” and “GPS OFF”.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat flip" id="last-168-hours" aria-labelledby="h-last-168-hours">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade5;--total:6.0s">
+      <img style="--d:-0.42s" class="still" src="lhn-p1/08a_last-168_1x.webp" srcset="lhn-p1/08a_last-168_1x.webp 1x, lhn-p1/08a_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS with the counts" loading="lazy" decoding="async">
+      <img style="--d:0.78s" src="lhn-p1/08b_last-168_1x.webp" srcset="lhn-p1/08b_last-168_1x.webp 1x, lhn-p1/08b_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS list, finger on FULL SCREEN" loading="lazy" decoding="async">
+      <img style="--d:1.98s" src="lhn-p1/08c_last-168_1x.webp" srcset="lhn-p1/08c_last-168_1x.webp 1x, lhn-p1/08c_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS full screen" loading="lazy" decoding="async">
+      <img style="--d:3.18s" src="lhn-p1/08d_last-168_1x.webp" srcset="lhn-p1/08d_last-168_1x.webp 1x, lhn-p1/08d_last-168_2x.webp 2x" width="556" height="890" alt="Finger holding an entry to correct that day" loading="lazy" decoding="async">
+      <img style="--d:4.38s" src="lhn-p1/08e_last-168_1x.webp" srcset="lhn-p1/08e_last-168_1x.webp 1x, lhn-p1/08e_last-168_2x.webp 2x" width="556" height="890" alt="The finger screen opened on that day" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow5;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li class="still" style="--d:-0.42s">LAST 168 HOURS with the counts</li>
+      <li style="--d:0.78s">LAST 168 HOURS list, finger on FULL SCREEN</li>
+      <li style="--d:1.98s">LAST 168 HOURS full screen</li>
+      <li style="--d:3.18s">Finger holding an entry to correct that day</li>
+      <li style="--d:4.38s">The finger screen opened on that day</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-last-168-hours" aria-label="Pause the moving pictures for LAST 168 HOURS"><label class="pp" for="pp-last-168-hours"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-last-168-hours">LAST 168 HOURS</h2>
+    <p>From “☰” “MENU”, open “LAST 168 HOURS”. The screen heading is “Last 168 hours”.</p>
+    <ul>
+      <li>It lists every change in the last 168 hours, with the counts “DRIVING HRS”, “WORK HRS”, “OFF DUTY HRS”, and “BREAKS” plus the user’s own minutes setting.</li>
+      <li>The lines are named “DRIVING”, “WORK”, “BREAK” and “OFF DUTY”.</li>
+      <li>There is a “⛶ FULL SCREEN” view, and “📤 EXPORT”.</li>
+      <li>The main screen says: “Your own record of what you tapped – not a rule check. Tap a line to open that day. Hold it to correct it.”</li>
+      <li>The full-screen line says: “Hold a line to correct that day.”</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat wide" id="correct-or-catch-up-days-by-finger" aria-labelledby="h-correct-or-catch-up-days-by-finger">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade4;--total:6.0s">
+      <img style="--d:-0.42s" src="lhn-p1/09a_finger-screen_1x.webp" srcset="lhn-p1/09a_finger-screen_1x.webp 1x, lhn-p1/09a_finger-screen_2x.webp 2x" width="1010" height="436" alt="Finger screen sideways, a day picked in the day bar" loading="lazy" decoding="async">
+      <img style="--d:1.08s" class="still" src="lhn-p1/09b_finger-screen_1x.webp" srcset="lhn-p1/09b_finger-screen_1x.webp 1x, lhn-p1/09b_finger-screen_2x.webp 2x" width="1010" height="436" alt="Finger dragging along the driving row" loading="lazy" decoding="async">
+      <img style="--d:2.58s" src="lhn-p1/09c_finger-screen_1x.webp" srcset="lhn-p1/09c_finger-screen_1x.webp 1x, lhn-p1/09c_finger-screen_2x.webp 2x" width="1010" height="436" alt="Driving time drawn on the day" loading="lazy" decoding="async">
+      <img style="--d:4.08s" src="lhn-p1/09e_finger-screen_1x.webp" srcset="lhn-p1/09e_finger-screen_1x.webp 1x, lhn-p1/09e_finger-screen_2x.webp 2x" width="1010" height="436" alt="Box listing the days being saved" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow4;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">Finger screen sideways, a day picked in the day bar</li>
+      <li class="still" style="--d:1.08s">Finger dragging along the driving row</li>
+      <li style="--d:2.58s">Driving time drawn on the day</li>
+      <li style="--d:4.08s">Box listing the days being saved</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-correct-or-catch-up-days-by-finger" aria-label="Pause the moving pictures for Correct or catch up days by finger"><label class="pp" for="pp-correct-or-catch-up-days-by-finger"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-correct-or-catch-up-days-by-finger">Correct or catch up days by finger</h2>
+    <p>From “☰” “MENU”, open “CORRECT OR CATCH UP DAYS”. The short line under that title says: “Fix a day, or fill in days you missed – the finger screen, 28 days.”</p>
+    <ul>
+      <li>The user fixes a day with a finger on the finger screen.</li>
+      <li>A 28-day wheel picks the day.</li>
+      <li>On a past day, the button is “✎ Correct this day”.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat" id="three-trip-modes" aria-labelledby="h-three-trip-modes">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade3;--total:4.5s">
+      <img style="--d:-0.42s" src="lhn-p1/10a_trip-modes_1x.webp" srcset="lhn-p1/10a_trip-modes_1x.webp 1x, lhn-p1/10a_trip-modes_2x.webp 2x" width="556" height="890" alt="Day clock off duty, finger on START JOURNEY" loading="lazy" decoding="async">
+      <img style="--d:1.08s" class="still" src="lhn-p1/10b_trip-modes_1x.webp" srcset="lhn-p1/10b_trip-modes_1x.webp 1x, lhn-p1/10b_trip-modes_2x.webp 2x" width="556" height="890" alt="New journey screen with the three trip modes" loading="lazy" decoding="async">
+      <img style="--d:2.58s" src="lhn-p1/10e_trip-modes_1x.webp" srcset="lhn-p1/10e_trip-modes_1x.webp 1x, lhn-p1/10e_trip-modes_2x.webp 2x" width="556" height="890" alt="Day clock in Time, location and KLM mode" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow3;--total:4.5s" aria-label="The pictures in this loop, in order">
+      <li style="--d:-0.42s">Day clock off duty, finger on START JOURNEY</li>
+      <li class="still" style="--d:1.08s">New journey screen with the three trip modes</li>
+      <li style="--d:2.58s">Day clock in Time, location and KLM mode</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-three-trip-modes" aria-label="Pause the moving pictures for Three trip modes"><label class="pp" for="pp-three-trip-modes"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-three-trip-modes">Three trip modes</h2>
+    <p>There are three trip modes. The user picks one at “▶ START JOURNEY”, unless “LOCK MODE” is on. The names on screen, exactly:</p>
+    <ul>
+      <li>“1. TIME ONLY” — small words “Time only” — “Hours only – no places, no km”</li>
+      <li>“2. TIME and LOCATION” — small words “Time and location” — “Hours and places – no km”</li>
+      <li>“3. TIME, LOCATION and KLM” — small words “Time, location and KLM” — “Hours, places and odometer km”</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat flip" id="where-you-finished-and-lock-mode" aria-labelledby="h-where-you-finished-and-lock-mode">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade5;--total:6.0s">
+      <img style="--d:-0.42s" class="still" src="lhn-p1/11a_finish-lock_1x.webp" srcset="lhn-p1/11a_finish-lock_1x.webp 1x, lhn-p1/11a_finish-lock_2x.webp 2x" width="556" height="890" alt="WHERE YOU FINISHED with the place and odometer typed" loading="lazy" decoding="async">
+      <img style="--d:0.78s" src="lhn-p1/11b_finish-lock_1x.webp" srcset="lhn-p1/11b_finish-lock_1x.webp 1x, lhn-p1/11b_finish-lock_2x.webp 2x" width="556" height="890" alt="Finger on STOP FOR TODAY" loading="lazy" decoding="async">
+      <img style="--d:1.98s" src="lhn-p1/11c_finish-lock_1x.webp" srcset="lhn-p1/11c_finish-lock_1x.webp 1x, lhn-p1/11c_finish-lock_2x.webp 2x" width="556" height="890" alt="Day clock off duty after stopping" loading="lazy" decoding="async">
+      <img style="--d:3.18s" src="lhn-p1/11d_finish-lock_1x.webp" srcset="lhn-p1/11d_finish-lock_1x.webp 1x, lhn-p1/11d_finish-lock_2x.webp 2x" width="556" height="890" alt="LOCK MODE in the yellow box of the menu wheel" loading="lazy" decoding="async">
+      <img style="--d:4.38s" src="lhn-p1/11e_finish-lock_1x.webp" srcset="lhn-p1/11e_finish-lock_1x.webp 1x, lhn-p1/11e_finish-lock_2x.webp 2x" width="556" height="890" alt="LOCK MODE screen" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow5;--total:6.0s" aria-label="The pictures in this loop, in order">
+      <li class="still" style="--d:-0.42s">WHERE YOU FINISHED with the place and odometer typed</li>
+      <li style="--d:0.78s">Finger on STOP FOR TODAY</li>
+      <li style="--d:1.98s">Day clock off duty after stopping</li>
+      <li style="--d:3.18s">LOCK MODE in the yellow box of the menu wheel</li>
+      <li style="--d:4.38s">LOCK MODE screen</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-where-you-finished-and-lock-mode" aria-label="Pause the moving pictures for WHERE YOU FINISHED and LOCK MODE"><label class="pp" for="pp-where-you-finished-and-lock-mode"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-where-you-finished-and-lock-mode">WHERE YOU FINISHED and LOCK MODE</h2>
+    <p>“LOCK MODE” lets the user pick one trip mode for every “▶ START JOURNEY”, or be asked each time. The four options, exactly:</p>
+    <ul>
+      <li>“1. Unlocked” — “You will be asked which mode after ▶ START JOURNEY, every time.”</li>
+      <li>“2. Lock mode 1” — “Always starts 1. TIME ONLY. Hours only – no places, no km.”</li>
+      <li>“3. Lock mode 2” — “Always starts 2. TIME and LOCATION. Hours and places – no km.”</li>
+      <li>“4. Lock mode 3” — “Always starts 3. TIME, LOCATION and KLM. Hours, places and odometer km.”</li>
+    </ul>
+    <ul>
+      <li>After “STOP FOR TODAY”, mode 2 and mode 3 open “WHERE YOU FINISHED”.</li>
+      <li>Mode 3 also asks “Odometer now?”.</li>
+      <li>The buttons are “◀ BACK” and “✓ STOP FOR TODAY”.</li>
+      <li>Mode 1 ends the trip at once, with no “WHERE YOU FINISHED” screen.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat" id="the-sjg-sheets" aria-labelledby="h-the-sjg-sheets">
+  <div class="pic loop">
+    <div class="stage" style="--fade:fade2;--total:3.0s">
+      <img style="--d:-0.42s" class="still" src="lhn-p1/12a_sheets_1x.webp" srcset="lhn-p1/12a_sheets_1x.webp 1x, lhn-p1/12a_sheets_2x.webp 2x" width="556" height="890" alt="Sheets and export, finger on LOOK AT YOUR SHEET FIRST" loading="lazy" decoding="async">
+      <img style="--d:1.08s" src="lhn-p1/12c_sheets_1x.webp" srcset="lhn-p1/12c_sheets_1x.webp 1x, lhn-p1/12c_sheets_2x.webp 2x" width="556" height="890" alt="Sheet library" loading="lazy" decoding="async">
+    </div>
+    <ul class="caps" style="--glow:glow2;--total:3.0s" aria-label="The pictures in this loop, in order">
+      <li class="still" style="--d:-0.42s">Sheets and export, finger on LOOK AT YOUR SHEET FIRST</li>
+      <li style="--d:1.08s">Sheet library</li>
+    </ul>
+    <div class="pp-box"><input type="checkbox" id="pp-the-sjg-sheets" aria-label="Pause the moving pictures for The SJG sheets"><label class="pp" for="pp-the-sjg-sheets"><span class="pause">Pause</span><span class="play">Play</span></label></div>
+  </div>
+  <div class="words">
+    <h2 id="h-the-sjg-sheets">The SJG sheets</h2>
+    <p>From “☰” “MENU”, open “SHEETS AND EXPORT”. The short line under that title says: “Look at your sheet first, then save or share it. Your sheet library.”</p>
+    <p>The default sheet is the “SJG Day Sheet” (“1 day a page”). The other nine, with their on-screen names:</p>
+    <ul>
+      <li>“C1 · Day clock + line” — “1 day”</li>
+      <li>“C3 · Three days, lines” — “3 days”</li>
+      <li>“C7 · Week, lines” — “7 days”</li>
+      <li>“C3S · The snake” — “3 days, one line”</li>
+      <li>“U1 · Day clock” — “1 day”</li>
+      <li>“U2 · Simple list” — “1 day”</li>
+      <li>“U3 · Three day bars” — “3 days”</li>
+      <li>“U4 · 3 days + clocks” — “3 days”</li>
+      <li>“U5 · Week planner” — “7 days”</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+  <div class="sheetgal">
+    <h3>All ten sheets</h3>
+    <p>Tap a sheet to open it full size.</p>
+    <div class="sheet-hero">
+    <figure>
+      <a href="pack-b3c/sheet-00.jpg"><img src="pack-b3c/sheet-00.jpg" alt="SJG Day Sheet" width="1300" height="937" loading="lazy" decoding="async"></a>
+      <figcaption><b>SJG Day Sheet</b> – the default. One day a page: driver and truck, the 24-hour work and rest grid, totals, and each change between work and rest.</figcaption>
+    </figure>
+    </div>
+    <h3>The other nine</h3>
+    <div class="sheet-grid">
+    <figure>
+      <a href="pack-b3c/sheet-01.jpg"><img src="pack-b3c/sheet-01.jpg" alt="C1 · Day clock + line" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>C1 · Day clock + line</b><br>One day: the Day clock and the same day as a straight line, with every change listed.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-02.jpg"><img src="pack-b3c/sheet-02.jpg" alt="U1 · Day clock" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>U1 · Day clock</b><br>One day on the clock, every change numbered.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-03.jpg"><img src="pack-b3c/sheet-03.jpg" alt="U2 · Simple list" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>U2 · Simple list</b><br>One day as a plain list of changes, with totals.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-04.jpg"><img src="pack-b3c/sheet-04.jpg" alt="C3 · Three days, lines" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>C3 · Three days, lines</b><br>Three days, each as a clock and a line.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-05.jpg"><img src="pack-b3c/sheet-05.jpg" alt="C3S · The snake" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>C3S · The snake</b><br>Three days as one long line, down and up the page.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-06.jpg"><img src="pack-b3c/sheet-06.jpg" alt="U3 · Three day bars" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>U3 · Three day bars</b><br>Three days as bars, every change marked.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-07.jpg"><img src="pack-b3c/sheet-07.jpg" alt="U4 · 3 days + clocks" width="700" height="970" loading="lazy" decoding="async"></a>
+      <figcaption><b>U4 · 3 days + clocks</b><br>Three days, each with its own clock and list.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-08.jpg"><img src="pack-b3c/sheet-08.jpg" alt="C7 · Week, lines" width="700" height="504" loading="lazy" decoding="async"></a>
+      <figcaption><b>C7 · Week, lines</b><br>Seven days as lines, with week totals.</figcaption>
+    </figure>
+    <figure>
+      <a href="pack-b3c/sheet-09.jpg"><img src="pack-b3c/sheet-09.jpg" alt="U5 · Week planner" width="700" height="504" loading="lazy" decoding="async"></a>
+      <figcaption><b>U5 · Week planner</b><br>Seven days side by side, each with a clock.</figcaption>
+    </figure>
+    </div>
+    <p class="made">Sheets shown with made-up data (driver “J. Citizen (made up)”, made-up WA runs).</p>
+  </div>
+</section>
+
+<section class="feat nopic" id="start-up" aria-labelledby="h-start-up">
+  
+  <div class="words">
+    <h2 id="h-start-up">Start-up</h2>
+    <p>The first time the user opens the app, it runs seven steps. The pill says “START 1 of 7” through “START 7 of 7”. The buttons are “◀ BACK” and “NEXT ▶”, and “✓ FINISH” on the last step.</p>
+    <ul>
+      <li>“Your state”</li>
+      <li>“About you”</li>
+      <li>“Your truck”</li>
+      <li>“Your base”</li>
+      <li>“Your log sheet”</li>
+      <li>“Who gets your sheet”</li>
+      <li>“Alerts”</li>
+      <li>Some steps also say “Click NEXT to skip.” and “Use Settings to add info later if you want.”</li>
+      <li>After “✓ FINISH”, the app says “All set. Next: catch up your last 3 days. These questions won’t be asked again.”</li>
+      <li>It then opens catch-up (the pill says “CATCH UP”), and later the box “Set your reminders?” with “SKIP” and “SET”.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat nopic" id="my-log" aria-labelledby="h-my-log">
+  
+  <div class="words">
+    <h2 id="h-my-log">MY LOG</h2>
+    <p>From “☰” “MENU”, open “MY LOG”. The screen heading is “My log”.</p>
+    <ul>
+      <li>The short line under the menu title says: “Past days on a calendar. Tap a day to see it.”</li>
+      <li>A calendar shows past days. The user can switch “CLOCK” or “LINE”, tap “✎ Correct this day”, or “📤 EXPORT”.</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat nopic" id="odometer" aria-labelledby="h-odometer">
+  
+  <div class="words">
+    <h2 id="h-odometer">ODOMETER</h2>
+    <p>From “☰” “MENU”, open “ODOMETER”. The screen heading is “Odometer”.</p>
+    <ul>
+      <li>The short line under the menu title says: “Your truck’s km at the start and end of each trip.”</li>
+      <li>This is for a “3. TIME, LOCATION and KLM” trip. The box is “Start odometer (km)”.</li>
+      <li>While a trip is still going, the screen says: “The end odometer is asked when you stop for today.”</li>
+      <li>If there is no such trip yet, the app says “No journeys yet.”</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat nopic" id="map" aria-labelledby="h-map">
+  
+  <div class="words">
+    <h2 id="h-map">MAP</h2>
+    <p>From “☰” “MENU”, open “MAP”. The screen heading is “Map”.</p>
+    <ul>
+      <li>The short line under the menu title says: “Where you’ve been on this trip.”</li>
+      <li>The screen also says: “Online map is OFF, so nothing downloads.”</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="feat nopic" id="settings" aria-labelledby="h-settings">
+  
+  <div class="words">
+    <h2 id="h-settings">SETTINGS</h2>
+    <p>From “☰” “MENU”, open “SETTINGS”. The screen heading is “Settings”.</p>
+    <p>The screen has rows such as:</p>
+    <ul>
+      <li>“Your state”</li>
+      <li>“You”</li>
+      <li>“Your truck”</li>
+      <li>“Your base”</li>
+      <li>“Log sheet – your default”</li>
+      <li>“Export to files on this phone”</li>
+      <li>“Excel – last 90 days”</li>
+      <li>“GPS”</li>
+      <li>“⚠ Report a problem”</li>
+      <li>“Alerts – how do you want your reminders?” with “📳 BUZZ / TONE” and “🔕 SILENT”</li>
+    </ul>
+    <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  </div>
+</section>
+
+<section class="bottom" aria-label="About this app">
+  <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+  <span class="status">In testing – not available yet</span>
+</section>
+</main>
+
+<footer>
+  <p><strong>SJG AI PTY LTD</strong>, ACN 703 594 138</p>
+  <p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Long Haul Notes and RedPen Pro are SJG Media products.</p>
+  <p>&copy; 2026 SJG AI PTY LTD</p>
+</footer>
+<script src="lhn-clickdemo.js"></script>
+<script>
+/* Demo tabs: Videos (default) and Click through. WAI-ARIA tabs pattern with arrow keys. */
+(function () {
+  var list = document.querySelector('.lhn-tabs');
+  if (!list) { return; }
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) { panel.hidden = !on; }
+      if (!on) {
+        Array.prototype.forEach.call(document.querySelectorAll('#' + t.getAttribute('aria-controls') + ' video'), function (v) { v.pause(); });
+      }
+    });
+    if (focus) { tab.focus(); }
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { select(t, false); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { n = tabs[(k + 1) % tabs.length]; }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { n = tabs[(k - 1 + tabs.length) % tabs.length]; }
+      else if (e.key === 'Home') { n = tabs[0]; }
+      else if (e.key === 'End') { n = tabs[tabs.length - 1]; }
+      if (n) { e.preventDefault(); select(n, true); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
