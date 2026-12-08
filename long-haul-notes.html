@@ -428,6 +428,50 @@
   .lhn-cd-phone.is-land-step .lhn-cd-stage { aspect-ratio: 1010 / 436; }
 }
 
+
+  /* Demo tabs (preview branch preview/lhn-demo-tab): Videos | Click through, in the top-right media area */
+  .lhn-media { min-width: 0; }
+  .lhn-tabs { display: inline-flex; gap: .25rem; margin: 0 0 .9rem; padding: .2rem; border: 1px solid var(--rule); border-radius: 999px; background: #fafafa; }
+  .lhn-tab { font: inherit; font-weight: 600; font-size: .98rem; line-height: 1.2; color: var(--green); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: .45rem 1.1rem; min-height: 2.5rem; cursor: pointer; }
+  .lhn-tab[aria-selected="true"] { background: #e8f6eb; border-color: #1b7a3a; color: #14532d; box-shadow: 0 0 12px rgba(27,122,58,.35); }
+  .lhn-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .lhn-panel[hidden] { display: none !important; }
+  .lhn-media .lhn-videos { padding-top: 0; }
+  /* The click demo lives in the media slot: drop its old full-width band styling and stack phone above points */
+  .lhn-media .lhn-cd-wrap { max-width: none; margin: 0; padding: 0; border-top: 0; }
+  .lhn-media .lhn-cd h2 { font-size: .95rem; }
+  .lhn-media .lhn-cd .lhn-cd-intro { margin-bottom: 1rem; }
+  .lhn-media .lhn-cd-grid { display: block; }
+  .lhn-media .lhn-cd-points { margin-top: 1.25rem; }
+  .lhn-media .lhn-cd-stage { max-width: 15rem; }
+
+  /* Sheet links (test driver sheet + fillable fault sheet) under the intro */
+  .lhn-sheets { margin-top: 1.6rem; }
+  .lhn-sheets-links { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+  .lhn-sheet-btn { display: inline-block; font-weight: 600; font-size: .98rem; line-height: 1.3; color: var(--green); text-decoration: none; border: 1px solid var(--green); border-radius: 999px; padding: .5rem 1rem; background: var(--paper); }
+  .lhn-sheet-btn:hover { background: #e8f6eb; border-color: #1b7a3a; box-shadow: 0 0 12px rgba(27,122,58,.3); }
+  .lhn-sheet-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .lhn-sheets-note { margin: .7rem 0 0; font-size: .9rem; line-height: 1.5; color: #444; }
+
+  /* Phone: keep the screen picture pinned at the top while the user taps or scrolls through the points */
+  @media (max-width: 859px) {
+    .lhn-media .lhn-cd-phone { position: sticky; top: 0; z-index: 3; background: var(--paper); padding: .35rem 0 .4rem; border-bottom: 1px solid var(--rule); }
+    .lhn-media .lhn-cd-stage { width: min(100%, 11.5rem, calc((100svh - 26rem) * 556 / 890)); }
+    .lhn-media .lhn-cd-phone.is-land-step .lhn-cd-stage { width: 100%; max-width: 22rem; }
+    .lhn-media .lhn-cd-controls { margin-top: .5rem; }
+    .lhn-media .lhn-cd-hint { display: none; }
+    .lhn-media .lhn-cd-now { margin-top: .35rem; min-height: 0; }
+  }
+  @media (max-width: 819px) {
+    .feat { display: block; }
+    .feat > .words { margin-top: 1.75rem; }
+    /* only the screen picture is pinned; its glow captions scroll with the text below it */
+    html { scroll-padding-top: calc(46svh + .5rem); }
+    .feat > .pic { display: contents; }
+    .feat > .pic > .stage { position: sticky; top: 0; z-index: 3; background: var(--paper); padding: .25rem 0; }
+    .feat > .pic > .stage { width: min(100%, 24rem, calc(46svh * 556 / 890)); margin: 0 auto; }
+    .feat.wide > .pic > .stage { width: 100%; max-width: 24rem; }
+  }
 </style>
 </head>
 <body>
@@ -447,9 +491,21 @@
     <p class="lead">Long Haul Notes is a phone app that keeps a personal record of a long-haul day. The user taps what they are doing, and that record stays on the phone.</p>
     <p class="lead">Pictures on this page use a made-up trip: driver Muzz, Mandurah WA to Port Hedland WA.</p>
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
+    <div class="lhn-sheets">
+      <p class="lhn-sheets-links">
+        <a class="lhn-sheet-btn" href="lhn-test-driver-sheet.pdf" target="_blank" rel="noopener">Test driver sheet (PDF, print it out)</a>
+        <a class="lhn-sheet-btn" href="lhn-fault-sheet-fillable.pdf" target="_blank" rel="noopener">Fill in faults on your phone (PDF)</a>
+      </p>
+      <p class="lhn-sheets-note">The test driver sheet is 2 pages: the sheet on the front and the fault sheet on the back, to print double-sided. To send faults back electronically, fill in the fault sheet, save it, and email it to <a href="mailto:ray@sjgmedia.au?subject=LHN%20fault%20sheet">Ray at ray@sjgmedia.au</a> or <a href="mailto:sloane.kane@sjgmedia.au?subject=LHN%20fault%20sheet">Sloane at sloane.kane@sjgmedia.au</a>.</p>
+    </div>
   </section>
 </main>
-<aside class="lhn-videos" aria-label="Long Haul Notes demo videos">
+<div class="lhn-media">
+  <div class="lhn-tabs" role="tablist" aria-label="Long Haul Notes demos">
+    <button type="button" class="lhn-tab" role="tab" id="lhn-tab-videos" aria-controls="lhn-panel-videos" aria-selected="true">Videos</button>
+    <button type="button" class="lhn-tab" role="tab" id="lhn-tab-click" aria-controls="lhn-panel-click" aria-selected="false" tabindex="-1">Click through</button>
+  </div>
+  <div class="lhn-panel lhn-videos" role="tabpanel" id="lhn-panel-videos" aria-labelledby="lhn-tab-videos">
   <figure class="lhn-video">
     <h3>Full Features <span>4 min 52 s</span></h3>
     <video controls playsinline preload="metadata" poster="lhn-video/poster_01_full-features.webp" width="1280" height="720" aria-label="Long Haul Notes Full Features demo video">
@@ -462,10 +518,8 @@
       <source src="lhn-video/VID-LHN-02_quick-start-v10-web.mp4" type="video/mp4">
     </video>
   </figure>
-</aside>
-</div>
-
-<div class="lhn-cd-wrap">
+  </div>
+  <div class="lhn-panel lhn-cd-wrap" role="tabpanel" id="lhn-panel-click" aria-labelledby="lhn-tab-click" hidden>
 <section class="lhn-cd" id="click-through-demo" data-lhn-clickdemo aria-labelledby="h-click-through-demo">
   <h2 id="h-click-through-demo">Click through the screens</h2>
   <p class="lhn-cd-intro">Step through the Long Haul Notes screens one at a time. Use “Next ▶” and “◀ Back”, swipe the phone, or tap any point in the list to jump to that screen.</p>
@@ -625,6 +679,8 @@
     </div>
   </div>
 </section>
+  </div>
+</div>
 </div>
 
 <main class="promo">
@@ -1113,5 +1169,38 @@
   <p>&copy; 2026 SJG AI PTY LTD</p>
 </footer>
 <script src="lhn-clickdemo.js"></script>
+<script>
+/* Demo tabs: Videos (default) and Click through. WAI-ARIA tabs pattern with arrow keys. */
+(function () {
+  var list = document.querySelector('.lhn-tabs');
+  if (!list) { return; }
+  var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) { panel.hidden = !on; }
+      if (!on) {
+        Array.prototype.forEach.call(document.querySelectorAll('#' + t.getAttribute('aria-controls') + ' video'), function (v) { v.pause(); });
+      }
+    });
+    if (focus) { tab.focus(); }
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { select(t, false); });
+    t.addEventListener('keydown', function (e) {
+      var n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { n = tabs[(k + 1) % tabs.length]; }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { n = tabs[(k - 1 + tabs.length) % tabs.length]; }
+      else if (e.key === 'Home') { n = tabs[0]; }
+      else if (e.key === 'End') { n = tabs[tabs.length - 1]; }
+      if (n) { e.preventDefault(); select(n, true); }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
