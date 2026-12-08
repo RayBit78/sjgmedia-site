@@ -229,6 +229,18 @@
     .feat.wide .pic { max-width: 44rem; }
     .feat.wide .words { justify-self: center; max-width: 40rem; }
   }
+
+  /* D29 preview: v10 demo videos, top right on desktop, stacked under the intro on phone */
+  .lhn-top { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: start; }
+  .lhn-top .lhn-head { max-width: none; margin: 0; padding: 0; }
+  .lhn-videos { display: grid; gap: 1.25rem; padding-top: .25rem; }
+  .lhn-video { margin: 0; }
+  .lhn-video h3 { margin: 0 0 .45rem; font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--green); }
+  .lhn-video h3 span { font-weight: 400; color: var(--ink); font-size: .95rem; margin-left: .5rem; }
+  .lhn-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0d1624; border: 1px solid var(--gold); border-radius: 10px; }
+  @media (max-width: 979px) {
+    .lhn-top { grid-template-columns: 1fr; gap: 1.75rem; max-width: 40rem; }
+  }
 </style>
 </head>
 <body>
@@ -238,6 +250,7 @@
   <p class="tag">Apps and websites, made in Australia.</p>
 </header>
 
+<div class="lhn-top">
 <main class="lhn-head">
   <p class="back"><a href="index.html">Back to SJG Media</a></p>
 
@@ -249,6 +262,21 @@
     <p class="lock">Personal record only. Not a work diary. Not approved by the NHVR or WorkSafe WA.</p>
   </section>
 </main>
+<aside class="lhn-videos" aria-label="Long Haul Notes demo videos">
+  <figure class="lhn-video">
+    <h3>Full Features <span>4 min 52 s</span></h3>
+    <video controls playsinline preload="metadata" poster="lhn-video/poster_01_full-features.webp" width="1280" height="720" aria-label="Long Haul Notes Full Features demo video">
+      <source src="lhn-video/VID-LHN-01_full-features-v10-web.mp4" type="video/mp4">
+    </video>
+  </figure>
+  <figure class="lhn-video">
+    <h3>Quick Start <span>1 min 56 s</span></h3>
+    <video controls playsinline preload="metadata" poster="lhn-video/poster_02_quick-start.webp" width="1280" height="720" aria-label="Long Haul Notes Quick Start demo video">
+      <source src="lhn-video/VID-LHN-02_quick-start-v10-web.mp4" type="video/mp4">
+    </video>
+  </figure>
+</aside>
+</div>
 
 <main class="promo">
 
