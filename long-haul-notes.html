@@ -241,6 +241,193 @@
   @media (max-width: 979px) {
     .lhn-top { grid-template-columns: 1fr; gap: 1.75rem; max-width: 40rem; }
   }
+
+  .lhn-cd-wrap { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.5rem 1rem; border-top: 1px solid var(--rule); }
+/* LHN click-through demo – SJG Media look (white/black, hint of gold, green glow for the active point).
+   All selectors are prefixed .lhn-cd so this can sit inside long-haul-notes.html without clashing. */
+.lhn-cd {
+  --cd-paper: #ffffff;
+  --cd-ink: #111111;
+  --cd-rule: #e5e5e5;
+  --cd-gold: #b8975a;
+  --cd-green: #1f3a2e;
+  --cd-muted: #555555;
+  --cd-glow-bg: #e8f6eb;
+  --cd-glow-line: #1b7a3a;
+  --cd-glow-text: #14532d;
+  color: var(--cd-ink);
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.lhn-cd *, .lhn-cd *::before, .lhn-cd *::after { box-sizing: border-box; }
+.lhn-cd h2 {
+  margin: 0 0 1rem;
+  font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--cd-green);
+  letter-spacing: .16em;
+  line-height: 1.3;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  border-bottom: 1px solid var(--cd-gold);
+  padding-bottom: .55rem;
+  display: inline-block;
+}
+.lhn-cd .lhn-cd-intro { margin: .2rem 0 1.4rem; }
+
+/* Layout: phone on top on a phone screen; phone left + points right on desktop */
+.lhn-cd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+@media (min-width: 860px) {
+  .lhn-cd-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  .lhn-cd-grid { align-items: stretch; }
+  .lhn-cd-sticky { position: sticky; top: 1rem; }
+}
+
+/* Phone stage: a fixed portrait-phone slot; sideways pictures sit centred in it */
+.lhn-cd-stage {
+  position: relative;
+  width: 100%;
+  max-width: 20rem;
+  margin: 0 auto;
+  aspect-ratio: 556 / 890;
+  touch-action: pan-y;
+  scroll-margin-top: .75rem;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+  border-radius: 2rem;
+}
+.lhn-cd-stage:focus-visible { outline: 2px solid var(--cd-gold); outline-offset: 6px; }
+.lhn-cd-stage img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.lhn-cd-stage img.is-on { opacity: 1; }
+/* Sideways pictures (the finger screen, steps 26–29): the slot keeps its portrait height so the buttons
+   don't jump; the picture fills the slot width and sits near the buttons */
+.lhn-cd-stage img.is-land { top: auto; bottom: 3%; }
+@media (prefers-reduced-motion: no-preference) {
+  .lhn-cd-stage img { transition: opacity .18s ease; }
+}
+
+/* Controls */
+.lhn-cd-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  max-width: 20rem;
+  margin: .9rem auto 0;
+}
+.lhn-cd-btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--cd-ink);
+  background: var(--cd-paper);
+  border: 1px solid var(--cd-ink);
+  border-radius: 999px;
+  padding: .45rem 1.1rem;
+  min-width: 6.2rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.lhn-cd-btn:hover:not([disabled]) { background: #faf7f0; border-color: var(--cd-gold); }
+.lhn-cd-btn[disabled] { opacity: .35; cursor: default; }
+.lhn-cd-btn:focus-visible, .lhn-cd-point:focus-visible { outline: 2px solid var(--cd-gold); outline-offset: 3px; }
+.lhn-cd-count {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+}
+.lhn-cd-now {
+  max-width: 22rem;
+  margin: .7rem auto 0;
+  text-align: center;
+  font-size: .95rem;
+  color: var(--cd-green);
+  min-height: 3em;
+}
+.lhn-cd-now b { font-weight: 600; }
+.lhn-cd-hint { max-width: 22rem; margin: .2rem auto 0; text-align: center; font-size: .85rem; color: var(--cd-muted); }
+@media (hover: none) and (pointer: coarse) { .lhn-cd-hint-keys { display: none; } }
+
+/* Points list, grouped by feature, top to bottom in picture order */
+.lhn-cd-points { font-size: .9rem; line-height: 1.4; }
+.lhn-cd-group { margin: 0 0 .9rem; }
+.lhn-cd-group-title {
+  margin: 0 0 .3rem;
+  padding: 0 0 .2rem 10px;
+  font-family: "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--cd-green);
+  letter-spacing: .04em;
+}
+.lhn-cd-list { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.lhn-cd-list li { margin: 0 0 .15rem; }
+.lhn-cd-point {
+  display: flex;
+  gap: .55rem;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--cd-muted);
+  background: transparent;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0 6px 6px 0;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.lhn-cd-point:hover { background: #f6f6f6; }
+.lhn-cd-num { flex: 0 0 1.6rem; text-align: right; font-variant-numeric: tabular-nums; opacity: .75; }
+.lhn-cd-point[aria-current="step"] {
+  background: var(--cd-glow-bg);
+  border-left-color: var(--cd-glow-line);
+  color: var(--cd-glow-text);
+  box-shadow: 0 0 16px rgba(27,122,58,.42);
+}
+
+/* Phone screens: size the phone so it and the Back / Next buttons fit on one screen (iPhone 16 is 852 px tall) */
+@media (max-width: 859px) {
+  .lhn-cd-stage { width: min(100%, calc((100svh - 31.5rem) * 556 / 890)); }
+}
+
+/* Desktop: keep the phone and its Back / Next buttons together on screen */
+@media (min-width: 860px) {
+  .lhn-cd-stage { width: min(100%, 20rem, calc((100svh - 28rem) * 556 / 890)); }
+}
+
+
+/* Sideways steps (finger screen): let the sideways phone use the full column width on desktop,
+   and drop the empty space above it on a phone screen (the buttons move up for these 4 steps) */
+@media (min-width: 860px) {
+  .lhn-cd-phone.is-land-step .lhn-cd-stage { width: 100%; max-width: 40rem; }
+}
+@media (max-width: 859px) {
+  .lhn-cd-phone.is-land-step .lhn-cd-stage { width: 100%; aspect-ratio: 1010 / 436; }
+}
+
+/* Desktop sideways steps: collapse the tall portrait slot so the sideways phone sits with its buttons,
+   in the same place the portrait phone starts */
+@media (min-width: 860px) {
+  .lhn-cd-phone.is-land-step .lhn-cd-stage { aspect-ratio: 1010 / 436; }
+}
+
 </style>
 </head>
 <body>
@@ -276,6 +463,169 @@
     </video>
   </figure>
 </aside>
+</div>
+
+<div class="lhn-cd-wrap">
+<!-- LHN click-through demo (preview only – not live). Needs lhn-clickdemo.css and lhn-clickdemo.js. -->
+<section class="lhn-cd" id="click-through-demo" data-lhn-clickdemo aria-labelledby="h-click-through-demo">
+  <h2 id="h-click-through-demo">Click through the screens</h2>
+  <p class="lhn-cd-intro">Step through the Long Haul Notes screens one at a time. Use “Next ▶” and “◀ Back”, swipe the phone, or tap any point in the list to jump to that screen.</p>
+  <div class="lhn-cd-grid">
+    <div class="lhn-cd-phone">
+      <div class="lhn-cd-sticky">
+      <div class="lhn-cd-stage" tabindex="0" role="group" aria-roledescription="slide show" aria-label="Long Haul Notes app screens. Swipe left or right, or use the arrow keys, to change screen.">
+      <img class="is-on" src="lhn-p1/01a_day-clock_1x.webp" srcset="lhn-p1/01a_day-clock_1x.webp 1x, lhn-p1/01a_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 24 HR CLOCK view, with a finger about to flick sideways" data-step="1" decoding="async">
+      <img src="lhn-p1/01b_day-clock_1x.webp" srcset="lhn-p1/01b_day-clock_1x.webp 1x, lhn-p1/01b_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 72 HR RING view" data-step="2" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/01c_day-clock_1x.webp" srcset="lhn-p1/01c_day-clock_1x.webp 1x, lhn-p1/01c_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock, 24 HR LINE view" data-step="3" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/01e_day-clock_1x.webp" srcset="lhn-p1/01e_day-clock_1x.webp 1x, lhn-p1/01e_day-clock_2x.webp 2x" width="556" height="890" alt="Day clock picture full screen" data-step="4" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/02a_twist_1x.webp" srcset="lhn-p1/02a_twist_1x.webp 1x, lhn-p1/02a_twist_2x.webp 2x" width="556" height="890" alt="Day clock before a twist" data-step="5" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/02b_twist_1x.webp" srcset="lhn-p1/02b_twist_1x.webp 1x, lhn-p1/02b_twist_2x.webp 2x" width="556" height="890" alt="Two fingers twisting the Day clock" data-step="6" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/02c_twist_1x.webp" srcset="lhn-p1/02c_twist_1x.webp 1x, lhn-p1/02c_twist_2x.webp 2x" width="556" height="890" alt="Two fingers twisting the Day clock further" data-step="7" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/02d_twist_1x.webp" srcset="lhn-p1/02d_twist_1x.webp 1x, lhn-p1/02d_twist_2x.webp 2x" width="556" height="890" alt="Day clock after a twist, with a line saying which hours are on the face" data-step="8" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/03a_plan-by-finger_1x.webp" srcset="lhn-p1/03a_plan-by-finger_1x.webp 1x, lhn-p1/03a_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger holding the grey part of the clock, a coffee cup bubble with the time on it" data-step="9" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/03b_plan-by-finger_1x.webp" srcset="lhn-p1/03b_plan-by-finger_1x.webp 1x, lhn-p1/03b_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger sliding the coffee cup round the clock" data-step="10" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/03c_plan-by-finger_1x.webp" srcset="lhn-p1/03c_plan-by-finger_1x.webp 1x, lhn-p1/03c_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Finger lifted, planned break set" data-step="11" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/03e_plan-by-finger_1x.webp" srcset="lhn-p1/03e_plan-by-finger_1x.webp 1x, lhn-p1/03e_plan-by-finger_2x.webp 2x" width="556" height="890" alt="Double tap on a coffee cup shows CANCEL BREAK" data-step="12" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/04a_plan-breaks_1x.webp" srcset="lhn-p1/04a_plan-breaks_1x.webp 1x, lhn-p1/04a_plan-breaks_2x.webp 2x" width="556" height="890" alt="PLAN BREAKS in the yellow box of the menu wheel" data-step="13" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/05b_reminders_1x.webp" srcset="lhn-p1/05b_reminders_1x.webp 1x, lhn-p1/05b_reminders_2x.webp 2x" width="556" height="890" alt="New reminder screen" data-step="14" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/05c_reminders_1x.webp" srcset="lhn-p1/05c_reminders_1x.webp 1x, lhn-p1/05c_reminders_2x.webp 2x" width="556" height="890" alt="Yellow reminder banner on the Day clock" data-step="15" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/06a_coming-up_1x.webp" srcset="lhn-p1/06a_coming-up_1x.webp 1x, lhn-p1/06a_coming-up_2x.webp 2x" width="556" height="890" alt="Day clock with a finger about to scroll down" data-step="16" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/06c_coming-up_1x.webp" srcset="lhn-p1/06c_coming-up_1x.webp 1x, lhn-p1/06c_coming-up_2x.webp 2x" width="556" height="890" alt="CANCEL BREAK on a planned break under the clock" data-step="17" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/07a_menu-wheel_1x.webp" srcset="lhn-p1/07a_menu-wheel_1x.webp 1x, lhn-p1/07a_menu-wheel_2x.webp 2x" width="556" height="890" alt="Menu wheel open" data-step="18" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/07b_menu-wheel_1x.webp" srcset="lhn-p1/07b_menu-wheel_1x.webp 1x, lhn-p1/07b_menu-wheel_2x.webp 2x" width="556" height="890" alt="Finger spinning the menu wheel" data-step="19" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/07c_menu-wheel_1x.webp" srcset="lhn-p1/07c_menu-wheel_1x.webp 1x, lhn-p1/07c_menu-wheel_2x.webp 2x" width="556" height="890" alt="Finger on the yellow box of the menu wheel" data-step="20" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/08a_last-168_1x.webp" srcset="lhn-p1/08a_last-168_1x.webp 1x, lhn-p1/08a_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS with the counts" data-step="21" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/08b_last-168_1x.webp" srcset="lhn-p1/08b_last-168_1x.webp 1x, lhn-p1/08b_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS list, finger on FULL SCREEN" data-step="22" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/08c_last-168_1x.webp" srcset="lhn-p1/08c_last-168_1x.webp 1x, lhn-p1/08c_last-168_2x.webp 2x" width="556" height="890" alt="LAST 168 HOURS full screen" data-step="23" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/08d_last-168_1x.webp" srcset="lhn-p1/08d_last-168_1x.webp 1x, lhn-p1/08d_last-168_2x.webp 2x" width="556" height="890" alt="Finger holding an entry to correct that day" data-step="24" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/08e_last-168_1x.webp" srcset="lhn-p1/08e_last-168_1x.webp 1x, lhn-p1/08e_last-168_2x.webp 2x" width="556" height="890" alt="The finger screen opened on that day" data-step="25" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="is-land" src="lhn-p1/09a_finger-screen_1x.webp" srcset="lhn-p1/09a_finger-screen_1x.webp 1x, lhn-p1/09a_finger-screen_2x.webp 2x" width="1010" height="436" alt="Finger screen sideways, a day picked in the day bar" data-step="26" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="is-land" src="lhn-p1/09b_finger-screen_1x.webp" srcset="lhn-p1/09b_finger-screen_1x.webp 1x, lhn-p1/09b_finger-screen_2x.webp 2x" width="1010" height="436" alt="Finger dragging along the driving row" data-step="27" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="is-land" src="lhn-p1/09c_finger-screen_1x.webp" srcset="lhn-p1/09c_finger-screen_1x.webp 1x, lhn-p1/09c_finger-screen_2x.webp 2x" width="1010" height="436" alt="Driving time drawn on the day" data-step="28" loading="lazy" decoding="async" aria-hidden="true">
+      <img class="is-land" src="lhn-p1/09e_finger-screen_1x.webp" srcset="lhn-p1/09e_finger-screen_1x.webp 1x, lhn-p1/09e_finger-screen_2x.webp 2x" width="1010" height="436" alt="Box listing the days being saved" data-step="29" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/10a_trip-modes_1x.webp" srcset="lhn-p1/10a_trip-modes_1x.webp 1x, lhn-p1/10a_trip-modes_2x.webp 2x" width="556" height="890" alt="Day clock off duty, finger on START JOURNEY" data-step="30" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/10b_trip-modes_1x.webp" srcset="lhn-p1/10b_trip-modes_1x.webp 1x, lhn-p1/10b_trip-modes_2x.webp 2x" width="556" height="890" alt="New journey screen with the three trip modes" data-step="31" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/10e_trip-modes_1x.webp" srcset="lhn-p1/10e_trip-modes_1x.webp 1x, lhn-p1/10e_trip-modes_2x.webp 2x" width="556" height="890" alt="Day clock in Time, location and KLM mode" data-step="32" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/11a_finish-lock_1x.webp" srcset="lhn-p1/11a_finish-lock_1x.webp 1x, lhn-p1/11a_finish-lock_2x.webp 2x" width="556" height="890" alt="WHERE YOU FINISHED with the place and odometer typed" data-step="33" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/11b_finish-lock_1x.webp" srcset="lhn-p1/11b_finish-lock_1x.webp 1x, lhn-p1/11b_finish-lock_2x.webp 2x" width="556" height="890" alt="Finger on STOP FOR TODAY" data-step="34" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/11c_finish-lock_1x.webp" srcset="lhn-p1/11c_finish-lock_1x.webp 1x, lhn-p1/11c_finish-lock_2x.webp 2x" width="556" height="890" alt="Day clock off duty after stopping" data-step="35" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/11d_finish-lock_1x.webp" srcset="lhn-p1/11d_finish-lock_1x.webp 1x, lhn-p1/11d_finish-lock_2x.webp 2x" width="556" height="890" alt="LOCK MODE in the yellow box of the menu wheel" data-step="36" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/11e_finish-lock_1x.webp" srcset="lhn-p1/11e_finish-lock_1x.webp 1x, lhn-p1/11e_finish-lock_2x.webp 2x" width="556" height="890" alt="LOCK MODE screen" data-step="37" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/12a_sheets_1x.webp" srcset="lhn-p1/12a_sheets_1x.webp 1x, lhn-p1/12a_sheets_2x.webp 2x" width="556" height="890" alt="Sheets and export, finger on LOOK AT YOUR SHEET FIRST" data-step="38" loading="lazy" decoding="async" aria-hidden="true">
+      <img src="lhn-p1/12c_sheets_1x.webp" srcset="lhn-p1/12c_sheets_1x.webp 1x, lhn-p1/12c_sheets_2x.webp 2x" width="556" height="890" alt="Sheet library" data-step="39" loading="lazy" decoding="async" aria-hidden="true">
+      </div>
+      <div class="lhn-cd-controls">
+        <button type="button" class="lhn-cd-btn" data-cd-back aria-label="Back to the previous screen">◀ Back</button>
+        <p class="lhn-cd-count" aria-live="polite" aria-atomic="true">1 of 39</p>
+        <button type="button" class="lhn-cd-btn" data-cd-next aria-label="Next screen">Next ▶</button>
+      </div>
+      <p class="lhn-cd-now" aria-hidden="true"></p>
+      <p class="lhn-cd-hint">Swipe the phone left or right.<span class="lhn-cd-hint-keys"> On a computer, click the phone and use the ← → arrow keys.</span></p>
+      </div>
+    </div>
+    <div class="lhn-cd-points" role="group" aria-label="The screens in this demo, in order. Tap a point to show that screen.">
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-the-day-clock">The Day clock</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-the-day-clock">
+        <li><button type="button" class="lhn-cd-point" data-step="1" data-group="The Day clock" data-caption="Day clock, 24 HR CLOCK view, with a finger about to flick sideways" aria-current="step"><span class="lhn-cd-num" aria-hidden="true">1</span><span class="lhn-cd-text">Day clock, 24 HR CLOCK view, with a finger about to flick sideways</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="2" data-group="The Day clock" data-caption="Day clock, 72 HR RING view"><span class="lhn-cd-num" aria-hidden="true">2</span><span class="lhn-cd-text">Day clock, 72 HR RING view</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="3" data-group="The Day clock" data-caption="Day clock, 24 HR LINE view"><span class="lhn-cd-num" aria-hidden="true">3</span><span class="lhn-cd-text">Day clock, 24 HR LINE view</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="4" data-group="The Day clock" data-caption="Day clock picture full screen"><span class="lhn-cd-num" aria-hidden="true">4</span><span class="lhn-cd-text">Day clock picture full screen</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-twist-the-dial">Twist the dial</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-twist-the-dial">
+        <li><button type="button" class="lhn-cd-point" data-step="5" data-group="Twist the dial" data-caption="Day clock before a twist"><span class="lhn-cd-num" aria-hidden="true">5</span><span class="lhn-cd-text">Day clock before a twist</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="6" data-group="Twist the dial" data-caption="Two fingers twisting the Day clock"><span class="lhn-cd-num" aria-hidden="true">6</span><span class="lhn-cd-text">Two fingers twisting the Day clock</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="7" data-group="Twist the dial" data-caption="Two fingers twisting the Day clock further"><span class="lhn-cd-num" aria-hidden="true">7</span><span class="lhn-cd-text">Two fingers twisting the Day clock further</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="8" data-group="Twist the dial" data-caption="Day clock after a twist, with a line saying which hours are on the face"><span class="lhn-cd-num" aria-hidden="true">8</span><span class="lhn-cd-text">Day clock after a twist, with a line saying which hours are on the face</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-plan-breaks-by-finger">Plan breaks by finger</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-plan-breaks-by-finger">
+        <li><button type="button" class="lhn-cd-point" data-step="9" data-group="Plan breaks by finger" data-caption="Finger holding the grey part of the clock, a coffee cup bubble with the time on it"><span class="lhn-cd-num" aria-hidden="true">9</span><span class="lhn-cd-text">Finger holding the grey part of the clock, a coffee cup bubble with the time on it</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="10" data-group="Plan breaks by finger" data-caption="Finger sliding the coffee cup round the clock"><span class="lhn-cd-num" aria-hidden="true">10</span><span class="lhn-cd-text">Finger sliding the coffee cup round the clock</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="11" data-group="Plan breaks by finger" data-caption="Finger lifted, planned break set"><span class="lhn-cd-num" aria-hidden="true">11</span><span class="lhn-cd-text">Finger lifted, planned break set</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="12" data-group="Plan breaks by finger" data-caption="Double tap on a coffee cup shows CANCEL BREAK"><span class="lhn-cd-num" aria-hidden="true">12</span><span class="lhn-cd-text">Double tap on a coffee cup shows CANCEL BREAK</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-plan-breaks">PLAN BREAKS</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-plan-breaks">
+        <li><button type="button" class="lhn-cd-point" data-step="13" data-group="PLAN BREAKS" data-caption="PLAN BREAKS in the yellow box of the menu wheel"><span class="lhn-cd-num" aria-hidden="true">13</span><span class="lhn-cd-text">PLAN BREAKS in the yellow box of the menu wheel</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-reminders">Reminders</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-reminders">
+        <li><button type="button" class="lhn-cd-point" data-step="14" data-group="Reminders" data-caption="New reminder screen"><span class="lhn-cd-num" aria-hidden="true">14</span><span class="lhn-cd-text">New reminder screen</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="15" data-group="Reminders" data-caption="Yellow reminder banner on the Day clock"><span class="lhn-cd-num" aria-hidden="true">15</span><span class="lhn-cd-text">Yellow reminder banner on the Day clock</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-coming-up">Coming up</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-coming-up">
+        <li><button type="button" class="lhn-cd-point" data-step="16" data-group="Coming up" data-caption="Day clock with a finger about to scroll down"><span class="lhn-cd-num" aria-hidden="true">16</span><span class="lhn-cd-text">Day clock with a finger about to scroll down</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="17" data-group="Coming up" data-caption="CANCEL BREAK on a planned break under the clock"><span class="lhn-cd-num" aria-hidden="true">17</span><span class="lhn-cd-text">CANCEL BREAK on a planned break under the clock</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-the-menu">The menu</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-the-menu">
+        <li><button type="button" class="lhn-cd-point" data-step="18" data-group="The menu" data-caption="Menu wheel open"><span class="lhn-cd-num" aria-hidden="true">18</span><span class="lhn-cd-text">Menu wheel open</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="19" data-group="The menu" data-caption="Finger spinning the menu wheel"><span class="lhn-cd-num" aria-hidden="true">19</span><span class="lhn-cd-text">Finger spinning the menu wheel</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="20" data-group="The menu" data-caption="Finger on the yellow box of the menu wheel"><span class="lhn-cd-num" aria-hidden="true">20</span><span class="lhn-cd-text">Finger on the yellow box of the menu wheel</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-last-168-hours">LAST 168 HOURS</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-last-168-hours">
+        <li><button type="button" class="lhn-cd-point" data-step="21" data-group="LAST 168 HOURS" data-caption="LAST 168 HOURS with the counts"><span class="lhn-cd-num" aria-hidden="true">21</span><span class="lhn-cd-text">LAST 168 HOURS with the counts</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="22" data-group="LAST 168 HOURS" data-caption="LAST 168 HOURS list, finger on FULL SCREEN"><span class="lhn-cd-num" aria-hidden="true">22</span><span class="lhn-cd-text">LAST 168 HOURS list, finger on FULL SCREEN</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="23" data-group="LAST 168 HOURS" data-caption="LAST 168 HOURS full screen"><span class="lhn-cd-num" aria-hidden="true">23</span><span class="lhn-cd-text">LAST 168 HOURS full screen</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="24" data-group="LAST 168 HOURS" data-caption="Finger holding an entry to correct that day"><span class="lhn-cd-num" aria-hidden="true">24</span><span class="lhn-cd-text">Finger holding an entry to correct that day</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="25" data-group="LAST 168 HOURS" data-caption="The finger screen opened on that day"><span class="lhn-cd-num" aria-hidden="true">25</span><span class="lhn-cd-text">The finger screen opened on that day</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-correct-or-catch-up-days-by-finger">Correct or catch up days by finger</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-correct-or-catch-up-days-by-finger">
+        <li><button type="button" class="lhn-cd-point" data-step="26" data-group="Correct or catch up days by finger" data-caption="Finger screen sideways, a day picked in the day bar"><span class="lhn-cd-num" aria-hidden="true">26</span><span class="lhn-cd-text">Finger screen sideways, a day picked in the day bar</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="27" data-group="Correct or catch up days by finger" data-caption="Finger dragging along the driving row"><span class="lhn-cd-num" aria-hidden="true">27</span><span class="lhn-cd-text">Finger dragging along the driving row</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="28" data-group="Correct or catch up days by finger" data-caption="Driving time drawn on the day"><span class="lhn-cd-num" aria-hidden="true">28</span><span class="lhn-cd-text">Driving time drawn on the day</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="29" data-group="Correct or catch up days by finger" data-caption="Box listing the days being saved"><span class="lhn-cd-num" aria-hidden="true">29</span><span class="lhn-cd-text">Box listing the days being saved</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-three-trip-modes">Three trip modes</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-three-trip-modes">
+        <li><button type="button" class="lhn-cd-point" data-step="30" data-group="Three trip modes" data-caption="Day clock off duty, finger on START JOURNEY"><span class="lhn-cd-num" aria-hidden="true">30</span><span class="lhn-cd-text">Day clock off duty, finger on START JOURNEY</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="31" data-group="Three trip modes" data-caption="New journey screen with the three trip modes"><span class="lhn-cd-num" aria-hidden="true">31</span><span class="lhn-cd-text">New journey screen with the three trip modes</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="32" data-group="Three trip modes" data-caption="Day clock in Time, location and KLM mode"><span class="lhn-cd-num" aria-hidden="true">32</span><span class="lhn-cd-text">Day clock in Time, location and KLM mode</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-where-you-finished-and-lock-mode">WHERE YOU FINISHED and LOCK MODE</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-where-you-finished-and-lock-mode">
+        <li><button type="button" class="lhn-cd-point" data-step="33" data-group="WHERE YOU FINISHED and LOCK MODE" data-caption="WHERE YOU FINISHED with the place and odometer typed"><span class="lhn-cd-num" aria-hidden="true">33</span><span class="lhn-cd-text">WHERE YOU FINISHED with the place and odometer typed</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="34" data-group="WHERE YOU FINISHED and LOCK MODE" data-caption="Finger on STOP FOR TODAY"><span class="lhn-cd-num" aria-hidden="true">34</span><span class="lhn-cd-text">Finger on STOP FOR TODAY</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="35" data-group="WHERE YOU FINISHED and LOCK MODE" data-caption="Day clock off duty after stopping"><span class="lhn-cd-num" aria-hidden="true">35</span><span class="lhn-cd-text">Day clock off duty after stopping</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="36" data-group="WHERE YOU FINISHED and LOCK MODE" data-caption="LOCK MODE in the yellow box of the menu wheel"><span class="lhn-cd-num" aria-hidden="true">36</span><span class="lhn-cd-text">LOCK MODE in the yellow box of the menu wheel</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="37" data-group="WHERE YOU FINISHED and LOCK MODE" data-caption="LOCK MODE screen"><span class="lhn-cd-num" aria-hidden="true">37</span><span class="lhn-cd-text">LOCK MODE screen</span></button></li>
+      </ol>
+    </div>
+    <div class="lhn-cd-group">
+      <p class="lhn-cd-group-title" id="lhn-cd-g-the-sjg-sheets">The SJG sheets</p>
+      <ol class="lhn-cd-list" aria-labelledby="lhn-cd-g-the-sjg-sheets">
+        <li><button type="button" class="lhn-cd-point" data-step="38" data-group="The SJG sheets" data-caption="Sheets and export, finger on LOOK AT YOUR SHEET FIRST"><span class="lhn-cd-num" aria-hidden="true">38</span><span class="lhn-cd-text">Sheets and export, finger on LOOK AT YOUR SHEET FIRST</span></button></li>
+        <li><button type="button" class="lhn-cd-point" data-step="39" data-group="The SJG sheets" data-caption="Sheet library"><span class="lhn-cd-num" aria-hidden="true">39</span><span class="lhn-cd-text">Sheet library</span></button></li>
+      </ol>
+    </div>
+    </div>
+  </div>
+</section>
 </div>
 
 <main class="promo">
@@ -763,5 +1113,6 @@
   <p>This website is run by SJG AI PTY LTD, ACN 703 594 138. Long Haul Notes and RedPen Pro are SJG Media products.</p>
   <p>&copy; 2026 SJG AI PTY LTD</p>
 </footer>
+<script src="lhn-clickdemo.js"></script>
 </body>
 </html>
