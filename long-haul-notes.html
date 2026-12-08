@@ -462,16 +462,6 @@
     .lhn-media .lhn-cd-hint { display: none; }
     .lhn-media .lhn-cd-now { margin-top: .35rem; min-height: 0; }
   }
-  @media (max-width: 819px) {
-    .feat { display: block; }
-    .feat > .words { margin-top: 1.75rem; }
-    /* only the screen picture is pinned; its glow captions scroll with the text below it */
-    html { scroll-padding-top: calc(46svh + .5rem); }
-    .feat > .pic { display: contents; }
-    .feat > .pic > .stage { position: sticky; top: 0; z-index: 3; background: var(--paper); padding: .25rem 0; }
-    .feat > .pic > .stage { width: min(100%, 24rem, calc(46svh * 556 / 890)); margin: 0 auto; }
-    .feat.wide > .pic > .stage { width: 100%; max-width: 24rem; }
-  }
 </style>
 </head>
 <body>
